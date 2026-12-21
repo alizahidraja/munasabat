@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use Munasabat in your research or software, please cite it as below."
+title: "Munasabat: The Open Knowledge & Evidence Protocol for Islamic Scholarship and AI"
+authors:
+  - family-names: "Raja"
+    given-names: "Ali Zahid"
+    alias: "alizahidraja"
+url: "https://github.com/alizahidraja/munasabat"
+repository-code: "https://github.com/alizahidraja/munasabat"
+license: "Apache-2.0"
+notes: "Apache-2.0 applies to software code and engine tooling. Specifications are dedicated under CC0 1.0; curated relational assertions are licensed under CC BY 4.0. Ingested corpora retain their respective terms as documented in SOURCES.md."
+date-released: 2026-12-21
+keywords:
+  - "islamic-studies"
+  - "knowledge-graph"
+  - "quran-nlp"
+  - "hadith-studies"
+  - "isnad"
+  - "tafsir"
+  - "provenance"
+  - "graphrag"
