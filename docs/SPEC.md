@@ -83,6 +83,8 @@ export interface SourceManifestation {
 | **Place / Location** | `entity:place:<slug>` | `entity:place:majma_al_bahrayn` |
 | **Historical Event** | `entity:event:<slug>` | `entity:event:badr_battle` |
 | **Tafsir Excerpt** | `tafsir:excerpt:<work>:<surah>:<ayah>:<index>` | `tafsir:excerpt:tabari:18:60:1` |
+| **Manuscript Witness** | `witness:manuscript:<holding_institution>:<shelfmark>` | `witness:manuscript:vienna:perf_731` |
+| **Material Evidence** | `evidence:material:<type>:<id>` | `evidence:material:inscription:hisma_01` |
 
 ---
 

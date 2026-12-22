@@ -137,14 +137,32 @@ This pilot exercises the real-world complexity of classical Islamic scholarship:
 | **Phase 5** | **Ecosystem & AI Benchmarks** | Public APIs, GraphRAG retrieval adapters for local SLMs, and an Islamic Factuality & Citation Evaluation Benchmark. |
 
 ---
+## 7. Documentation & Architecture Reference
 
-## 7. Licensing & Attribution
+All architectural specifications, governance policies, and research foundations are maintained in [`docs/`](docs/):
+
+| Document | Purpose & Scope |
+| :--- | :--- |
+| [**`docs/SPEC.md`**](docs/SPEC.md) | Canonical Munasabat Protocol v0.2, IFLA LRM hierarchy, and TypeScript interfaces |
+| [**`docs/ONTOLOGY.md`**](docs/ONTOLOGY.md) | Entity classes, controlled predicates, domain/range contracts, and inverse relations |
+| [**`docs/COMPETENCY_QUESTIONS.md`**](docs/COMPETENCY_QUESTIONS.md) | The 10 formal research acceptance questions (CQ01–CQ10) for the Musa–Khidr workflow |
+| [**`docs/DATA_GOVERNANCE.md`**](docs/DATA_GOVERNANCE.md) | Dual-axis verification and Ikhtilāf governance, reviewer accountability, and ML policy |
+| [**`docs/SOURCES.md`**](docs/SOURCES.md) | Rights Decision Records, licensing matrix, and source manifest schemas |
+| [**`docs/PRIOR_ART.md`**](docs/PRIOR_ART.md) | Survey of SemanticTafsir, OpenITI, Early Islamic Works, Corpus Coranicum, and standards |
+| [**`docs/DIFFERENTIATION.md`**](docs/DIFFERENTIATION.md) | Core value proposition, feature comparison matrix, and explicit non-goals |
+| [**`docs/INTEROPERABILITY.md`**](docs/INTEROPERABILITY.md) | Federation architecture with external Islamic and DH corpora |
+| [**`docs/ROADMAP.md`**](docs/ROADMAP.md) | Detailed 6-phase implementation plan and exit gates |
+
+---
+
+
+## 8. Licensing & Attribution
 
 Munasabat implements strict per-component rights governance:
 - **Codebase & Tooling:** [Apache License 2.0](LICENSE)
 - **Protocol Specifications & Canonical Schemas:** [Creative Commons Zero (CC0 1.0)](https://creativecommons.org/publicdomain/zero/1.0/)
 - **Curated Relational Metadata & Assertions:** [Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
-- **Third-Party Corpora & Annotations:** Retain their respective research licenses (e.g. QAC non-commercial research terms) and are maintained in quarantined, source-attributed layers as documented in our [Sources & Rights Manifest](SOURCES.md).
+- **Third-Party Corpora & Annotations:** Retain their respective research licenses (e.g. QAC non-commercial research terms) and are maintained in quarantined, source-attributed layers as documented in our [Sources & Rights Manifest](docs/SOURCES.md).
 
 ---
 

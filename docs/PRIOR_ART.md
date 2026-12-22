@@ -51,6 +51,15 @@
 ### 1.6 Qur'an Gateway
 - **Reference:** Research platform for academic Quranic studies providing morphological search, root concordance, phrase association, and manuscript correction tracking.
 - **Key Strengths:** Exemplary research studio UX for philological and textual investigation.
+### 1.7 Early Islamic Works (islamicworks.vercel.app)
+- **Reference:** Chronological library and database of authors, works, manuscripts, and physical epigraphy of the formative period of Islam (to 316 AH / 929 CE).
+- **Artifacts:** 377 works, 196 authors, 1,855 Quran manuscripts, 298 manuscripts of Islamic works (hadith, law, tafsir, history), and 174 physical evidence records (inscriptions, coins, tombstones).
+- **Licensing:** Catalogue text and metadata released under Creative Commons Attribution 4.0 International (CC BY 4.0) with machine-actionable JSON Lines releases (`authors.jsonl`, `works.jsonl`, `quran-manuscripts.jsonl`, `work-manuscripts.jsonl`, `evidence.jsonl`).
+- **Key Strengths:**
+  - Source-first bibliographic and manuscript catalog linking classical texts to physical codices, leaves, and papyri (e.g. *Muwatta PERF 731*, Vienna; *Ibn Ishaq Khulafa' Papyrus*, Chicago).
+  - Four-tier attestation classification for classical works (Rigorous consensus, Widely accepted, Disputed or later, Attribution rejected).
+  - Models physical epigraphic evidence (inscriptions, coins) whose literary source work is unidentified or non-extant.
+- **Munasabat Interoperability:** Munasabat directly federates Early Islamic Works' persistent manuscript and epigraphy identifiers into its `ManuscriptWitness` and `MaterialEvidence` entities.
 
 ---
 

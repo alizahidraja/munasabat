@@ -29,6 +29,8 @@
 | `SourceWork` | IFLA LRM Work (abstract intellectual creation) | `work:sahih_al_bukhari` |
 | `SourceExpression`| IFLA LRM Expression (specific textual recension) | `expression:bukhari:recension:al_firabri` |
 | `SourceManifestation`| IFLA LRM Manifestation (printed edition) | `manifestation:bukhari:dar_tawq_najat:1422` |
+| `ManuscriptWitness`| Physical codex, folio, or papyrus witness | `witness:manuscript:vienna:perf_731` |
+| `MaterialEvidence`| Physical epigraphy, inscription, coin, or monument | `evidence:material:inscription:hisma_01` |
 
 ---
 
@@ -107,3 +109,14 @@
 - **`HAS_LEMMA`**
   - **Domain:** `WordSegment` | **Range:** `LexicalLemma`
   - **Inverse:** `LEMMA_OF`
+### 2.5 Material & Manuscript Witness Relations
+- **`WITNESSED_BY`**
+  - **Domain:** `SourceExpression` | `HadithOccurrence` | `Ayah`
+  - **Range:** `ManuscriptWitness`
+  - **Inverse:** `WITNESSES_TEXT`
+  - **Semantics:** Asserts that a physical codex, papyrus leaf, or parchment preserves this textual expression or passage.
+- **`DOCUMENTED_ON`**
+  - **Domain:** `HistoricalEvent` | `Person`
+  - **Range:** `MaterialEvidence`
+  - **Inverse:** `DOCUMENTS_ENTITY`
+  - **Semantics:** Asserts that an epigraphic inscription, tombstone, or coin physically documents the historical entity or event.
