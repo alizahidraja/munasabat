@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schema/assertion.schema.json",
+  "test_description": "Proves that distinct occurrences of the same Hadith report retain their own text and transmission chains under a shared conceptual report identity.",
+  "report": {
+    "id": "hadith:report:musa_khidr_voyage",
+    "title_ar": "حديث موسى والخضر عليهما السلام في طلب العلم"
+  },
+  "occurrences": [
+    {
+      "id": "hadith:occurrence:bukhari:canonical:3401",
+      "book": "Ahadith al-Anbiya",
+      "chapter": "Hadith al-Khidr ma'a Musa",
+      "transmission_chain": [
+        "scholar:rawi:al_bukhari",
+        "scholar:rawi:ali_ibn_al_madini",
+        "scholar:rawi:sufyan_ibn_uyaynah",
+        "scholar:rawi:amr_ibn_dinar",
+        "scholar:rawi:said_ibn_jubayr",
+        "scholar:rawi:ibn_abbas",
+        "scholar:rawi:ubayy_ibn_kab"
+      ],
+      "relationship_to_report": "INSTANCE_OF"
+    },
+    {
+      "id": "hadith:occurrence:bukhari:canonical:4725",
+      "book": "Kitab al-Tafsir",
+      "chapter": "Surah Al-Kahf",
+      "transmission_chain": [
+        "scholar:rawi:al_bukhari",
+        "scholar:rawi:al_humaydi",
+        "scholar:rawi:sufyan_ibn_uyaynah",
+        "scholar:rawi:amr_ibn_dinar",
+        "scholar:rawi:said_ibn_jubayr",
+        "scholar:rawi:ibn_abbas",
+        "scholar:rawi:ubayy_ibn_kab"
+      ],
+      "relationship_to_report": "INSTANCE_OF"
+    }
+  ],
+  "verification_status": "SCHOLAR_REVIEWED"
+}

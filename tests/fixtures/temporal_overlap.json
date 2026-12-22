@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/assertion.schema.json",
+  "test_description": "Proves that contemporary lifespans and shared geographical locations generate a CONTEMPORARY_OF relation without automatically asserting proven direct transmission (TRANSMITTED_TO).",
+  "scholar_a": {
+    "id": "scholar:rawi:said_ibn_al_musayyib",
+    "name_ar": "سَعِيدُ بْنُ المُسَيَّبِ",
+    "death_year_ah": 94,
+    "primary_location": "entity:place:madinah"
+  },
+  "scholar_b": {
+    "id": "scholar:rawi:urwah_ibn_al_zubayr",
+    "name_ar": "عُرْوَةُ بْنُ الزُّبَيْرِ",
+    "death_year_ah": 94,
+    "primary_location": "entity:place:madinah"
+  },
+  "assertion": {
+    "id": "assertion:said_musayyib_urwah_contemporary",
+    "subject_id": "scholar:rawi:said_ibn_al_musayyib",
+    "predicate": "CONTEMPORARY_OF",
+    "object_id": "scholar:rawi:urwah_ibn_al_zubayr",
+    "evidence_type": "HISTORICAL_GEOGRAPHIC",
+    "derivation_method": "RULE_BASED_PARSER",
+    "verification_status": "SOURCE_CHECKED",
+    "proven_transmission_attested": false
+  }
+}

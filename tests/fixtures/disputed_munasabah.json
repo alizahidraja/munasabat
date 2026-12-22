@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schema/assertion.schema.json",
+  "test_description": "Proves that conflicting theological opinions (Khidr as Prophet vs Wali) coexist linked by the DISPUTES predicate under dispute_status: CONTESTED_IKHTILAF.",
+  "dispute_group_id": "dispute:status_of_al_khidr",
+  "subject_id": "entity:person:al_khidr",
+  "competing_assertions": [
+    {
+      "id": "assertion:khidr_status_prophet",
+      "predicate": "INTERPRETS_MEANING",
+      "object_id": "concept:theology:prophethood",
+      "evidence": [
+        {
+          "manifestation_id": "manifestation:al_jami_li_ahkam_al_quran:dar_al_kutub_al_ilmiyyah:1993",
+          "volume": 11,
+          "page": 16,
+          "passage_text_ar": "قَالَ الْجُمْهُورُ: إِنَّ الْخَضِرَ كَانَ نَبِيًّا؛ لِأَنَّهُ قَالَ: {وَمَا فَعَلْتُهُ عَنْ أَمْرِي}",
+          "precision_level": 3,
+          "locator_exact": true
+        }
+      ],
+      "verification_status": "SCHOLAR_REVIEWED",
+      "dispute_status": "CONTESTED_IKHTILAF"
+    },
+    {
+      "id": "assertion:khidr_status_wali",
+      "predicate": "INTERPRETS_MEANING",
+      "object_id": "concept:theology:sainthood",
+      "evidence": [
+        {
+          "manifestation_id": "manifestation:lataif_al_isharat:al_hayah_al_misriyyah:1981",
+          "volume": 2,
+          "page": 405,
+          "passage_text_ar": "وَذَهَبَ بَعْضُ أَهْلِ التَّصَوُّفِ إِلَى أَنَّهُ كَانَ وَلِيًّا لَمْ يَبْلُغْ دَرَجَةَ النُّبُوَّةِ",
+          "precision_level": 3,
+          "locator_exact": true
+        }
+      ],
+      "verification_status": "SCHOLAR_REVIEWED",
+      "dispute_status": "CONTESTED_IKHTILAF"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schema/assertion.schema.json",
+  "test_description": "Proves that conflicting Jarh wa Ta'deel rulings coexist with their respective authorities and source citations without overwriting.",
+  "narrator_id": "scholar:rawi:simak_ibn_harb",
+  "narrator_name_ar": "سِمَاكُ بْنُ حَرْبٍ الكُوفِيُّ",
+  "grades": [
+    {
+      "id": "grade:simak_ibn_harb:yahya_ibn_main",
+      "raw_verdict_ar": "ثقة وكان يخطئ",
+      "normalized_tier": "TIER_3_SADUQ",
+      "grading_authority": "scholar:rawi:yahya_ibn_main",
+      "source_citation": {
+        "manifestation_id": "manifestation:tarikh_ibn_main:dar_al_fikr:1979",
+        "volume": 2,
+        "page": 224,
+        "precision_level": 3,
+        "locator_exact": true
+      },
+      "verification_status": "SCHOLAR_REVIEWED"
+    },
+    {
+      "id": "grade:simak_ibn_harb:al_nasai",
+      "raw_verdict_ar": "ليس بالقوي وكان يقبل التلقين",
+      "normalized_tier": "TIER_5_DAEEF",
+      "grading_authority": "scholar:rawi:al_nasai",
+      "source_citation": {
+        "manifestation_id": "manifestation:al_duafa_wal_matrukin:dar_al_marifah:1986",
+        "page": 53,
+        "precision_level": 3,
+        "locator_exact": true
+      },
+      "verification_status": "SCHOLAR_REVIEWED"
+    }
+  ],
+  "dispute_status": "CONTESTED_IKHTILAF",
+  "dispute_notes": "Classical divergence: accepted generally by Ibn Ma'in and Al-Ibli, but criticized specifically for his narrations from Ikrimah due to memory confusion late in life."
+}

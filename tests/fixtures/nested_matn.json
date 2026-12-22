@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schema/assertion.schema.json",
+  "test_description": "Proves that embedded narrations and transmitter variant attributions within a single matn are preserved without flattening.",
+  "occurrence_id": "hadith:occurrence:bukhari:canonical:4726",
+  "reporter": "scholar:rawi:ibn_jurayj",
+  "nested_variants": [
+    {
+      "segment_index": 1,
+      "attribution": "scholar:rawi:amr_ibn_dinar",
+      "wording_ar": "قَالَ عَمْرٌو: سَمِعْتُ سَعِيدَ بْنَ جُبَيْرٍ يَقُولُ: قُلْتُ لِابْنِ عَبَّاسٍ...",
+      "variant_type": "TRANSMITTER_EXPLICIT_CONTRAST"
+    },
+    {
+      "segment_index": 2,
+      "attribution": "scholar:rawi:yala_ibn_muslim",
+      "wording_ar": "وَقَالَ يَعْلَى بْنُ مُسْلِمٍ: عَنْ سَعِيدٍ عَنِ ابْنِ عَبَّاسٍ...",
+      "variant_type": "TRANSMITTER_EXPLICIT_CONTRAST"
+    }
+  ],
+  "verification_status": "SCHOLAR_REVIEWED"
+}

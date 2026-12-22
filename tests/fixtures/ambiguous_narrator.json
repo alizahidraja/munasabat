@@ -1,0 +1,38 @@
+{
+  "$schema": "../../schema/candidate_resolution.schema.json",
+  "test_description": "Proves that onomastic ambiguity preserves multiple candidate identities and abstains from forced resolution when evidence is insufficient.",
+  "mention": {
+    "id": "mention:narrator:test_chain_01:pos_2",
+    "occurrence_id": "hadith:occurrence:sample:01",
+    "isnad_position": 2,
+    "raw_name_ar": "عَمْرٌو",
+    "raw_formula_ar": "عَنْ"
+  },
+  "candidate_resolutions": [
+    {
+      "candidate_scholar_id": "scholar:rawi:amr_ibn_dinar",
+      "canonical_name_ar": "عمرو بن دينار المكي",
+      "confidence_score": 0.52,
+      "evidential_channels": {
+        "textual_similarity": 0.45,
+        "chronological_fit": 0.85,
+        "geographical_fit": 0.70,
+        "path_consistency": 0.60
+      }
+    },
+    {
+      "candidate_scholar_id": "scholar:rawi:amr_ibn_murrah",
+      "canonical_name_ar": "عمرو بن مرة المرادي الكوفي",
+      "confidence_score": 0.48,
+      "evidential_channels": {
+        "textual_similarity": 0.45,
+        "chronological_fit": 0.80,
+        "geographical_fit": 0.65,
+        "path_consistency": 0.55
+      }
+    }
+  ],
+  "resolution_verdict": "ABSTAIN_AMBIGUOUS",
+  "verification_status": "SOURCE_CHECKED",
+  "abstention_reason": "Single onomastic token 'Amr' without patronymic or nisba in Kufan-Basran transitional isnad; insufficient discriminating evidence."
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schema/assertion.schema.json",
+  "test_description": "Proves that when two later compilations transmit through the same common sheikh, the engine detects shared source dependency rather than counting it as independent corroboration.",
+  "occurrence_a": "hadith:occurrence:bukhari:canonical:4725",
+  "occurrence_b": "hadith:occurrence:muslim:canonical:2380",
+  "common_link_scholar_id": "scholar:rawi:sufyan_ibn_uyaynah",
+  "corroboration_analysis": {
+    "is_independent_at_companion_level": true,
+    "is_independent_at_compiler_level": false,
+    "junction_point": "scholar:rawi:sufyan_ibn_uyaynah",
+    "attestation_tier": "B"
+  },
+  "verification_status": "SCHOLAR_REVIEWED"
+}

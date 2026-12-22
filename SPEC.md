@@ -1,57 +1,92 @@
-# Munasabat Protocol Specification (v0.1)
+# Munasabat Protocol Specification (v0.2)
 
-> **Document Status:** Working Draft (Phase 0 — Validation Pending)  
+> **Document Status:** Working Draft (Protocol v0.2 — Milestone 2)  
 > **Target Audience:** Implementers, Knowledge Engineers, Digital Humanities Researchers, and AI Systems.
 
 ---
 
 ## 1. Architectural Overview
 
-The **Munasabat Protocol** is a domain-specific knowledge modeling standard designed for classical Islamic texts, transmissions, and scholarly exegesis.
+The **Munasabat Protocol** is an open, vendor-neutral standard for modeling classical Islamic scholarship, primary texts, transmissions, and exegesis as an interoperable, evidence-backed knowledge network.
 
-The fundamental design tenet of Munasabat is:
+The core architectural principle of Munasabat is:
 > **Relationships are first-class evidence assertions, not bare database edges.**
 
-In conventional graph systems, a graph consists of:
-$$G = (V, E) \quad \text{where } e = (u, v)$$
-
-In Munasabat, a graph consists of **Entities** connected by auditable, attributed **Assertions**:
 $$G = (V, A) \quad \text{where } a = (u, \text{Predicate}, v, \text{EvidenceBundle}, \text{Method}, \text{VerificationStatus}, \text{DisputeStatus}, \text{Provenance})$$
 
-This formulation ensures:
-1. Multiple classical scholars can make different claims about the same pair of entities without overwriting each other.
-2. Verification status (source check / review) is strictly orthogonal to dispute status (uncontested / contested *ikhtilāf*).
-3. Machine-extracted or AI-inferred hypotheses are strictly isolated from verified textual citations.
-4. Every assertion is traceable to an exact primary edition, volume, page, or transmission path.
-5. Narrator reliability and isnād criticism preserve nuanced classical terminology (*Jarh wa Ta'deel* phrases, hidden defects, corroborating chains) rather than collapsing into a naive scalar score.
+In Protocol v0.2, the specification incorporates four structural advancements:
+1. **IFLA LRM Bibliographic Hierarchy:** Distinguishes conceptual Works from textual Expressions, printed Manifestations, and digital Items.
+2. **Abstention-Aware Narrator Disambiguation:** Distinguishes textual onomastic mentions from resolved historical identities, preserving ambiguity when evidence is insufficient.
+3. **Weakest-Link Critical Apparatus:** Preserves classical *'ilal* (hidden defects), corroborating chains (*mutāba'āt*), and attributed scholar verdicts.
+4. **Epistemic Traceability Tiers:** Every assertion exposes a computed `attestation_tier` (A–E), `precision_level` (1–4), and `lead` status (solid vs. dashed in UI).
 
 ---
 
-## 2. Canonical Identifier Scheme (CURIEs)
+## 2. Bibliographic Source Model (IFLA LRM Alignment)
 
-To guarantee interoperability and eliminate duplicate records across federated collections, Munasabat defines deterministic Compact URIs (CURIEs):
+Munasabat implements the four-tier International Federation of Library Associations (IFLA) Library Reference Model to eliminate citation ambiguity:
 
-| Domain | Canonical CURIE Format | Example | Notes |
-| :--- | :--- | :--- | :--- |
-| **Ayah** | `quran:<surah>:<ayah>` | `quran:18:60` | Standard 1-based Surah:Ayah index |
-| **Word Segment** | `quran:<surah>:<ayah>:<word>[:<segment>]` | `quran:18:60:4` | Word position within Ayah |
-| **Linguistic Root** | `root:<arabic_root_normalized>` | `root:ح-و-ت` | Hyphen-separated Arabic letters |
-| **Lemma** | `lemma:<buckwalter_or_ar>` | `lemma:Hut` | Canonical lexical lemma |
-| **Hadith Report** | `hadith:report:<slug>` | `hadith:report:musa_khidr_voyage` | Conceptual report identity |
-| **Hadith Occurrence** | `hadith:occurrence:<collection>:<numbering>:<id>` | `hadith:occurrence:bukhari:canonical:4725` | Specific occurrence in edition |
-| **Narrator / Scholar** | `scholar:<registry>:<id>` | `scholar:rawi:11042` | Primary biographical index |
-| **Person / Entity** | `entity:person:<slug>` | `entity:person:al_khidr` | Disambiguated historical person |
-| **Place / Location** | `entity:place:<slug>` | `entity:place:majma_al_bahrayn` | Geographic/narrative site |
-| **Historical Event** | `entity:event:<slug>` | `entity:event:badr_battle` | Seerah / historical episode |
-| **Tafsir Excerpt** | `tafsir:excerpt:<work>:<surah>:<ayah>:<index>` | `tafsir:excerpt:tabari:18:60:1` | Specific commentary passage |
-| **Source Work** | `work:<slug>` | `work:sahih_al_bukhari` | Abstract classical work |
-| **Source Edition** | `edition:<work>:<publisher>:<year>` | `edition:bukhari:dar_tawq_najat:1422` | Specific physical edition |
+```
+[ Work ]             --> work:sahih_al_bukhari (The intellectual creation)
+   |
+   +--> [ Expression ]   --> expression:bukhari:recension:al_firabri (Textual realization)
+           |
+           +--> [ Manifestation ] --> manifestation:bukhari:dar_tawq_najat:1422 (Printed edition)
+                   |
+                   +--> [ DigitalItem ]   --> item:bukhari:shamela:0001 (Digital file / facsimile)
+```
+
+```typescript
+export interface SourceWork {
+  id: string;                 // e.g. "work:sahih_al_bukhari"
+  title_ar: string;           // "الجامع المسند الصحيح المختصر..."
+  title_en: string;           // "Sahih al-Bukhari"
+  author_id: string;          // "scholar:rawi:muhammad_ibn_ismail_al_bukhari"
+  death_year_ah: number;      // 256
+  openiti_book_uri?: string;  // e.g. "0256Bukhari.Sahih"
+}
+
+export interface SourceExpression {
+  id: string;                 // e.g. "expression:bukhari:recension:al_firabri"
+  work_id: string;            // "work:sahih_al_bukhari"
+  recension_name: string;     // "Riwayah Muhammad ibn Yusuf al-Firabri"
+  transmitter_id: string;     // "scholar:rawi:al_firabri"
+}
+
+export interface SourceManifestation {
+  id: string;                 // e.g. "manifestation:bukhari:dar_tawq_najat:1422"
+  expression_id: string;
+  publisher: string;          // "Dar Tawq al-Najat"
+  publication_place: string;  // "Beirut"
+  publication_year_ah: number;// 1422
+  editor?: string;            // "Muhammad Zuhayr ibn Nasir al-Nasir"
+  volumes_count: number;      // 9
+  pagination_scheme: string;  // "dar_tawq_najat"
+}
+```
 
 ---
 
-## 3. The First-Class Assertion Object
+## 3. Canonical Identifier Scheme (CURIEs)
 
-Every relationship in Munasabat is modeled as an independent, auditable record:
+| Domain | Canonical CURIE Format | Example |
+| :--- | :--- | :--- |
+| **Ayah** | `quran:<surah>:<ayah>` | `quran:18:60` |
+| **Word Segment** | `quran:<surah>:<ayah>:<word>[:<segment>]` | `quran:18:60:4` |
+| **Linguistic Root** | `root:<arabic_root_normalized>` | `root:ح-و-ت` |
+| **Lexical Lemma** | `lemma:<buckwalter_or_ar>` | `lemma:Hut` |
+| **Hadith Report** | `hadith:report:<slug>` | `hadith:report:musa_khidr_voyage` |
+| **Hadith Occurrence** | `hadith:occurrence:<collection>:<numbering>:<id>` | `hadith:occurrence:bukhari:canonical:4725` |
+| **Narrator / Scholar** | `scholar:<registry>:<id>` | `scholar:rawi:11042` |
+| **Narrator Mention** | `mention:narrator:<occurrence_id>:<position>` | `mention:narrator:bukhari_4725:pos_3` |
+| **Person / Entity** | `entity:person:<slug>` | `entity:person:al_khidr` |
+| **Place / Location** | `entity:place:<slug>` | `entity:place:majma_al_bahrayn` |
+| **Historical Event** | `entity:event:<slug>` | `entity:event:badr_battle` |
+| **Tafsir Excerpt** | `tafsir:excerpt:<work>:<surah>:<ayah>:<index>` | `tafsir:excerpt:tabari:18:60:1` |
+
+---
+
+## 4. The First-Class Assertion Object
 
 ```typescript
 export type EvidenceType =
@@ -80,23 +115,29 @@ export type DisputeStatus =
   | "CONTESTED_IKHTILAF"      // Competing classical opinions formally recorded
   | "RESOLVED_WITH_POSITIONS";// Distinct scholarly positions documented side-by-side
 
+export type AssertionLifecycle =
+  | "ACTIVE"                  // Current canonical assertion
+  | "SUPERSEDED"              // Replaced by refined assertion (returns 410 in API)
+  | "RETRACTED"               // Removed due to confirmed error (preserved in refused log)
+  | "WITHDRAWN";              // Withdrawn by original contributor
+
 export interface CitationLocator {
-  source_work_id: string;     // e.g. "work:jami_al_bayan_tabari"
-  edition_id: string;         // e.g. "edition:tabari:dar_hajar:2001"
+  manifestation_id: string;   // e.g. "manifestation:tabari:dar_hajar:2001"
   volume?: number;
   page?: number;
   hadith_no?: number;
   verse_range?: string;       // e.g. "18:60-18:82"
   passage_text_ar?: string;   // Quoted Arabic text where rights permit
   passage_text_en?: string;   // Verified open translation if available
-  pagination_scheme: string;  // e.g. "dar_tawq_najat", "fath_al_bari", "shakir"
-  external_source_url?: string; // Stable permalink where applicable
+  precision_level: 1 | 2 | 3 | 4; // 1=Work, 2=Chapter/Book, 3=Vol/Page, 4=Exact Word/Line
+  locator_exact: boolean;     // Whether coordinates point to an exact un-interpolated site
+  external_source_url?: string;
 }
 
 export interface TraditionContext {
   tradition: "Sunni" | "Shia" | "Ibadi" | "General";
-  school_of_jurisprudence?: string; // e.g. "Hanafi", "Maliki", "Shafi'i", "Hanbali", "Ja'fari"
-  theological_affiliation?: string; // e.g. "Athari", "Ash'ari", "Maturidi"
+  school_of_jurisprudence?: string;
+  theological_affiliation?: string;
 }
 
 export interface Assertion {
@@ -105,29 +146,34 @@ export interface Assertion {
   predicate: PredicateType;   // Controlled vocabulary predicate
   object_id: string;          // Object entity CURIE
   
-  // Epistemology & Lifecycle (Orthogonal)
+  // Epistemology & Lifecycle
   evidence_type: EvidenceType;
   derivation_method: DerivationMethod;
   verification_status: VerificationStatus;
   dispute_status: DisputeStatus;
+  lifecycle: AssertionLifecycle;
+  
+  // Epistemic Rendering Flags
+  lead: boolean;              // true = dashed UI lead (PROPOSED/LLM); false = solid attested fact
+  attestation_tier: "A" | "B" | "C" | "D" | "E"; // A=2+ independent works/chains; E=inferred
   
   // Cross-Assertion Dispute Linkage (Ikhtilaf)
-  dispute_group_id?: string;  // Groups competing assertions on the same subject-object
-  dispute_notes?: string;     // Free-text context for scholarly divergence
+  dispute_group_id?: string;
+  dispute_notes?: string;
   
   // Rights & Licensing Scope
   license_metadata: "PUBLIC_DOMAIN" | "CC_BY_4" | "GPL_NC_RESTRICTED" | "PER_SOURCE_PERMISSION";
   
-  // Evidence Citations
+  // Evidence Citations (Multiple locators supported)
   evidence: CitationLocator[];
   
   // Scholarly Tradition Context
   tradition_contexts: TraditionContext[];
   
   // Provenance & Audit
-  contributor_id: string;     // Human, institutional, or algorithmic signature
-  reviewed_by: string[];      // Array of reviewer CURIEs
-  created_at: string;         // ISO 8601 UTC timestamp
+  contributor_id: string;
+  reviewed_by: string[];
+  created_at: string;
   updated_at: string;
   
   // Tamper-Evident Content Checksum (computed over immutable core)
@@ -137,54 +183,44 @@ export interface Assertion {
 
 ---
 
-## 4. Controlled Predicate Ontology
+## 5. Abstention-Aware Narrator Disambiguation
 
-Munasabat restricts relationship predicates to a typed, unambiguous vocabulary:
+Following *EviLink-NA* and *NarratorsKG*, Munasabat treats narrator identification as an open-set, abstention-aware resolution problem. A raw textual mention is never forcibly merged into an identity without documented evidence:
 
-### 4.1 Classical Quranic Munāsabāt (Intratextual Coherence)
-- `STRUCTURALLY_COHERENT_WITH`: Classical *munāsabah* pairing between two adjacent or thematic verses (Al-Biqa'i).
-- `SERVES_SURAH_THEME`: Verse directly serves the overarching unifying objective (*maqṣad*) of the Surah.
+```typescript
+export interface NarratorMention {
+  id: string;                 // e.g. "mention:narrator:bukhari_4726:pos_3"
+  occurrence_id: string;      // "hadith:occurrence:bukhari:canonical:4726"
+  isnad_position: number;     // 3
+  raw_name_ar: string;        // "عَمْرِو بْنِ دِينَارٍ"
+  raw_formula_ar?: string;    // "عَنْ" / "حَدَّثَنَا" / "أَخْبَرَنِي"
+}
 
-### 4.2 Exegetical & Cross-Corpus Predicates
-- `EXPLAINS_BACKGROUND`: Hadith provides narrative trigger or historical circumstance for the verse.
-- `ASBAB_AL_NUZUL_FOR`: Hadith explicitly documents the occasion of divine revelation.
-- `CITES_VERBATIM`: Subject text quotes target verse or hadith verbatim.
-- `INTERPRETS_MEANING`: Commentary or hadith defines the legal or theological meaning of target.
-- `INSTANCE_OF`: Connects a concrete hadith occurrence to its abstract conceptual report (`HadithOccurrence -> HadithReport`).
-- `VARIANT_OF`: Connects two hadith occurrences representing parallel transmission paths of the same report (`HadithOccurrence -> HadithOccurrence`).
-- `DISPUTES`: Formally asserts that this assertion contests another assertion (`Assertion -> Assertion`).
-
-### 4.3 Transmission & Isnād Predicates
-- `TRANSMITTED_TO`: Master $A$ transmitted reports directly to Student $B$ (`$A \rightarrow B$`). Direction is strictly chronological transmission.
-- `REPORTED_BY`: Hadith occurrence is transmitted through a specific Narrator with an ordinal `position` index (1 to $N$).
-- `CONTEMPORARY_OF`: Two narrators lived during an overlapping historical window and geographic region (distinguished from proven transmission).
-- `HAS_GRADE`: Associates an attributed reliability evaluation with a narrator (`Narrator -> NarratorGrade`).
-- `EVALUATED_BY`: Associates an isnad chain assessment with a transmission chain (`TransmissionChain -> ChainAssessment`).
-
-### 4.4 Narrative & Historical Predicates
-- `MENTIONS_PERSON`: Passage explicitly names or refers to a Prophet, Companion, or historical personage.
-- `OCCURRED_AT`: Event or episode took place at an identified geographical location.
-- `PARTICIPATED_IN`: Historical entity took part in an event (e.g. Companion fought at Badr).
-
-### 4.5 Linguistic Predicates
-- `HAS_ROOT`: Word segment derives from a specific Arabic root.
-- `HAS_LEMMA`: Word segment resolves to a canonical lexical lemma.
+export interface CandidateResolution {
+  mention_id: string;
+  candidate_scholar_id: string; // e.g. "scholar:rawi:11042"
+  confidence_score: number;     // 0.0 to 1.0
+  evidential_channels: {
+    textual_similarity: number;
+    chronological_fit: number;
+    geographical_fit: number;
+    path_consistency: number;
+  };
+  resolution_verdict: "CONFIRMED" | "PROBABLE" | "ABSTAIN_AMBIGUOUS";
+  review_status: VerificationStatus;
+}
+```
 
 ---
 
-## 5. Modeling Narrator Reliability & Isnād Criticism
-
-Following the computational isnād literature (*EviLink-NA*, *AR-Sanad 280K*, *NarratorsKG*), Munasabat models narrator reliability as first-class, attributed records and models chain criticism with nuanced scholarly apparatus rather than a naive scalar minimum.
-
-### 5.1 The NarratorGrade Entity
-Narrator grading preserves the classical Arabic verdict as canonical:
+## 6. Isnād Criticism & Weakest-Link Apparatus
 
 ```typescript
 export interface NarratorGrade {
-  id: string;                 // e.g. "grade:rawi_11042:ibn_hajar"
-  narrator_id: string;        // e.g. "scholar:rawi:11042"
-  raw_verdict_ar: string;     // Canonical classical verdict (e.g. "ثقة ثبت", "صدوق يهم", "متروك")
-  normalized_tier?:           // Versioned non-lossy heuristic tier
+  id: string;
+  narrator_id: string;
+  raw_verdict_ar: string;     // Canonical classical phrase: "ثقة ثبت", "صدوق يهم", "ضعيف"
+  normalized_tier?:
     | "TIER_1_THIQAH_THABT"
     | "TIER_2_THIQAH"
     | "TIER_3_SADUQ"
@@ -192,31 +228,26 @@ export interface NarratorGrade {
     | "TIER_5_DAEEF"
     | "TIER_6_MATRUK"
     | "TIER_7_KADHDHAB";
-  grading_authority: string;  // e.g. "scholar:ibn_hajar" or "scholar:yahya_ibn_main"
+  grading_authority: string;  // "scholar:ibn_hajar"
   source_citation: CitationLocator;
   verification_status: VerificationStatus;
 }
-```
 
-### 5.2 The ChainAssessment Object
-In classical Hadith sciences, chain authentication considers continuity, narrator precision (*ḍabṭ*), corroboration (*mutāba'āt* and *shawāhid*), and hidden defects (*'ilal*). The weakest-link narrator serves as a preliminary computational indicator, while the definitive *ḥukm* is an attributed scholarly judgment:
-
-```typescript
 export interface ChainAssessment {
   id: string;
   hadith_occurrence_id: string;
-  ordered_transmitters: string[];      // Array of narrator CURIEs from compiler to source
+  ordered_transmitters: string[];
   continuity_status: "MUTTASIL" | "MUNQATI" | "MUDAL" | "MURSAL" | "MUALLAQ";
   
-  // Computational Baseline (Indicator only)
+  // Computational Baseline Heuristic (Indicator only)
   weakest_link_narrator_id: string;
   computational_baseline_grade?: "SAHIH_ISNAD" | "HASAN_ISNAD" | "DAEEF_ISNAD";
   
   // Scholarly Critical Apparatus
-  corroborating_chains?: string[];     // CURIEs of parallel chains (mutaba'at / shawahid)
-  illah_notes?: string;                // Hidden defects identified by classical critics
+  corroborating_chains?: string[];
+  illah_notes?: string;
   scholar_verdict: "SAHIH" | "HASAN" | "DAEEF" | "MAWDU";
-  evaluator_authority: string;         // e.g. "scholar:al_tirmidhi", "scholar:al_nawawi"
+  evaluator_authority: string;
   evaluator_citation: CitationLocator;
   
   verification_status: VerificationStatus;
@@ -225,64 +256,12 @@ export interface ChainAssessment {
 
 ---
 
-## 6. Modeling Hadith Multi-Variants (*Takhreej*)
+## 7. W3C PROV-O & Standards Mapping
 
-To resolve multi-variant narratives without flattening, Munasabat implements a three-tier hierarchy:
-
-```
-[ HadithReport ]  <--- Conceptual Identity: "The Expedition of Musa & Al-Khidr"
-       ^
-       | (INSTANCE_OF)
-       +---> [ HadithOccurrence: Bukhari #74 ]   (Kitab al-Ilm: Seeking knowledge)
-       |           |---> TransmissionChain A: [Humaydi -> Sufyan -> ...]
-       |
-       +---> [ HadithOccurrence: Bukhari #3401 ] (Ahadith al-Anbiya: Prophetic narrative)
-       |           |---> TransmissionChain B: [Ali b. al-Madini -> Sufyan -> Amr -> ...]
-       |
-       +---> [ HadithOccurrence: Bukhari #4725 ] (Kitab al-Tafsir: Exegetical breakdown)
-       |           |---> TransmissionChain C: [Sa'id ibn Jubayr -> ...]
-       |
-       +---> [ HadithOccurrence: Bukhari #4726 ] (Kitab al-Tafsir: Ibn Jurayj variant analysis)
-                   | (VARIANT_OF) ---> Bukhari #4725
-```
-
----
-
-## 7. Epistemology State Machine & Hash Scope
-
-### 7.1 Permitted Combinations Matrix
-
-| Evidence Type | Derivation Method | Verification Status | Dispute Status | Display Badge in UI |
-| :--- | :--- | :--- | :--- | :--- |
-| `DIRECT_TEXTUAL` | `MANUAL_CURATION` | `SCHOLAR_REVIEWED` | `UNDISPUTED` | Verified Classical Citation |
-| `DIRECT_TEXTUAL` | `LLM_SEMANTIC_INFERENCE`| `PROPOSED` | `UNDISPUTED` | AI Text Extraction (Unverified) |
-| `DIRECT_TEXTUAL` | `LLM_SEMANTIC_INFERENCE`| `SCHOLAR_REVIEWED` | `UNDISPUTED` | Human-Verified AI Extraction |
-| `SCHOLARLY_ATTESTATION`| `RULE_BASED_PARSER` | `SOURCE_CHECKED` | `UNDISPUTED` | Parser Matched (Source Checked) |
-| `STRUCTURAL_MUNASABAH` | `MANUAL_CURATION` | `SCHOLAR_REVIEWED` | `UNDISPUTED` | Classical Munāsabah (Al-Biqa'i) |
-| Any | Any | `SCHOLAR_REVIEWED` | `CONTESTED_IKHTILAF` | Contested / Ikhtilāf Documented |
-
-### 7.2 Immutable Checksum Scope
-The `sha256_checksum` is calculated strictly over the **immutable semantic core**:
-```
-hash_input = UTF8(
-  subject_id + "|" +
-  predicate + "|" +
-  object_id + "|" +
-  evidence_type + "|" +
-  sorted_evidence_citations_json + "|" +
-  license_metadata + "|" +
-  contributor_id + "|" +
-  created_at
-)
-```
-Mutable workflow fields (`verification_status`, `dispute_status`, `reviewed_by`, `dispute_notes`, `updated_at`) do not alter the foundational content checksum; workflow transitions append signed `ReviewEvent` records into an audit log.
-
----
-
-## 8. Prior Art & Academic Grounding
-
-Munasabat builds upon and acknowledges foundational work in digital Islamic humanities:
-- **Linguistic Corpus:** University of Leeds *Quranic Arabic Corpus* (Dukes, 2011).
-- **Narrator Resolution & Linkage:** *EviLink-NA* (Abstention-aware narrator entity linking) and *NarratorsKG* (AR-Sanad 280K benchmark).
-- **Ontology Precedents:** *SemanticHadith* (RDF Hadith modeling) and *SemanticTafsir* (Tabari KG, 2026).
-- **Provenance Standard:** W3C PROV-O (used as an export serialization target).
+Munasabat exports natively to international standards:
+- `Assertion` $\rightarrow$ `prov:Entity` (attributed claim)
+- `ReviewEvent` $\rightarrow$ `prov:Activity`
+- `Contributor / Reviewer` $\rightarrow$ `prov:Agent`
+- `wasDerivedFrom` $\rightarrow$ Points to `SourceManifestation` / `CitationLocator`
+- `wasAttributedTo` $\rightarrow$ Points to `scholar:...` or `contributor:...`
+- `Text Spans` $\rightarrow$ W3C Web Annotation Data Model (`TextQuoteSelector`)

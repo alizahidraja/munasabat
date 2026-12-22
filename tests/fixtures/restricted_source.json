@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/assertion.schema.json",
+  "test_description": "Proves that an assertion citing a copyrighted or rights-restricted work can provide exact bibliographic coordinates and hashes without unlawfully redistributing the proprietary text payload.",
+  "id": "assertion:proprietary_exegesis_citation_01",
+  "subject_id": "quran:18:65",
+  "predicate": "INTERPRETS_MEANING",
+  "object_id": "concept:theology:ladunni_knowledge",
+  "evidence": [
+    {
+      "manifestation_id": "manifestation:modern_oxford_tabari_translation:oxford_univ_press:1987",
+      "volume": 1,
+      "page": 142,
+      "passage_text_ar": "فَوَجَدَا عَبْدًا مِّنْ عِبَادِنَا آتَيْنَاهُ رَحْمَةً مِّنْ عِندِنَا وَعَلَّمْنَاهُ مِن لَّدُنَّا عِلْمًا",
+      "passage_text_en": null,
+      "redistribution_policy": "RESTRICTED_COMMERCIAL_COPYRIGHT",
+      "citation_hash_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "precision_level": 3,
+      "locator_exact": true
+    }
+  ],
+  "license_metadata": "PER_SOURCE_PERMISSION",
+  "verification_status": "SOURCE_CHECKED",
+  "dispute_status": "UNDISPUTED"
+}

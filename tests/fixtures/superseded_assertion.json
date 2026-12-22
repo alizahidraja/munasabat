@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/assertion.schema.json",
+  "test_description": "Proves that when an imprecise assertion is refined by a higher-precision citation, the original record transitions to SUPERSEDED and points to its replacement without deletion.",
+  "original_assertion": {
+    "id": "assertion:bukhari_4725_vague_ref",
+    "subject_id": "hadith:occurrence:bukhari:canonical:4725",
+    "predicate": "EXPLAINS_BACKGROUND",
+    "object_id": "quran:18:60",
+    "lifecycle": "SUPERSEDED",
+    "superseded_by": "assertion:bukhari_4725_dar_tawq_exact_p214",
+    "superseded_at": "2026-12-21T14:30:00Z",
+    "supersession_rationale": "Replaced Chapter-only citation with exact physical volume and page locator from Dar al-Tawq al-Najat edition."
+  },
+  "refined_assertion": {
+    "id": "assertion:bukhari_4725_dar_tawq_exact_p214",
+    "subject_id": "hadith:occurrence:bukhari:canonical:4725",
+    "predicate": "EXPLAINS_BACKGROUND",
+    "object_id": "quran:18:60",
+    "lifecycle": "ACTIVE",
+    "evidence": [
+      {
+        "manifestation_id": "manifestation:bukhari:dar_tawq_najat:1422",
+        "volume": 6,
+        "page": 214,
+        "hadith_no": 4725,
+        "precision_level": 3,
+        "locator_exact": true
+      }
+    ],
+    "verification_status": "SOURCE_CHECKED"
+  }
+}
