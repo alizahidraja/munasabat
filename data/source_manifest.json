@@ -1,0 +1,64 @@
+{
+  "$schema": "../schema/source_manifest.schema.json",
+  "manifest_version": "0.1",
+  "generated_at": "2026-12-30T03:25:00Z",
+  "sources": [
+    {
+      "source_id": "source:local:quran_text",
+      "source_name": "Tanzil / QURAN-NLP Local Quran Extract",
+      "version": "1.0",
+      "format": "csv",
+      "license": "CC-BY-3.0",
+      "redistribution": "ALLOWED_VERBATIM",
+      "commercial_use": "ALLOWED",
+      "attribution_required": true,
+      "attribution_statement": "Text from Tanzil Project (tanzil.net), CC BY 3.0."
+    },
+    {
+      "source_id": "source:local:kaggle_hadiths",
+      "source_name": "Cleaned Canonical Hadiths (Kaggle / QURAN-NLP)",
+      "version": "1.0",
+      "format": "csv",
+      "license": "RESEARCH_USE_ONLY",
+      "redistribution": "RESTRICTED",
+      "commercial_use": "RESTRICTED",
+      "attribution_required": true,
+      "attribution_statement": "Extracted from local research compilation; cross-referenced against canonical editions."
+    },
+    {
+      "source_id": "source:local:kaggle_rawis",
+      "source_name": "Hadith Narrators Biographical Registry",
+      "version": "1.0",
+      "format": "csv",
+      "license": "RESEARCH_USE_ONLY",
+      "redistribution": "RESTRICTED",
+      "commercial_use": "RESTRICTED",
+      "attribution_required": true,
+      "attribution_statement": "Biographical registry compiled from classical Jarh wa Ta'deel authorities."
+    },
+    {
+      "source_id": "source:mendeley:sanadset_v5",
+      "source_name": "Sanadset 650K Data on Hadith Narrators",
+      "version": "5.0",
+      "doi": "10.17632/5xth87zwb5.5",
+      "format": "csv",
+      "license": "CC-BY-4.0",
+      "redistribution": "ALLOWED",
+      "commercial_use": "ALLOWED",
+      "attribution_required": true,
+      "attribution_statement": "Mghari, M., Bouras, O., & El Hibaoui, A. (2024). Sanadset: 650K Data on Hadith Narrators. Mendeley Data, V5."
+    },
+    {
+      "source_id": "source:early_islamic_works:catalog",
+      "source_name": "Early Islamic Works Catalogue",
+      "version": "2026-12",
+      "source_url": "https://islamicworks.vercel.app/dataset",
+      "format": "jsonl",
+      "license": "CC-BY-4.0",
+      "redistribution": "ALLOWED",
+      "commercial_use": "ALLOWED",
+      "attribution_required": true,
+      "attribution_statement": "Early Islamic Works (islamicworks.vercel.app), CC BY 4.0."
+    }
+  ]
+}
