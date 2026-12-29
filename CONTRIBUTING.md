@@ -24,7 +24,8 @@ Every contributed assertion must satisfy the **Munasabat Ingestion Contract**:
 - **Honest Derivation Method:**
   - A human specialist directly transcribing and verifying a citation must use `MANUAL_CURATION`.
   - A deterministic citation or chapter parser must use `RULE_BASED_PARSER`.
-  - An automated script or machine learning model suggesting a link must use `LLM_SEMANTIC_INFERENCE`.
+  - Morphological alignment against classical lexicons must use `MORPHOLOGICAL_ALIGNMENT`.
+  - Note: Munasabat canonical data does not accept unverified machine learning output; all assertions must be grounded in primary textual or exegetical citations.
 
 ---
 

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://munasabat.org/schema/assertion.schema.json",
   "title": "Munasabat Canonical Schema",
-  "description": "JSON Schema for Munasabat assertions, occurrences, transmission chains, and candidate fixtures (v0.2).",
+  "description": "Strict JSON Schema for Munasabat assertions, occurrences, transmission chains, and candidate fixtures (v0.2).",
   "type": "object",
   "definitions": {
     "CitationLocator": {
@@ -33,10 +33,22 @@
     "Transmitter": {
       "type": "object",
       "properties": {
-        "scholar_id": { "type": "string" },
-        "name": { "type": "string" },
-        "tabaqah": { "type": "string" },
-        "reliability_grade": { "type": "string" },
+        "scholar_id": { "type": "string", "pattern": "^scholar:rawi:[A-Za-z0-9_]+$" },
+        "name": { "type": "string", "minLength": 1 },
+        "tabaqah": { "type": "string", "minLength": 1 },
+        "reliability_grade": {
+          "type": "string",
+          "enum": [
+            "UNASSIGNED",
+            "THIQAH_THABT",
+            "THIQAH",
+            "SADUQ",
+            "SADUQ_YAHIM",
+            "DAEEF",
+            "MATRUK",
+            "KADHDHAB"
+          ]
+        },
         "death_year_ah": { "type": ["string", "integer"] }
       },
       "required": ["scholar_id", "name", "tabaqah", "reliability_grade"]
@@ -47,15 +59,19 @@
         "chain_role": { "type": "string", "enum": ["OUTER_COMPILER_CHAIN"] },
         "transmitters": {
           "type": "array",
+          "minItems": 1,
           "items": { "$ref": "#/definitions/Transmitter" }
         },
         "continuity_status": {
           "type": "string",
-          "enum": ["MUTTASIL", "MUNQATI", "MUDAL", "MURSAL", "MUALLAQ", "UNVERIFIED_EXTRACTION"]
+          "enum": ["UNVERIFIED_EXTRACTION", "MUTTASIL", "MUNQATI", "MUDAL", "MURSAL", "MUALLAQ"]
         },
         "continuity_note": { "type": "string" },
-        "derivation_method": { "type": "string" },
-        "review_status": { "type": "string" },
+        "derivation_method": {
+          "type": "string",
+          "enum": ["MANUAL_CURATION", "RULE_BASED_PARSER", "MORPHOLOGICAL_ALIGNMENT", "SCHOLARLY_ATTESTATION"]
+        },
+        "review_status": { "type": "string", "enum": ["PROPOSED", "SOURCE_CHECKED", "SCHOLAR_REVIEWED", "SUPERSEDED"] },
         "lead": { "type": "boolean" }
       },
       "required": ["chain_role", "transmitters", "continuity_status", "derivation_method", "review_status", "lead"]
@@ -68,14 +84,18 @@
         "branch_transmitter": { "type": "string" },
         "transmitters": {
           "type": "array",
+          "minItems": 1,
           "items": { "$ref": "#/definitions/Transmitter" }
         },
         "continuity_status": {
           "type": "string",
-          "enum": ["MUTTASIL", "MUNQATI", "MUDAL", "MURSAL", "MUALLAQ", "UNVERIFIED_EXTRACTION"]
+          "enum": ["UNVERIFIED_EXTRACTION", "MUTTASIL", "MUNQATI", "MUDAL", "MURSAL", "MUALLAQ"]
         },
-        "derivation_method": { "type": "string" },
-        "review_status": { "type": "string" },
+        "derivation_method": {
+          "type": "string",
+          "enum": ["MANUAL_CURATION", "RULE_BASED_PARSER", "MORPHOLOGICAL_ALIGNMENT", "SCHOLARLY_ATTESTATION"]
+        },
+        "review_status": { "type": "string", "enum": ["PROPOSED", "SOURCE_CHECKED", "SCHOLAR_REVIEWED", "SUPERSEDED"] },
         "lead": { "type": "boolean" },
         "notes": { "type": "string" }
       },
@@ -130,11 +150,12 @@
           },
           "required": ["status", "method"]
         },
-        "text_ar": { "type": "string" },
+        "text_ar": { "type": "string", "minLength": 1 },
         "text_en": { "type": "string" },
         "outer_chain": { "$ref": "#/definitions/OuterChain" },
         "transmission_branches": {
           "type": "array",
+          "minItems": 1,
           "items": { "$ref": "#/definitions/TransmissionBranch" }
         },
         "embedded_report": { "$ref": "#/definitions/EmbeddedReport" }
@@ -146,6 +167,10 @@
         "reconciliation",
         "text_ar",
         "embedded_report"
+      ],
+      "anyOf": [
+        { "required": ["outer_chain"] },
+        { "required": ["transmission_branches"] }
       ]
     },
     "Assertion": {
@@ -156,7 +181,10 @@
         "predicate": { "type": "string" },
         "object_id": { "type": "string" },
         "evidence_type": { "type": "string" },
-        "derivation_method": { "type": "string" },
+        "derivation_method": {
+          "type": "string",
+          "enum": ["MANUAL_CURATION", "RULE_BASED_PARSER", "MORPHOLOGICAL_ALIGNMENT", "SCHOLARLY_ATTESTATION"]
+        },
         "verification_status": { "type": "string" },
         "dispute_status": { "type": "string" },
         "lifecycle": { "type": "string" },
@@ -177,11 +205,13 @@
     "lead": { "type": "boolean" },
     "occurrences": {
       "type": "array",
+      "minItems": 1,
       "items": { "$ref": "#/definitions/Occurrence" }
     },
     "assertions": {
       "type": "array",
       "items": { "$ref": "#/definitions/Assertion" }
     }
-  }
+  },
+  "required": ["dataset_id", "generated_at", "review_status", "lead", "occurrences"]
 }

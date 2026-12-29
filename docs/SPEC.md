@@ -103,7 +103,7 @@ export type DerivationMethod =
   | "MANUAL_CURATION"         // Entered or attested by a qualified human specialist
   | "RULE_BASED_PARSER"       // Extracted via deterministic citation or chapter parser
   | "MORPHOLOGICAL_ALIGNMENT" // Matched via morphological lexicon
-  | "LLM_SEMANTIC_INFERENCE"; // Suggested via machine learning or vector similarity
+  | "SCHOLARLY_ATTESTATION";  // Derived from explicit classical commentary or sharh citation
 
 export type VerificationStatus =
   | "PROPOSED"                // Ingested draft, pending source check
@@ -156,7 +156,7 @@ export interface Assertion {
   lifecycle: AssertionLifecycle;
   
   // Epistemic Rendering Flags
-  lead: boolean;              // true = dashed UI lead (PROPOSED/LLM); false = solid attested fact
+  lead: boolean;              // true = dashed UI lead (unreviewed PROPOSED extraction); false = solid attested fact
   attestation_tier: "A" | "B" | "C" | "D" | "E"; // A=2+ independent works/chains; E=inferred
   
   // Cross-Assertion Dispute Linkage (Ikhtilaf)

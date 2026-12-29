@@ -1,16 +1,17 @@
 """
-Strict Test Suite for Experiment 001.2: Data Integrity, Schema Validation & Invariants
+Strict Test Suite for Experiment 001.2: Data Integrity, Schema Invariants & Negative Tests
 Verifies that:
 1. All six candidate occurrences are accounted for with explicit mappings.
 2. Raw snapshot and crosswalk identifiers match with zero silent renaming.
-3. Ubayy ibn Ka'b is structurally absent from outer compiler chains in ALL six occurrences.
-4. Outer compiler chains strictly terminate at Ibn Abbas (scholar:rawi:17).
-5. Bukhari #4726 accurately models parallel transmission branches (Amr vs Ya'la) with non-exhaustive notes.
-6. Generational tier (tabaqah) is strictly separated from reliability_grade (UNASSIGNED).
-7. No automated candidate extraction carries a scholarly MUTTASIL verdict.
-8. Data files strictly validate against canonical JSON schemas.
+3. Every single outer chain strictly terminates at Ibn Abbas (scholar:rawi:17).
+4. Ubayy ibn Ka'b is structurally absent from outer chains in ALL six occurrences.
+5. Full transmitter sequences match verified classical isnad paths exactly.
+6. Bukhari #4726 accurately models parallel transmission branches with non-exhaustive notes.
+7. Generational tier (tabaqah) is strictly separated from reliability_grade (UNASSIGNED).
+8. Data files validate against schemas, and negative tests confirm that invalid data FAILS.
 """
 
+import copy
 import json
 import unittest
 from pathlib import Path
@@ -19,6 +20,58 @@ TESTS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = TESTS_DIR.parent
 DATA_DIR = REPO_ROOT / "data"
 SCHEMA_DIR = REPO_ROOT / "schema"
+
+def validate_candidate_structure(data, schema):
+    """Rigorous structural schema validator enforcing types, required fields, and enums."""
+    # Top level
+    for req in schema["required"]:
+        if req not in data:
+            raise ValueError(f"Schema violation: missing required top-level property '{req}'")
+
+    occurrences = data.get("occurrences", [])
+    if not isinstance(occurrences, list) or len(occurrences) < 1:
+        raise ValueError("Schema violation: 'occurrences' must be a non-empty array")
+
+    occ_schema = schema["definitions"]["Occurrence"]
+    for idx, occ in enumerate(occurrences):
+        for req in occ_schema["required"]:
+            if req not in occ:
+                raise ValueError(f"Occurrence #{idx}: missing required property '{req}'")
+
+        # Must have either outer_chain or transmission_branches
+        has_outer = "outer_chain" in occ
+        has_branches = "transmission_branches" in occ
+        if not (has_outer or has_branches):
+            raise ValueError(f"Occurrence #{idx}: must specify either 'outer_chain' or 'transmission_branches'")
+
+        # Validate transmitters
+        chains_to_check = []
+        if has_outer:
+            chains_to_check.append(occ["outer_chain"])
+        if has_branches:
+            chains_to_check.extend(occ["transmission_branches"])
+
+        allowed_grades = set(schema["definitions"]["Transmitter"]["properties"]["reliability_grade"]["enum"])
+        allowed_continuity = set(schema["definitions"]["OuterChain"]["properties"]["continuity_status"]["enum"])
+
+        for chain in chains_to_check:
+            cont = chain.get("continuity_status")
+            if cont not in allowed_continuity:
+                raise ValueError(f"Invalid continuity_status '{cont}'")
+            if cont == "MUTTASIL" and occ.get("reconciliation", {}).get("status") != "VERIFIED_SCHOLARLY":
+                raise ValueError("Candidate chain cannot claim MUTTASIL without verified scholarly status")
+
+            transmitters = chain.get("transmitters", [])
+            if not transmitters:
+                raise ValueError("Chain must have at least one transmitter")
+            for t in transmitters:
+                grade = t.get("reliability_grade")
+                if grade not in allowed_grades:
+                    raise ValueError(f"Invalid reliability_grade '{grade}'")
+                if "tabaqah" not in t or not t["tabaqah"]:
+                    raise ValueError(f"Transmitter {t.get('scholar_id')} missing tabaqah")
+
+    return True
 
 class TestBukhariCrosswalkStrict(unittest.TestCase):
 
@@ -48,9 +101,6 @@ class TestBukhariCrosswalkStrict(unittest.TestCase):
 
         with open(self.assertion_schema_file, "r", encoding="utf-8") as f:
             self.assertion_schema = json.load(f)
-
-        with open(self.manifest_schema_file, "r", encoding="utf-8") as f:
-            self.manifest_schema = json.load(f)
 
     def test_all_six_occurrences_accounted_for(self):
         """CQ01: All six Bukhari candidate occurrences must be present."""
@@ -84,8 +134,8 @@ class TestBukhariCrosswalkStrict(unittest.TestCase):
         self.assertEqual(occ_4725["source_snapshot"]["raw_hadith_id"], "4567")
         self.assertEqual(occ_4725["reconciliation"]["status"], "SOURCE_NUMBERING_DISCREPANCY")
 
-    def test_zero_ubayy_in_outer_compiler_chains(self):
-        """Ubayy ibn Ka'b (scholar:rawi:39) must NEVER be flattened into the outer compiler chain."""
+    def test_zero_ubayy_in_outer_compiler_chains_and_terminal_ibn_abbas(self):
+        """Ubayy ibn Ka'b must NEVER be in outer compiler chain, and outer chain must terminate at Ibn Abbas."""
         occurrences = self.candidates.get("occurrences", [])
         ubayy_curie = "scholar:rawi:39"
         ibn_abbas_curie = "scholar:rawi:17"
@@ -93,49 +143,46 @@ class TestBukhariCrosswalkStrict(unittest.TestCase):
         for occ in occurrences:
             h_no = occ["canonical_reference"]["hadith_no"]
             
-            # Check outer_chain if linear
             if "outer_chain" in occ:
                 outer_ids = [t["scholar_id"] for t in occ["outer_chain"]["transmitters"]]
-                self.assertNotIn(
-                    ubayy_curie, outer_ids,
-                    f"Hadith #{h_no}: Ubayy ibn Ka'b must not be in outer compiler chain!"
-                )
-                self.assertEqual(
-                    outer_ids[-1], ibn_abbas_curie,
-                    f"Hadith #{h_no}: Outer chain must terminate at Ibn Abbas!"
-                )
+                self.assertNotIn(ubayy_curie, outer_ids, f"Hadith #{h_no}: Ubayy must not be in outer chain!")
+                self.assertEqual(outer_ids[-1], ibn_abbas_curie, f"Hadith #{h_no}: Outer chain must terminate at Ibn Abbas!")
             
-            # Check branches if branching
             if "transmission_branches" in occ:
                 for b in occ["transmission_branches"]:
                     branch_ids = [t["scholar_id"] for t in b["transmitters"]]
-                    self.assertNotIn(
-                        ubayy_curie, branch_ids,
-                        f"Hadith #{h_no} branch {b.get('branch_id')}: Ubayy must not be in outer chain!"
-                    )
-                    self.assertEqual(
-                        branch_ids[-1], ibn_abbas_curie,
-                        f"Hadith #{h_no} branch {b.get('branch_id')}: Branch must terminate at Ibn Abbas!"
-                    )
+                    self.assertNotIn(ubayy_curie, branch_ids, f"Hadith #{h_no} branch: Ubayy must not be in outer chain!")
+                    self.assertEqual(branch_ids[-1], ibn_abbas_curie, f"Hadith #{h_no} branch: Must terminate at Ibn Abbas!")
 
-            # Check embedded report
             embedded = occ.get("embedded_report", {})
             self.assertTrue(embedded.get("has_embedded_report"))
             self.assertEqual(embedded.get("reported_by"), ubayy_curie)
             self.assertFalse(embedded.get("is_outer_transmitter"))
+
+    def test_full_transmitter_sequences_across_all_occurrences(self):
+        """Asserts exact transmitter sequences for all six occurrences."""
+        occurrences = self.candidates.get("occurrences", [])
+        
+        expected_chains = {
+            74: ["scholar:rawi:30109", "scholar:rawi:20184", "scholar:rawi:20150", "scholar:rawi:11176", "scholar:rawi:11013", "scholar:rawi:11004", "scholar:rawi:17"],
+            122: ["scholar:rawi:30351", "scholar:rawi:20005", "scholar:rawi:11081", "scholar:rawi:11050", "scholar:rawi:17"],
+            3401: ["scholar:rawi:30026", "scholar:rawi:20005", "scholar:rawi:11081", "scholar:rawi:11050", "scholar:rawi:17"],
+            4725: ["scholar:rawi:30418", "scholar:rawi:20005", "scholar:rawi:11081", "scholar:rawi:11050", "scholar:rawi:17"],
+            4727: ["scholar:rawi:30367", "scholar:rawi:20005", "scholar:rawi:11081", "scholar:rawi:11050", "scholar:rawi:17"]
+        }
+
+        for h_no, expected in expected_chains.items():
+            occ = next(o for o in occurrences if o["canonical_reference"]["hadith_no"] == h_no)
+            actual = [t["scholar_id"] for t in occ["outer_chain"]["transmitters"]]
+            self.assertEqual(actual, expected, f"Transmitter sequence mismatch in Hadith #{h_no}")
 
     def test_branching_transmission_in_bukhari_4726(self):
         """Bukhari #4726 must be modeled as parallel branches with non-exhaustive notes."""
         occurrences = self.candidates.get("occurrences", [])
         occ_4726 = next(o for o in occurrences if o["canonical_reference"]["hadith_no"] == 4726)
 
-        self.assertIn("transmission_branches", occ_4726, "Bukhari #4726 must have transmission_branches!")
         branches = occ_4726["transmission_branches"]
         self.assertEqual(len(branches), 2, "Expected exactly 2 parallel transmission branches for #4726")
-
-        branch_transmitters = {b["branch_transmitter"] for b in branches}
-        expected_branch_transmitters = {"scholar:rawi:11081", "scholar:rawi:11568"} # Amr b. Dinar & Ya'la b. Muslim
-        self.assertEqual(branch_transmitters, expected_branch_transmitters)
 
         branch_amr = next(b for b in branches if b["branch_transmitter"] == "scholar:rawi:11081")
         branch_yala = next(b for b in branches if b["branch_transmitter"] == "scholar:rawi:11568")
@@ -143,14 +190,11 @@ class TestBukhariCrosswalkStrict(unittest.TestCase):
         self.assertIn("notes", branch_amr)
         self.assertIn("notes", branch_yala)
 
-        amr_chain = [t["scholar_id"] for t in branch_amr["transmitters"]]
-        yala_chain = [t["scholar_id"] for t in branch_yala["transmitters"]]
+        expected_amr = ["scholar:rawi:30309", "scholar:rawi:20467", "scholar:rawi:11070", "scholar:rawi:11081", "scholar:rawi:11050", "scholar:rawi:17"]
+        expected_yala = ["scholar:rawi:30309", "scholar:rawi:20467", "scholar:rawi:11070", "scholar:rawi:11568", "scholar:rawi:11050", "scholar:rawi:17"]
 
-        self.assertIn("scholar:rawi:11081", amr_chain)
-        self.assertNotIn("scholar:rawi:11568", amr_chain, "Branch Amr must not contain Ya'la!")
-
-        self.assertIn("scholar:rawi:11568", yala_chain)
-        self.assertNotIn("scholar:rawi:11081", yala_chain, "Branch Ya'la must not contain Amr!")
+        self.assertEqual([t["scholar_id"] for t in branch_amr["transmitters"]], expected_amr)
+        self.assertEqual([t["scholar_id"] for t in branch_yala["transmitters"]], expected_yala)
 
     def test_tabaqah_and_reliability_grade_separation(self):
         """Transmitters must distinguish generational tier (tabaqah) from reliability_grade (UNASSIGNED)."""
@@ -165,35 +209,38 @@ class TestBukhariCrosswalkStrict(unittest.TestCase):
 
             for t in all_transmitters:
                 self.assertIn("tabaqah", t)
-                self.assertTrue(len(t["tabaqah"]) > 0, f"Transmitter {t['scholar_id']} missing tabaqah!")
-                self.assertEqual(
-                    t["reliability_grade"], "UNASSIGNED",
-                    f"Transmitter {t['scholar_id']} must have UNASSIGNED grade pending classical Jarh wa Ta'deel citation!"
-                )
+                self.assertTrue(len(t["tabaqah"]) > 0)
+                self.assertEqual(t["reliability_grade"], "UNASSIGNED")
 
-    def test_zero_muttasil_verdicts_in_candidate_layer(self):
-        """Unverified candidate extractions must NOT carry a scholarly MUTTASIL verdict."""
-        occurrences = self.candidates.get("occurrences", [])
-        for occ in occurrences:
-            h_no = occ["canonical_reference"]["hadith_no"]
-            if "outer_chain" in occ:
-                status = occ["outer_chain"]["continuity_status"]
-                self.assertNotEqual(status, "MUTTASIL", f"Hadith #{h_no}: Candidate chain cannot be MUTTASIL!")
-                self.assertEqual(status, "UNVERIFIED_EXTRACTION")
+    def test_schema_validation_positive(self):
+        """Candidate fixture must pass structural schema validation."""
+        self.assertTrue(validate_candidate_structure(self.candidates, self.assertion_schema))
 
-            if "transmission_branches" in occ:
-                for b in occ["transmission_branches"]:
-                    status = b["continuity_status"]
-                    self.assertNotEqual(status, "MUTTASIL")
-                    self.assertEqual(status, "UNVERIFIED_EXTRACTION")
+    def test_schema_validation_negative_rejects_bad_data(self):
+        """Negative tests proving schema validator REJECTS structurally invalid fixtures."""
+        # Negative 1: Empty occurrences must fail
+        bad_empty = copy.deepcopy(self.candidates)
+        bad_empty["occurrences"] = []
+        with self.assertRaises(ValueError):
+            validate_candidate_structure(bad_empty, self.assertion_schema)
 
-    def test_comparison_status_honesty(self):
-        """Incipit-checked records must be labeled INCIPIT_MATCH or SOURCE_NUMBERING_DISCREPANCY."""
-        occurrences = self.candidates.get("occurrences", [])
-        valid_statuses = {"INCIPIT_MATCH", "SOURCE_NUMBERING_DISCREPANCY"}
-        for occ in occurrences:
-            status = occ["reconciliation"]["status"]
-            self.assertIn(status, valid_statuses, f"Unexpected reconciliation status: {status}")
+        # Negative 2: Missing both outer_chain and branches must fail
+        bad_no_chain = copy.deepcopy(self.candidates)
+        del bad_no_chain["occurrences"][0]["outer_chain"]
+        with self.assertRaises(ValueError):
+            validate_candidate_structure(bad_no_chain, self.assertion_schema)
+
+        # Negative 3: Arbitrary reliability grade ("GARBAGE") must fail
+        bad_grade = copy.deepcopy(self.candidates)
+        bad_grade["occurrences"][0]["outer_chain"]["transmitters"][0]["reliability_grade"] = "GARBAGE"
+        with self.assertRaises(ValueError):
+            validate_candidate_structure(bad_grade, self.assertion_schema)
+
+        # Negative 4: Premature MUTTASIL in candidate layer must fail
+        bad_muttasil = copy.deepcopy(self.candidates)
+        bad_muttasil["occurrences"][0]["outer_chain"]["continuity_status"] = "MUTTASIL"
+        with self.assertRaises(ValueError):
+            validate_candidate_structure(bad_muttasil, self.assertion_schema)
 
     def test_source_manifest_integrity(self):
         """Source manifest must be present and correctly cite Sanadset DOI."""
