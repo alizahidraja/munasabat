@@ -239,7 +239,7 @@ export interface ChainAssessment {
   id: string;
   hadith_occurrence_id: string;
   ordered_transmitters: string[];
-  continuity_status: "MUTTASIL" | "MUNQATI" | "MUDAL" | "MURSAL" | "MUALLAQ";
+  continuity_status: "MUTTASIL" | "MUNQATI" | "MUDAL" | "MURSAL" | "MUALLAQ" | "UNVERIFIED_EXTRACTION";
   
   // Computational Baseline Heuristic (Indicator only)
   weakest_link_narrator_id: string;
@@ -253,6 +253,28 @@ export interface ChainAssessment {
   evaluator_citation: CitationLocator;
   
   verification_status: VerificationStatus;
+}
+
+export interface TransmissionChain {
+  id: string;
+  occurrence_id: string;
+  chain_role: "OUTER_COMPILER_CHAIN" | "MATN_EMBEDDED_CHAIN";
+  branch_id?: string;                  // e.g. "branch:amr_ibn_dinar" vs "branch:yala_ibn_muslim" in #4726
+  parent_chain_id?: string;            // Links embedded report to outer chain
+  ordered_transmitters: string[];      // Strictly chronological: nearest compiler to source
+  continuity_status: "MUTTASIL" | "MUNQATI" | "MUDAL" | "MURSAL" | "MUALLAQ" | "UNVERIFIED_EXTRACTION";
+  continuity_note?: string;            // e.g. "Outer chain ends at Ibn Abbas; embeds Ubayy in dialogue"
+  verification_status: VerificationStatus;
+}
+
+export interface EmbeddedReport {
+  occurrence_id: string;
+  reported_by: string;                 // "scholar:rawi:39" (Ubayy ibn Ka'b)
+  attributed_to: string;               // "scholar:prophet_muhammad"
+  narrative_context_ar: string;        // e.g. "سؤال ابن عباس لأبي بن كعب لما ناظر الحر بن قيس"
+  is_outer_transmitter: boolean;       // Must be FALSE when cited inside matn dialogue
+  text_span_start?: number;
+  text_span_end?: number;
 }
 ```
 

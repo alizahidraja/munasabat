@@ -92,6 +92,10 @@
 - **`EVALUATED_BY`**
   - **Domain:** `TransmissionChain` | **Range:** `ChainAssessment`
   - **Inverse:** `EVALUATES_CHAIN`
+- **`EMBEDS_REPORT`**
+  - **Domain:** `HadithOccurrence` | **Range:** `Person`
+  - **Inverse:** `EMBEDDED_IN`
+  - **Semantics:** Asserts that an eyewitness or interlocutor is cited within the narrative dialogue of the matn rather than forming part of the outer compiler transmission isnad.
 
 ### 2.4 Narrative, Geographic & Linguistic Relations
 - **`MENTIONS_PERSON`**

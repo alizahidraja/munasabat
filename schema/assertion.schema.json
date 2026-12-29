@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://munasabat.org/schema/assertion.schema.json",
+  "title": "Munasabat Assertion Schema",
+  "description": "JSON Schema for Munasabat first-class evidence assertions, occurrences, and candidate fixtures (v0.2).",
+  "type": "object",
+  "definitions": {
+    "CitationLocator": {
+      "type": "object",
+      "properties": {
+        "manifestation_id": { "type": "string" },
+        "volume": { "type": "integer" },
+        "page": { "type": "integer" },
+        "hadith_no": { "type": "integer" },
+        "verse_range": { "type": "string" },
+        "passage_text_ar": { "type": ["string", "null"] },
+        "passage_text_en": { "type": ["string", "null"] },
+        "precision_level": { "type": "integer", "enum": [1, 2, 3, 4] },
+        "locator_exact": { "type": "boolean" },
+        "external_source_url": { "type": "string" }
+      },
+      "required": ["manifestation_id", "precision_level", "locator_exact"]
+    },
+    "TraditionContext": {
+      "type": "object",
+      "properties": {
+        "tradition": { "type": "string", "enum": ["Sunni", "Shia", "Ibadi", "General"] },
+        "school_of_jurisprudence": { "type": "string" },
+        "theological_affiliation": { "type": "string" }
+      },
+      "required": ["tradition"]
+    },
+    "Assertion": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "subject_id": { "type": "string" },
+        "predicate": {
+          "type": "string",
+          "enum": [
+            "STRUCTURALLY_COHERENT_WITH",
+            "SERVES_SURAH_THEME",
+            "EXPLAINS_BACKGROUND",
+            "ASBAB_AL_NUZUL_FOR",
+            "CITES_VERBATIM",
+            "INTERPRETS_MEANING",
+            "INSTANCE_OF",
+            "VARIANT_OF",
+            "DISPUTES",
+            "TRANSMITTED_TO",
+            "REPORTED_BY",
+            "CONTEMPORARY_OF",
+            "HAS_GRADE",
+            "EVALUATED_BY",
+            "EMBEDS_REPORT",
+            "MENTIONS_PERSON",
+            "OCCURRED_AT",
+            "PARTICIPATED_IN",
+            "HAS_ROOT",
+            "HAS_LEMMA",
+            "WITNESSED_BY",
+            "DOCUMENTED_ON"
+          ]
+        },
+        "object_id": { "type": "string" },
+        "evidence_type": {
+          "type": "string",
+          "enum": [
+            "DIRECT_TEXTUAL",
+            "SCHOLARLY_ATTESTATION",
+            "MORPHOLOGICAL_LEXICAL",
+            "HISTORICAL_GEOGRAPHIC",
+            "CHAIN_TRANSMISSION",
+            "STRUCTURAL_MUNASABAH"
+          ]
+        },
+        "derivation_method": {
+          "type": "string",
+          "enum": [
+            "MANUAL_CURATION",
+            "RULE_BASED_PARSER",
+            "MORPHOLOGICAL_ALIGNMENT",
+            "LLM_SEMANTIC_INFERENCE"
+          ]
+        },
+        "verification_status": {
+          "type": "string",
+          "enum": ["PROPOSED", "SOURCE_CHECKED", "SCHOLAR_REVIEWED", "SUPERSEDED"]
+        },
+        "dispute_status": {
+          "type": "string",
+          "enum": ["UNDISPUTED", "OPEN_INQUIRY", "CONTESTED_IKHTILAF", "RESOLVED_WITH_POSITIONS"]
+        },
+        "lifecycle": {
+          "type": "string",
+          "enum": ["ACTIVE", "SUPERSEDED", "RETRACTED", "WITHDRAWN"]
+        },
+        "lead": { "type": "boolean" },
+        "attestation_tier": { "type": "string", "enum": ["A", "B", "C", "D", "E"] },
+        "dispute_group_id": { "type": "string" },
+        "dispute_notes": { "type": "string" },
+        "license_metadata": {
+          "type": "string",
+          "enum": ["PUBLIC_DOMAIN", "CC_BY_4", "GPL_NC_RESTRICTED", "PER_SOURCE_PERMISSION"]
+        },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/CitationLocator" }
+        },
+        "tradition_contexts": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/TraditionContext" }
+        },
+        "contributor_id": { "type": "string" },
+        "reviewed_by": { "type": "array", "items": { "type": "string" } },
+        "created_at": { "type": "string" },
+        "updated_at": { "type": "string" },
+        "sha256_checksum": { "type": "string" }
+      },
+      "required": [
+        "id",
+        "subject_id",
+        "predicate",
+        "object_id",
+        "evidence_type",
+        "derivation_method",
+        "verification_status",
+        "dispute_status",
+        "evidence"
+      ]
+    }
+  },
+  "properties": {
+    "dataset_id": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "review_status": { "type": "string" },
+    "lead": { "type": "boolean" },
+    "occurrences": { "type": "array" },
+    "assertions": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/Assertion" }
+    }
+  }
+}
