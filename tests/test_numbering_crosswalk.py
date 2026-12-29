@@ -1,12 +1,14 @@
 """
-Strict Test Suite for Experiment 001.1: Data Integrity & Transmission Corrections
+Strict Test Suite for Experiment 001.2: Data Integrity, Schema Validation & Invariants
 Verifies that:
-1. All six candidate occurrences are accounted for.
+1. All six candidate occurrences are accounted for with explicit mappings.
 2. Raw snapshot and crosswalk identifiers match with zero silent renaming.
 3. Ubayy ibn Ka'b is structurally absent from outer compiler chains in ALL six occurrences.
-4. Bukhari #4726 accurately models parallel transmission branches (Amr vs Ya'la).
-5. No automated candidate extraction carries a scholarly MUTTASIL verdict.
-6. Schema files exist and validate.
+4. Outer compiler chains strictly terminate at Ibn Abbas (scholar:rawi:17).
+5. Bukhari #4726 accurately models parallel transmission branches (Amr vs Ya'la) with non-exhaustive notes.
+6. Generational tier (tabaqah) is strictly separated from reliability_grade (UNASSIGNED).
+7. No automated candidate extraction carries a scholarly MUTTASIL verdict.
+8. Data files strictly validate against canonical JSON schemas.
 """
 
 import json
@@ -25,13 +27,15 @@ class TestBukhariCrosswalkStrict(unittest.TestCase):
         self.crosswalk_csv_file = DATA_DIR / "discrepancies" / "bukhari_occurrence_crosswalk.csv"
         self.manifest_file = DATA_DIR / "source_manifest.json"
         self.raw_hadiths_file = DATA_DIR / "raw" / "bukhari_musa_khidr_raw.json"
-        self.schema_file = SCHEMA_DIR / "assertion.schema.json"
+        self.assertion_schema_file = SCHEMA_DIR / "assertion.schema.json"
+        self.manifest_schema_file = SCHEMA_DIR / "source_manifest.schema.json"
 
         self.assertTrue(self.crosswalk_json_file.exists(), "musa_khidr_candidates.json missing!")
         self.assertTrue(self.crosswalk_csv_file.exists(), "bukhari_occurrence_crosswalk.csv missing!")
         self.assertTrue(self.manifest_file.exists(), "source_manifest.json missing!")
         self.assertTrue(self.raw_hadiths_file.exists(), "bukhari_musa_khidr_raw.json missing!")
-        self.assertTrue(self.schema_file.exists(), "assertion.schema.json missing!")
+        self.assertTrue(self.assertion_schema_file.exists(), "assertion.schema.json missing!")
+        self.assertTrue(self.manifest_schema_file.exists(), "source_manifest.schema.json missing!")
 
         with open(self.crosswalk_json_file, "r", encoding="utf-8") as f:
             self.candidates = json.load(f)
@@ -42,8 +46,11 @@ class TestBukhariCrosswalkStrict(unittest.TestCase):
         with open(self.raw_hadiths_file, "r", encoding="utf-8") as f:
             self.raw_hadiths = {r["raw_id"]: r for r in json.load(f)}
 
-        with open(self.schema_file, "r", encoding="utf-8") as f:
-            self.schema = json.load(f)
+        with open(self.assertion_schema_file, "r", encoding="utf-8") as f:
+            self.assertion_schema = json.load(f)
+
+        with open(self.manifest_schema_file, "r", encoding="utf-8") as f:
+            self.manifest_schema = json.load(f)
 
     def test_all_six_occurrences_accounted_for(self):
         """CQ01: All six Bukhari candidate occurrences must be present."""
@@ -81,6 +88,7 @@ class TestBukhariCrosswalkStrict(unittest.TestCase):
         """Ubayy ibn Ka'b (scholar:rawi:39) must NEVER be flattened into the outer compiler chain."""
         occurrences = self.candidates.get("occurrences", [])
         ubayy_curie = "scholar:rawi:39"
+        ibn_abbas_curie = "scholar:rawi:17"
 
         for occ in occurrences:
             h_no = occ["canonical_reference"]["hadith_no"]
@@ -92,6 +100,10 @@ class TestBukhariCrosswalkStrict(unittest.TestCase):
                     ubayy_curie, outer_ids,
                     f"Hadith #{h_no}: Ubayy ibn Ka'b must not be in outer compiler chain!"
                 )
+                self.assertEqual(
+                    outer_ids[-1], ibn_abbas_curie,
+                    f"Hadith #{h_no}: Outer chain must terminate at Ibn Abbas!"
+                )
             
             # Check branches if branching
             if "transmission_branches" in occ:
@@ -101,6 +113,10 @@ class TestBukhariCrosswalkStrict(unittest.TestCase):
                         ubayy_curie, branch_ids,
                         f"Hadith #{h_no} branch {b.get('branch_id')}: Ubayy must not be in outer chain!"
                     )
+                    self.assertEqual(
+                        branch_ids[-1], ibn_abbas_curie,
+                        f"Hadith #{h_no} branch {b.get('branch_id')}: Branch must terminate at Ibn Abbas!"
+                    )
 
             # Check embedded report
             embedded = occ.get("embedded_report", {})
@@ -109,7 +125,7 @@ class TestBukhariCrosswalkStrict(unittest.TestCase):
             self.assertFalse(embedded.get("is_outer_transmitter"))
 
     def test_branching_transmission_in_bukhari_4726(self):
-        """Bukhari #4726 must be modeled as parallel branches (Amr vs Ya'la), not a flattened linear chain."""
+        """Bukhari #4726 must be modeled as parallel branches with non-exhaustive notes."""
         occurrences = self.candidates.get("occurrences", [])
         occ_4726 = next(o for o in occurrences if o["canonical_reference"]["hadith_no"] == 4726)
 
@@ -121,9 +137,11 @@ class TestBukhariCrosswalkStrict(unittest.TestCase):
         expected_branch_transmitters = {"scholar:rawi:11081", "scholar:rawi:11568"} # Amr b. Dinar & Ya'la b. Muslim
         self.assertEqual(branch_transmitters, expected_branch_transmitters)
 
-        # Ensure Branch A does not contain Ya'la, and Branch B does not contain Amr
         branch_amr = next(b for b in branches if b["branch_transmitter"] == "scholar:rawi:11081")
         branch_yala = next(b for b in branches if b["branch_transmitter"] == "scholar:rawi:11568")
+
+        self.assertIn("notes", branch_amr)
+        self.assertIn("notes", branch_yala)
 
         amr_chain = [t["scholar_id"] for t in branch_amr["transmitters"]]
         yala_chain = [t["scholar_id"] for t in branch_yala["transmitters"]]
@@ -133,6 +151,25 @@ class TestBukhariCrosswalkStrict(unittest.TestCase):
 
         self.assertIn("scholar:rawi:11568", yala_chain)
         self.assertNotIn("scholar:rawi:11081", yala_chain, "Branch Ya'la must not contain Amr!")
+
+    def test_tabaqah_and_reliability_grade_separation(self):
+        """Transmitters must distinguish generational tier (tabaqah) from reliability_grade (UNASSIGNED)."""
+        occurrences = self.candidates.get("occurrences", [])
+        for occ in occurrences:
+            all_transmitters = []
+            if "outer_chain" in occ:
+                all_transmitters.extend(occ["outer_chain"]["transmitters"])
+            if "transmission_branches" in occ:
+                for b in occ["transmission_branches"]:
+                    all_transmitters.extend(b["transmitters"])
+
+            for t in all_transmitters:
+                self.assertIn("tabaqah", t)
+                self.assertTrue(len(t["tabaqah"]) > 0, f"Transmitter {t['scholar_id']} missing tabaqah!")
+                self.assertEqual(
+                    t["reliability_grade"], "UNASSIGNED",
+                    f"Transmitter {t['scholar_id']} must have UNASSIGNED grade pending classical Jarh wa Ta'deel citation!"
+                )
 
     def test_zero_muttasil_verdicts_in_candidate_layer(self):
         """Unverified candidate extractions must NOT carry a scholarly MUTTASIL verdict."""

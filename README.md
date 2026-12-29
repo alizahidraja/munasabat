@@ -115,10 +115,12 @@ Rather than attempting to ingest millions of unreviewed records prematurely, Mun
 This pilot exercises the real-world complexity of classical Islamic scholarship:
 - **Quranic Anchor:** Surah Al-Kahf, Verses 18:60 to 18:82 (23 Ayat).
 - **Hadith Multi-Occurrences & Matn Variants (*Takhreej*):**
-  - **Sahih al-Bukhari #74** (*Kitab al-Ilm*): Musa addressing the children of Israel and being asked who is the most knowledgeable.
-  - **Sahih al-Bukhari #3401** (*Ahadith al-Anbiya*): The prophetic narrative through Ali ibn al-Madini $\rightarrow$ Sufyan ibn Uyaynah $\rightarrow$ Amr ibn Dinar $\rightarrow$ Sa'id ibn Jubayr $\rightarrow$ Ubayy ibn Ka'b.
-  - **Sahih al-Bukhari #4725** (*Kitab al-Tafsir*): Verse-by-verse exegesis through Sa'id ibn Jubayr.
-  - **Sahih al-Bukhari #4726** (*Kitab al-Tafsir*): Transmission via Ibn Jurayj explicitly contrasting textual variations between Amr ibn Dinar and Ya'la ibn Muslim.
+  - **Sahih al-Bukhari #74** (*Kitab al-Ilm*): Outer compiler chain terminates at Ibn Abbas; matn embeds dialogue calling upon Ubayy ibn Ka'b.
+  - **Sahih al-Bukhari #122** (*Kitab al-Ilm*): Outer compiler chain terminates at Ibn Abbas; matn preserves Sa'id ibn Jubayr's discussion on Nawf al-Bikali.
+  - **Sahih al-Bukhari #3401** (*Ahadith al-Anbiya*): The prophetic narrative through Ali ibn al-Madini $\rightarrow$ Sufyan ibn Uyaynah $\rightarrow$ Amr ibn Dinar $\rightarrow$ Sa'id ibn Jubayr $\rightarrow$ Ibn Abbas, embedding Ubayy's report.
+  - **Sahih al-Bukhari #4725** (*Kitab al-Tafsir*): Verse-by-verse exegesis through Al-Humaydi $\rightarrow$ Sufyan $\rightarrow$ Amr $\rightarrow$ Sa'id $\rightarrow$ Ibn Abbas.
+  - **Sahih al-Bukhari #4726** (*Kitab al-Tafsir*): Transmission via Ibn Jurayj explicitly branching between Amr ibn Dinar and Ya'la ibn Muslim.
+  - **Sahih al-Bukhari #4727** (*Kitab al-Tafsir*): Parallel transmission through Qutaybah ibn Sa'id $\rightarrow$ Sufyan $\rightarrow$ Amr $\rightarrow$ Sa'id $\rightarrow$ Ibn Abbas (noting chapter heading references 18:103).
 - **Narrator & Chain Evaluation:** Profiles for the transmitters with teacher-student lineages and explicit *Jarh wa Ta'deel* grades citing classical authorities.
 - **Classical Exegesis:** Exegetical passages from *Jami' al-Bayan* (Al-Tabari) and *Tafsir al-Jalalayn*.
 - **Linguistic Concordance:** Arabic roots such as `ح-و-ت` (the fish), `ص-خ-ر` (the rock), `س-ف-ن` (the ship), and `خ-ر-ق` (to scuttle).
@@ -130,7 +132,7 @@ This pilot exercises the real-world complexity of classical Islamic scholarship:
 | Phase | Milestone | Deliverable & Acceptance Gate |
 | :--- | :--- | :--- |
 | **Phase 0** | **The Protocol Spec** | Canonical JSON Schema, assertion ontology, provenance standard, and Rights Decision Record. *(Status: Drafted — Validation Pending)* |
-| **Phase 1** | **Musa & Khidr Reference Slice** | Reference dataset fixture covering 18:60–82, Bukhari variants (#74, #3401, #4725, #4726), Isnads, and Tafsir with traceable source references and documented review status. |
+| **Phase 1** | **Musa & Khidr Reference Slice** | Reference dataset fixture covering 18:60–82, 6 Bukhari occurrences (#74, #122, #3401, #4725, #4726, #4727), Isnads, and Tafsir with traceable source references and documented review status. |
 | **Phase 2** | **Munasabat Research Studio** | Standalone interactive research workspace featuring progressive graph traversal, composable research lenses, evidence drawer, and citation export. |
 | **Phase 3** | **Scholarly Validation** | Academic evaluation with Islamic studies researchers and source audits to verify citation accuracy and task completion. |
 | **Phase 4** | **Scalable Ingestion Pipeline** | Idempotent, source-attributed ingestion engine expanding across canonical Hadith collections and Quranic narrative arcs. |

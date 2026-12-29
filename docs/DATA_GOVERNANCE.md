@@ -45,12 +45,13 @@ DISPUTE AXIS (Scholarly Ikhtilāf)
 
 ## 3. Machine Learning & Automation Policy
 
-1. **No Self-Promotion:** Automated pipelines, rule-based parsers, and LLMs may submit assertions with `derivation_method: LLM_SEMANTIC_INFERENCE` or `RULE_BASED_PARSER`. They are **strictly forbidden from setting `verification_status: SCHOLAR_REVIEWED`**.
-2. **Auditable Provenance:** If a human reviewer reviews and approves an AI-proposed relationship:
-   - `verification_status` transitions to `SCHOLAR_REVIEWED`.
-   - `derivation_method` **remains `LLM_SEMANTIC_INFERENCE`** so future researchers know the historical origin of the claim.
-   - The reviewer's CURIE is appended to `reviewed_by`.
-3. **Researcher Filterability:** Any interface implementing the Munasabat Protocol must provide a persistent toggle allowing researchers to filter out all unreviewed machine-inferred assertions.
+1. **Zero AI in the Foundational Canon:** Canonical primary texts, isnād transmission paths, and narrator reliability verdicts cannot have an AI model as their basis or author. No canonical assertion may be established by machine learning alone.
+2. **AI as Consumer and Query Interface:** Language models, small local models (SLMs), and autonomous agents are first-class consumers of Munasabat via GraphRAG and public APIs. They query Munasabat as an immutable ground truth to eliminate hallucinations.
+3. **Quarantine of Automated Candidate Leads:** If computational models or automated parsers surface candidate relationship hypotheses:
+   - They must be badged with `lead: true` (rendered as dashed lines in the UI).
+   - They enter the system strictly as `verification_status: PROPOSED`.
+   - They can never self-promote to `SCHOLAR_REVIEWED` or enter the canonical curated layer without human scholarly verification against a physical printed volume.
+4. **Persistent Researcher Filter:** Any user interface or API client implementing the Munasabat Protocol must provide a one-click toggle enabling researchers to hide all unreviewed machine-suggested leads and inspect only verified classical citations.
 
 ---
 

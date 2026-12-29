@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://munasabat.org/schema/source_manifest.schema.json",
+  "title": "Munasabat Source Manifest Schema",
+  "description": "JSON Schema for Munasabat machine-readable data source manifests.",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "manifest_version": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": { "type": "string" },
+          "source_name": { "type": "string" },
+          "version": { "type": "string" },
+          "format": { "type": "string" },
+          "doi": { "type": "string" },
+          "source_url": { "type": "string" },
+          "license": { "type": "string" },
+          "redistribution": { "type": "string" },
+          "commercial_use": { "type": "string" },
+          "attribution_required": { "type": "boolean" },
+          "attribution_statement": { "type": "string" }
+        },
+        "required": [
+          "source_id",
+          "source_name",
+          "version",
+          "format",
+          "license",
+          "redistribution",
+          "commercial_use",
+          "attribution_required",
+          "attribution_statement"
+        ]
+      }
+    }
+  },
+  "required": ["manifest_version", "generated_at", "sources"]
+}

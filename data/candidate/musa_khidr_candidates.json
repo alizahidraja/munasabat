@@ -41,43 +41,50 @@
           {
             "scholar_id": "scholar:rawi:30109",
             "name": "Muhammad bin Gharir محمد بن غرير",
-            "grade": "3rd Century AH [11th generation]",
+            "tabaqah": "3rd Century AH [11th generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "NA"
           },
           {
             "scholar_id": "scholar:rawi:20184",
             "name": "Ya'qub bin Ibrahim bin Sa'd يعقوب بن إبراهيم بن سعد بن إبراهيم",
-            "grade": "Succ. (Taba' Tabi') [9th generation]",
+            "tabaqah": "Succ. (Taba' Tabi') [9th generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "208"
           },
           {
             "scholar_id": "scholar:rawi:20150",
             "name": "Ibrahim bin Sa'd bin Ibrahim إبراهيم بن سعد بن إبراهيم",
-            "grade": "Succ. (Taba' Tabi') [8th generation]",
+            "tabaqah": "Succ. (Taba' Tabi') [8th generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "185"
           },
           {
             "scholar_id": "scholar:rawi:11176",
             "name": "Salah bin Kaysan al-Madni صالح بن كيسان المدني أبو محمد",
-            "grade": "Follower(Tabi') [4th generation]",
+            "tabaqah": "Follower(Tabi') [4th generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "140"
           },
           {
             "scholar_id": "scholar:rawi:11013",
             "name": "al-Zuhri ابن شهاب الزهري‎, محمد بن مسلم",
-            "grade": "Follower(Tabi') [4th generation]",
+            "tabaqah": "Follower(Tabi') [4th generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "124"
           },
           {
             "scholar_id": "scholar:rawi:11004",
             "name": "Ubaydullah bin 'Abdullah bin 'Utba عبيد الله بن عبد الله بن عتبة بن مسعود",
-            "grade": "Follower(Tabi') [3rd Generation]",
+            "tabaqah": "Follower(Tabi') [3rd Generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "94"
           },
           {
             "scholar_id": "scholar:rawi:17",
             "name": "ibn Abbas ( عبد الله بن العباس بن عبد المطلب  الحبر ( رضي الله عنه",
-            "grade": "Comp.(RA) [1st Generation]",
+            "tabaqah": "Comp.(RA) [1st Generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "68"
           }
         ],
@@ -124,31 +131,36 @@
           {
             "scholar_id": "scholar:rawi:30351",
             "name": "Abdullah bin Muhammad al-Musandi عبد الله بن محمد المسندي",
-            "grade": "3rd Century AH [10th generation]",
+            "tabaqah": "3rd Century AH [10th generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "229"
           },
           {
             "scholar_id": "scholar:rawi:20005",
             "name": "Sufyan bin 'Uyaynah سفيان بن عيينة",
-            "grade": "Succ. (Taba' Tabi') [8th generation]",
+            "tabaqah": "Succ. (Taba' Tabi') [8th generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "196"
           },
           {
             "scholar_id": "scholar:rawi:11081",
             "name": "Amr bin Dinar عمرو بن دينار الأثرم الجمحي",
-            "grade": "Follower(Tabi') [4th generation]",
+            "tabaqah": "Follower(Tabi') [4th generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "126"
           },
           {
             "scholar_id": "scholar:rawi:11050",
             "name": "Sa'id bin Jubayr سعيد بن جبير الأسدي",
-            "grade": "Follower(Tabi') [3rd Generation]",
+            "tabaqah": "Follower(Tabi') [3rd Generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "95"
           },
           {
             "scholar_id": "scholar:rawi:17",
             "name": "ibn Abbas ( عبد الله بن العباس بن عبد المطلب  الحبر ( رضي الله عنه",
-            "grade": "Comp.(RA) [1st Generation]",
+            "tabaqah": "Comp.(RA) [1st Generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "68"
           }
         ],
@@ -195,31 +207,36 @@
           {
             "scholar_id": "scholar:rawi:30026",
             "name": "Ali bin al-Madini علي بن المديني",
-            "grade": "3rd Century AH [10th generation]",
+            "tabaqah": "3rd Century AH [10th generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "234"
           },
           {
             "scholar_id": "scholar:rawi:20005",
             "name": "Sufyan bin 'Uyaynah سفيان بن عيينة",
-            "grade": "Succ. (Taba' Tabi') [8th generation]",
+            "tabaqah": "Succ. (Taba' Tabi') [8th generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "196"
           },
           {
             "scholar_id": "scholar:rawi:11081",
             "name": "Amr bin Dinar عمرو بن دينار الأثرم الجمحي",
-            "grade": "Follower(Tabi') [4th generation]",
+            "tabaqah": "Follower(Tabi') [4th generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "126"
           },
           {
             "scholar_id": "scholar:rawi:11050",
             "name": "Sa'id bin Jubayr سعيد بن جبير الأسدي",
-            "grade": "Follower(Tabi') [3rd Generation]",
+            "tabaqah": "Follower(Tabi') [3rd Generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "95"
           },
           {
             "scholar_id": "scholar:rawi:17",
             "name": "ibn Abbas ( عبد الله بن العباس بن عبد المطلب  الحبر ( رضي الله عنه",
-            "grade": "Comp.(RA) [1st Generation]",
+            "tabaqah": "Comp.(RA) [1st Generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "68"
           }
         ],
@@ -266,31 +283,36 @@
           {
             "scholar_id": "scholar:rawi:30418",
             "name": "Abdullah bin al-Zubair bin 'Isa عبد الله بن الزبير بن عيسى الحميدي",
-            "grade": "3rd Century AH [10th generation]",
+            "tabaqah": "3rd Century AH [10th generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "219"
           },
           {
             "scholar_id": "scholar:rawi:20005",
             "name": "Sufyan bin 'Uyaynah سفيان بن عيينة",
-            "grade": "Succ. (Taba' Tabi') [8th generation]",
+            "tabaqah": "Succ. (Taba' Tabi') [8th generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "196"
           },
           {
             "scholar_id": "scholar:rawi:11081",
             "name": "Amr bin Dinar عمرو بن دينار الأثرم الجمحي",
-            "grade": "Follower(Tabi') [4th generation]",
+            "tabaqah": "Follower(Tabi') [4th generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "126"
           },
           {
             "scholar_id": "scholar:rawi:11050",
             "name": "Sa'id bin Jubayr سعيد بن جبير الأسدي",
-            "grade": "Follower(Tabi') [3rd Generation]",
+            "tabaqah": "Follower(Tabi') [3rd Generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "95"
           },
           {
             "scholar_id": "scholar:rawi:17",
             "name": "ibn Abbas ( عبد الله بن العباس بن عبد المطلب  الحبر ( رضي الله عنه",
-            "grade": "Comp.(RA) [1st Generation]",
+            "tabaqah": "Comp.(RA) [1st Generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "68"
           }
         ],
@@ -340,44 +362,51 @@
             {
               "scholar_id": "scholar:rawi:30309",
               "name": "Ibrahim bin Musa al-Razi al-Fara' إبراهيم بن موسى الرازي الفراء",
-              "grade": "3rd Century AH [10th generation]",
+              "tabaqah": "3rd Century AH [10th generation]",
+              "reliability_grade": "UNASSIGNED",
               "death_year_ah": "220"
             },
             {
               "scholar_id": "scholar:rawi:20467",
               "name": "Hisham bin Yusuf al-Sana'i هشام بن يوسف الصنعاني أبو عبد الرحمن",
-              "grade": "Succ. (Taba' Tabi') [9th generation]",
+              "tabaqah": "Succ. (Taba' Tabi') [9th generation]",
+              "reliability_grade": "UNASSIGNED",
               "death_year_ah": "197"
             },
             {
               "scholar_id": "scholar:rawi:11070",
               "name": "Ibn Jurayj ابن جريج",
-              "grade": "Follower(Tabi') [6th generation]",
+              "tabaqah": "Follower(Tabi') [6th generation]",
+              "reliability_grade": "UNASSIGNED",
               "death_year_ah": "150"
             },
             {
               "scholar_id": "scholar:rawi:11081",
               "name": "Amr bin Dinar عمرو بن دينار الأثرم الجمحي",
-              "grade": "Follower(Tabi') [4th generation]",
+              "tabaqah": "Follower(Tabi') [4th generation]",
+              "reliability_grade": "UNASSIGNED",
               "death_year_ah": "126"
             },
             {
               "scholar_id": "scholar:rawi:11050",
               "name": "Sa'id bin Jubayr سعيد بن جبير الأسدي",
-              "grade": "Follower(Tabi') [3rd Generation]",
+              "tabaqah": "Follower(Tabi') [3rd Generation]",
+              "reliability_grade": "UNASSIGNED",
               "death_year_ah": "95"
             },
             {
               "scholar_id": "scholar:rawi:17",
               "name": "ibn Abbas ( عبد الله بن العباس بن عبد المطلب  الحبر ( رضي الله عنه",
-              "grade": "Comp.(RA) [1st Generation]",
+              "tabaqah": "Comp.(RA) [1st Generation]",
+              "reliability_grade": "UNASSIGNED",
               "death_year_ah": "68"
             }
           ],
           "continuity_status": "UNVERIFIED_EXTRACTION",
           "derivation_method": "RULE_BASED_PARSER",
           "review_status": "PROPOSED",
-          "lead": true
+          "lead": true,
+          "notes": "Extracted named parallel routes (Amr ibn Dinar and Ya'la ibn Muslim); represents documented extracted branches, not an exhaustive enumeration of all possible textual variants."
         },
         {
           "branch_id": "branch:yala_ibn_muslim",
@@ -387,44 +416,51 @@
             {
               "scholar_id": "scholar:rawi:30309",
               "name": "Ibrahim bin Musa al-Razi al-Fara' إبراهيم بن موسى الرازي الفراء",
-              "grade": "3rd Century AH [10th generation]",
+              "tabaqah": "3rd Century AH [10th generation]",
+              "reliability_grade": "UNASSIGNED",
               "death_year_ah": "220"
             },
             {
               "scholar_id": "scholar:rawi:20467",
               "name": "Hisham bin Yusuf al-Sana'i هشام بن يوسف الصنعاني أبو عبد الرحمن",
-              "grade": "Succ. (Taba' Tabi') [9th generation]",
+              "tabaqah": "Succ. (Taba' Tabi') [9th generation]",
+              "reliability_grade": "UNASSIGNED",
               "death_year_ah": "197"
             },
             {
               "scholar_id": "scholar:rawi:11070",
               "name": "Ibn Jurayj ابن جريج",
-              "grade": "Follower(Tabi') [6th generation]",
+              "tabaqah": "Follower(Tabi') [6th generation]",
+              "reliability_grade": "UNASSIGNED",
               "death_year_ah": "150"
             },
             {
               "scholar_id": "scholar:rawi:11568",
               "name": "Y'la bin Muslim bin Hrmz يعلى بن مسلم بن هرمز",
-              "grade": "Follower(Tabi') [6th generation]",
+              "tabaqah": "Follower(Tabi') [6th generation]",
+              "reliability_grade": "UNASSIGNED",
               "death_year_ah": "NA"
             },
             {
               "scholar_id": "scholar:rawi:11050",
               "name": "Sa'id bin Jubayr سعيد بن جبير الأسدي",
-              "grade": "Follower(Tabi') [3rd Generation]",
+              "tabaqah": "Follower(Tabi') [3rd Generation]",
+              "reliability_grade": "UNASSIGNED",
               "death_year_ah": "95"
             },
             {
               "scholar_id": "scholar:rawi:17",
               "name": "ibn Abbas ( عبد الله بن العباس بن عبد المطلب  الحبر ( رضي الله عنه",
-              "grade": "Comp.(RA) [1st Generation]",
+              "tabaqah": "Comp.(RA) [1st Generation]",
+              "reliability_grade": "UNASSIGNED",
               "death_year_ah": "68"
             }
           ],
           "continuity_status": "UNVERIFIED_EXTRACTION",
           "derivation_method": "RULE_BASED_PARSER",
           "review_status": "PROPOSED",
-          "lead": true
+          "lead": true,
+          "notes": "Extracted named parallel routes (Amr ibn Dinar and Ya'la ibn Muslim); represents documented extracted branches, not an exhaustive enumeration of all possible textual variants."
         }
       ]
     },
@@ -464,31 +500,36 @@
           {
             "scholar_id": "scholar:rawi:30367",
             "name": "Qutayba bin Sa'id bin Jamil قتيبة بن سعيد بن جميل",
-            "grade": "3rd Century AH [10th generation]",
+            "tabaqah": "3rd Century AH [10th generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "240"
           },
           {
             "scholar_id": "scholar:rawi:20005",
             "name": "Sufyan bin 'Uyaynah سفيان بن عيينة",
-            "grade": "Succ. (Taba' Tabi') [8th generation]",
+            "tabaqah": "Succ. (Taba' Tabi') [8th generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "196"
           },
           {
             "scholar_id": "scholar:rawi:11081",
             "name": "Amr bin Dinar عمرو بن دينار الأثرم الجمحي",
-            "grade": "Follower(Tabi') [4th generation]",
+            "tabaqah": "Follower(Tabi') [4th generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "126"
           },
           {
             "scholar_id": "scholar:rawi:11050",
             "name": "Sa'id bin Jubayr سعيد بن جبير الأسدي",
-            "grade": "Follower(Tabi') [3rd Generation]",
+            "tabaqah": "Follower(Tabi') [3rd Generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "95"
           },
           {
             "scholar_id": "scholar:rawi:17",
             "name": "ibn Abbas ( عبد الله بن العباس بن عبد المطلب  الحبر ( رضي الله عنه",
-            "grade": "Comp.(RA) [1st Generation]",
+            "tabaqah": "Comp.(RA) [1st Generation]",
+            "reliability_grade": "UNASSIGNED",
             "death_year_ah": "68"
           }
         ],

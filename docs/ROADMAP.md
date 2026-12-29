@@ -45,11 +45,13 @@
 
 - [ ] Freeze Reference Fixture Manifest: Document exact printed editions (e.g. *Dar al-Tawq al-Najat* for Bukhari, *Dar Hajar / Shakir* for Tabari).
 - [ ] Extract 23 Ayat from Surah Al-Kahf (Uthmani text from verified public sources, word-by-word morphological links).
-- [ ] Ingest the 4 Bukhari occurrences with distinct transmission routes:
-  - Bukhari #74 (*Kitab al-Ilm*)
-  - Bukhari #3401 (*Ahadith al-Anbiya*)
-  - Bukhari #4725 (*Kitab al-Tafsir*)
-  - Bukhari #4726 (*Kitab al-Tafsir* with Amr ibn Dinar / Ya'la ibn Muslim textual variants)
+- [ ] Ingest the 6 Bukhari occurrences with distinct transmission routes:
+  - Bukhari #74 (*Kitab al-Ilm*: Outer chain terminates at Ibn Abbas; embeds dialogue with Ubayy)
+  - Bukhari #122 (*Kitab al-Ilm*: Sa'id ibn Jubayr discussing Nawf al-Bikali with Ibn Abbas)
+  - Bukhari #3401 (*Ahadith al-Anbiya*: Ali b. al-Madini $\rightarrow$ Sufyan $\rightarrow$ Amr $\rightarrow$ Sa'id $\rightarrow$ Ibn Abbas, embedding Ubayy)
+  - Bukhari #4725 (*Kitab al-Tafsir*: Al-Humaydi $\rightarrow$ Sufyan $\rightarrow$ Amr $\rightarrow$ Sa'id $\rightarrow$ Ibn Abbas)
+  - Bukhari #4726 (*Kitab al-Tafsir*: Ibn Jurayj branching between Amr ibn Dinar and Ya'la ibn Muslim)
+  - Bukhari #4727 (*Kitab al-Tafsir*: Qutaybah b. Sa'id $\rightarrow$ Sufyan $\rightarrow$ Amr $\rightarrow$ Sa'id $\rightarrow$ Ibn Abbas; chapter heading notes 18:103)
 - [ ] Ingest narrator chain profiles (Ali ibn al-Madini, Sufyan ibn Uyaynah, Amr ibn Dinar, Sa'id ibn Jubayr, Ibn Abbas, Ubayy ibn Ka'b).
 - [ ] Model individual narrator reliability grades citing classical authorities (*Taqrib al-Tahdhib*, *Mizan al-I'tidal*).
 - [ ] Link classical Arabic commentary from *Jami' al-Bayan* (Al-Tabari) and *Tafsir al-Jalalayn*.
