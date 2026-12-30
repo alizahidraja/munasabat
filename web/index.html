@@ -18,7 +18,7 @@
       --cyan: #388bfd;
       --purple: #a371f7;
       --orange: #d29922;
-      --red: #f85149;
+      --teal: #1f6feb;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -33,7 +33,7 @@
     header {
       background: var(--bg-panel);
       border-bottom: 1px solid var(--border);
-      padding: 10px 20px;
+      padding: 12px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -43,7 +43,7 @@
     .brand h1 { font-size: 18px; font-weight: 700; letter-spacing: 1px; color: var(--gold); }
     .brand span { font-size: 13px; color: var(--text-muted); }
     .header-controls { display: flex; gap: 12px; align-items: center; font-size: 13px; }
-    select, button {
+    select, input, button {
       background: var(--bg-card);
       color: var(--text-main);
       border: 1px solid var(--border);
@@ -52,6 +52,8 @@
       font-size: 13px;
       cursor: pointer;
     }
+    input { cursor: text; width: 100%; margin-bottom: 8px; }
+    input:focus { outline: 1px solid var(--cyan); border-color: var(--cyan); }
     button:hover { background: #1f2c40; }
     .btn-gold { background: var(--gold); color: #0a0e14; font-weight: 600; border: none; }
     .btn-gold:hover { background: #d29922; }
@@ -64,7 +66,7 @@
 
     /* ZONE 1: Quranic Verse Anchor */
     .zone-verses {
-      width: 360px;
+      width: 380px;
       background: var(--bg-panel);
       border-right: 1px solid var(--border);
       display: flex;
@@ -75,7 +77,7 @@
       padding: 12px 16px;
       border-bottom: 1px solid var(--border);
       font-weight: 600;
-      font-size: 13px;
+      font-size: 12px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       color: var(--text-muted);
@@ -83,39 +85,49 @@
       justify-content: space-between;
       align-items: center;
     }
+    .search-box { padding: 10px 12px 0 12px; }
     .verse-list {
       flex: 1;
       overflow-y: auto;
-      padding: 8px;
+      padding: 8px 12px;
     }
     .verse-item {
       padding: 12px;
       border-radius: 6px;
-      border: 1px solid transparent;
-      margin-bottom: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      margin-bottom: 8px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
-    .verse-item:hover { background: var(--bg-card); border-color: var(--border); }
+    .verse-item:hover { border-color: var(--cyan); }
     .verse-item.active {
       background: #122138;
-      border-color: var(--cyan);
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(227, 179, 65, 0.15);
     }
     .verse-meta {
       display: flex;
       justify-content: space-between;
       font-size: 11px;
-      color: var(--text-muted);
-      margin-bottom: 4px;
+      color: var(--gold);
+      margin-bottom: 6px;
+      font-weight: 600;
       font-family: monospace;
     }
+    .verse-en {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
     .verse-ar {
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1.6;
       text-align: right;
       direction: rtl;
       font-family: "Amiri", "Traditional Arabic", serif;
-      color: var(--text-main);
+      color: var(--text-muted);
     }
 
     /* ZONE 2: Evidence Graph Canvas */
@@ -131,6 +143,29 @@
       cursor: grab;
     }
     #graph-svg:active { cursor: grabbing; }
+    
+    .canvas-toolbar {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(17, 24, 34, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      z-index: 10;
+    }
+    .canvas-toolbar button {
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+    }
+    .canvas-toolbar button:hover { background: #1f2c40; }
+
     .canvas-legend {
       position: absolute;
       bottom: 16px;
@@ -145,6 +180,7 @@
       flex-direction: column;
       gap: 6px;
       pointer-events: none;
+      z-index: 10;
     }
     .legend-item { display: flex; align-items: center; gap: 8px; }
     .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
@@ -158,7 +194,7 @@
       flex-direction: column;
       overflow-y: auto;
     }
-    .dossier-body { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+    .dossier-body { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
     .badge-pill {
       display: inline-block;
       padding: 3px 8px;
@@ -174,7 +210,7 @@
     .badge-proposed { background: rgba(210, 153, 34, 0.2); color: var(--orange); border: 1px solid var(--orange); }
     .badge-neutral { background: rgba(139, 148, 158, 0.2); color: var(--text-muted); border: 1px solid var(--border); }
     .dossier-title { font-size: 16px; font-weight: 600; color: var(--text-main); }
-    .dossier-urn { font-family: monospace; font-size: 11px; color: var(--text-muted); word-break: break-all; }
+    .dossier-urn { font-family: monospace; font-size: 11px; color: var(--text-muted); word-break: break-all; margin-top: 4px; }
     .card-section {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -185,19 +221,22 @@
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: var(--text-muted);
+      color: var(--gold);
       margin-bottom: 6px;
       font-weight: 600;
     }
+    .english-quote { font-size: 13px; line-height: 1.6; color: var(--text-main); }
     .arabic-quote {
       font-family: "Amiri", "Traditional Arabic", serif;
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1.7;
       text-align: right;
       direction: rtl;
-      color: #f0f6fc;
+      color: var(--text-muted);
+      margin-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 8px;
     }
-    .english-quote { font-size: 12px; line-height: 1.5; color: var(--text-muted); margin-top: 8px; }
     .btn-copy { width: 100%; margin-top: 8px; padding: 6px; font-size: 12px; }
     .toast-msg {
       display: none;
@@ -220,16 +259,17 @@
 <header>
   <div class="brand">
     <h1>MUNASABAT مُـنَـاسَـبَـات</h1>
-    <span>Research Studio v0.2.1 — Musa (AS) & Al-Khidr Investigation</span>
+    <span>Research Studio v0.2.2 — Musa (AS) & Al-Khidr Multi-Tradition Network</span>
   </div>
   <div class="header-controls">
     <label>Lens:
       <select id="lensSelect">
-        <option value="all">All Connected Evidence</option>
-        <option value="canonical_sunni">Sunni Kutub al-Sittah</option>
-        <option value="shia_witnesses">Twelver Shia Traditions</option>
-        <option value="ikhtilaf">Theological Disputes (Ikhtilāf)</option>
-        <option value="isnad_branches">Full Isnād Branches</option>
+        <option value="all">All Connected Traditions (Complete Constellation)</option>
+        <option value="canonical_sunni">Sunni Kutub al-Sittah (Bukhari, Muslim, Tirmidhi, Abu Dawud)</option>
+        <option value="shia_witnesses">Twelver Shia Witnesses (Al-Kafi, Tafsir al-Ayyashi)</option>
+        <option value="ibadi_tradition">Ibadi Tradition (Musnad al-Rabi')</option>
+        <option value="isnad_branches">Full Isnād Transmission DAG</option>
+        <option value="ikhtilaf">Theological Disputes (Ikhtilāf: Prophet vs. Walī)</option>
       </select>
     </label>
     <button class="btn-gold" id="btnExport">Export Citable Dossier (JSON-LD)</button>
@@ -243,20 +283,28 @@
       <span>Surah Al-Kahf (18:60–82)</span>
       <span id="verseCountBadge" class="badge-pill badge-neutral">23 Ayat</span>
     </div>
+    <div class="search-box">
+      <input type="text" id="verseSearch" placeholder="Filter verses by word (e.g. fish, rock, wall, boy)...">
+    </div>
     <div class="verse-list" id="verseList"></div>
   </div>
 
   <!-- ZONE 2: Evidence Graph Canvas -->
   <div class="zone-graph">
+    <div class="canvas-toolbar">
+      <button id="btnZoomIn" title="Zoom In">➕</button>
+      <button id="btnZoomOut" title="Zoom Out">➖</button>
+      <button id="btnResetZoom" title="Fit to Screen">⟲ Reset</button>
+    </div>
     <svg id="graph-svg"></svg>
     <div class="canvas-legend">
-      <div class="legend-item"><div class="legend-dot" style="background: var(--gold);"></div> Quranic Ayah Anchor</div>
+      <div class="legend-item"><div class="legend-dot" style="background: var(--gold);"></div> Quranic Verse Anchor</div>
       <div class="legend-item"><div class="legend-dot" style="background: var(--emerald);"></div> Sunni Canonical Hadith</div>
       <div class="legend-item"><div class="legend-dot" style="background: var(--cyan);"></div> Shia Canonical Witness</div>
       <div class="legend-item"><div class="legend-dot" style="background: var(--purple);"></div> Transmitter / Narrator</div>
       <div class="legend-item"><div class="legend-dot" style="background: var(--orange);"></div> Disputed Assertion (Ikhtilāf)</div>
-      <div class="legend-item"><span style="border-bottom: 2px dashed #8b949e; width: 14px;"></span> Unverified Candidate Lead</div>
-      <div class="legend-item"><span style="border-bottom: 2px solid #2ea043; width: 14px;"></span> Source-Checked Classical Relation</div>
+      <div class="legend-item"><span style="border-bottom: 2px dashed #8b949e; width: 14px;"></span> Unreviewed Candidate Lead</div>
+      <div class="legend-item"><span style="border-bottom: 2px solid #2ea043; width: 14px;"></span> Verified Classical Relation</div>
     </div>
   </div>
 
@@ -272,10 +320,10 @@
         <div class="dossier-urn" id="dossierURN">Click any element in the graph or verse list to inspect verified citations, editions, and SHA-256 hashes.</div>
       </div>
 
-      <div class="card-section" id="sectionArabic">
-        <div class="card-label">Primary Arabic Passage</div>
-        <div class="arabic-quote" id="dossierArabicText">اختر آية أو حديثاً أو راوياً لاستعراض الشواهد النصية والسندية</div>
+      <div class="card-section" id="sectionEnglish">
+        <div class="card-label">English Translation / Summary</div>
         <div class="english-quote" id="dossierEnglishText">Click on any node on the left or in the canvas to examine its source citation and transmission chain.</div>
+        <div class="arabic-quote" id="dossierArabicText">اختر آية أو حديثاً أو راوياً لاستعراض الشواهد النصية والسندية</div>
       </div>
 
       <div class="card-section" id="sectionEdition">
@@ -300,7 +348,6 @@
 <div class="toast-msg" id="toastMsg">Copied citation to clipboard!</div>
 
 <script>
-  // Bundled fallback data to guarantee 100% offline & zero 404 on GitHub Pages
   window.BUNDLED_MUSA_KHIDR_DATA = {
   "$schema": "../../schema/assertion.schema.json",
   "dataset_id": "dataset:curated:musa_khidr_reference:v0.2.2",
@@ -314,6 +361,7 @@
       "surah_no": 18,
       "ayah_no": 60,
       "text_ar": "وَإِذْ قَالَ مُوسَىٰ لِفَتَىٰهُ لَآ أَبْرَحُ حَتَّىٰٓ أَبْلُغَ مَجْمَعَ ٱلْبَحْرَيْنِ أَوْ أَمْضِىَ حُقُبًۭا",
+      "text_en": "Behold, Moses said to his attendant, \"I will not give up until I reach the junction of the two seas or (until) I spend years and years in travel.\"",
       "juz_no": 15,
       "text_sha256": "9827c13fedb790a09c4bf904b1650675765abd486ecb5c465a29ad03601e6aa6"
     },
@@ -322,6 +370,7 @@
       "surah_no": 18,
       "ayah_no": 61,
       "text_ar": "فَلَمَّا بَلَغَا مَجْمَعَ بَيْنِهِمَا نَسِيَا حُوتَهُمَا فَٱتَّخَذَ سَبِيلَهُۥ فِى ٱلْبَحْرِ سَرَبًۭا",
+      "text_en": "But when they reached the Junction, they forgot (about) their Fish, which took its course through the sea (straight) as in a tunnel.",
       "juz_no": 15,
       "text_sha256": "e82fec03e1b6049fb43f4ad5cc270bfe49e41dae8bf247cbe1ba974998e77209"
     },
@@ -330,6 +379,7 @@
       "surah_no": 18,
       "ayah_no": 62,
       "text_ar": "فَلَمَّا جَاوَزَا قَالَ لِفَتَىٰهُ ءَاتِنَا غَدَآءَنَا لَقَدْ لَقِينَا مِن سَفَرِنَا هَٰذَا نَصَبًۭا",
+      "text_en": "When they had passed on (some distance), Moses said to his attendant: \"Bring us our early meal; truly we have suffered much fatigue at this (stage of) our journey.\"",
       "juz_no": 15,
       "text_sha256": "4877804408a8adfb8931eed6cc5ae4f453b2bc37cd82912d4e06edcfab24c36c"
     },
@@ -338,6 +388,7 @@
       "surah_no": 18,
       "ayah_no": 63,
       "text_ar": "قَالَ أَرَءَيْتَ إِذْ أَوَيْنَآ إِلَى ٱلصَّخْرَةِ فَإِنِّى نَسِيتُ ٱلْحُوتَ وَمَآ أَنسَىٰنِيهُ إِلَّا ٱلشَّيْطَٰنُ أَنْ أَذْكُرَهُۥ ۚ وَٱتَّخَذَ سَبِيلَهُۥ فِى ٱلْبَحْرِ عَجَبًۭا",
+      "text_en": "He replied: \"Sawest thou (what happened) when we betook ourselves to the rock? I did indeed forget (about) the Fish: none but Satan made me forget to tell (you) about it: it took its course through the sea in a marvellous way!\"",
       "juz_no": 15,
       "text_sha256": "1a752e7a74cc6a7989144d747658872b178881791cd7a1c212fb24e7d54d2e55"
     },
@@ -346,6 +397,7 @@
       "surah_no": 18,
       "ayah_no": 64,
       "text_ar": "قَالَ ذَٰلِكَ مَا كُنَّا نَبْغِ ۚ فَٱرْتَدَّا عَلَىٰٓ ءَاثَارِهِمَا قَصَصًۭا",
+      "text_en": "Moses said: \"That was what we were seeking after:\" So they went back on their footsteps, following (the path they had come).",
       "juz_no": 15,
       "text_sha256": "c8073b99404e05a7d84223b2a13b241961e8cf2e1156575c1c043ebe1b16cafe"
     },
@@ -354,6 +406,7 @@
       "surah_no": 18,
       "ayah_no": 65,
       "text_ar": "فَوَجَدَا عَبْدًۭا مِّنْ عِبَادِنَآ ءَاتَيْنَٰهُ رَحْمَةًۭ مِّنْ عِندِنَا وَعَلَّمْنَٰهُ مِن لَّدُنَّا عِلْمًۭا",
+      "text_en": "So they found one of Our servants, on whom We had bestowed Mercy from Ourselves and whom We had taught knowledge from Our own Presence.",
       "juz_no": 15,
       "text_sha256": "4a4446993c6314474d0b902d23edb08414627b3cb1a64c699bbac2b6e3010475"
     },
@@ -362,6 +415,7 @@
       "surah_no": 18,
       "ayah_no": 66,
       "text_ar": "قَالَ لَهُۥ مُوسَىٰ هَلْ أَتَّبِعُكَ عَلَىٰٓ أَن تُعَلِّمَنِ مِمَّا عُلِّمْتَ رُشْدًۭا",
+      "text_en": "Moses said to him: \"May I follow thee, on the footing that thou teach me something of the (Higher) Truth which thou hast been taught?\"",
       "juz_no": 15,
       "text_sha256": "80fd15243a1fce5234d95345f65fc12fd03dd796a8281bc66757f4a640dbf61d"
     },
@@ -370,6 +424,7 @@
       "surah_no": 18,
       "ayah_no": 67,
       "text_ar": "قَالَ إِنَّكَ لَن تَسْتَطِيعَ مَعِىَ صَبْرًۭا",
+      "text_en": "(The other) said: \"Verily thou wilt not be able to have patience with me!\"",
       "juz_no": 15,
       "text_sha256": "b8b2c5007be23e6c8546035bb14da55e84113a362dac7bd085406d3dd698d33c"
     },
@@ -378,6 +433,7 @@
       "surah_no": 18,
       "ayah_no": 68,
       "text_ar": "وَكَيْفَ تَصْبِرُ عَلَىٰ مَا لَمْ تُحِطْ بِهِۦ خُبْرًۭا",
+      "text_en": "\"And how canst thou have patience about things about which thy understanding is not complete?\"",
       "juz_no": 15,
       "text_sha256": "edd835af7967779c615ff9d2d7142775756cce7a3ea75b2b5674e0f3a6acd42e"
     },
@@ -386,6 +442,7 @@
       "surah_no": 18,
       "ayah_no": 69,
       "text_ar": "قَالَ سَتَجِدُنِىٓ إِن شَآءَ ٱللَّهُ صَابِرًۭا وَلَآ أَعْصِى لَكَ أَمْرًۭا",
+      "text_en": "Moses said: \"Thou wilt find me, if God so will, (truly) patient: nor shall I disobey thee in aught.\"",
       "juz_no": 15,
       "text_sha256": "bd02839d795eea5efa4487f3fd9a7e70eeed68ece8ef59dcb0fe7ba986957e4c"
     },
@@ -394,6 +451,7 @@
       "surah_no": 18,
       "ayah_no": 70,
       "text_ar": "قَالَ فَإِنِ ٱتَّبَعْتَنِى فَلَا تَسْـَٔلْنِى عَن شَىْءٍ حَتَّىٰٓ أُحْدِثَ لَكَ مِنْهُ ذِكْرًۭا",
+      "text_en": "The other said: \"If then thou wouldst follow me, ask me no questions about anything until I myself speak to thee concerning it.\"",
       "juz_no": 15,
       "text_sha256": "6df90a5716fe2e71e1ae58f37aa4f7a6b42bdce1782eefe9801f4d44734fd9ac"
     },
@@ -402,6 +460,7 @@
       "surah_no": 18,
       "ayah_no": 71,
       "text_ar": "فَٱنطَلَقَا حَتَّىٰٓ إِذَا رَكِبَا فِى ٱلسَّفِينَةِ خَرَقَهَا ۖ قَالَ أَخَرَقْتَهَا لِتُغْرِقَ أَهْلَهَا لَقَدْ جِئْتَ شَيْـًٔا إِمْرًۭا",
+      "text_en": "So they both proceeded: until, when they were in the boat, he scuttled it. Said Moses: \"Hast thou scuttled it in order to drown those in it? Truly a strange thing hast thou done!\"",
       "juz_no": 15,
       "text_sha256": "68014d7902afd1299eae30c0402ff9c9db861a9c3ef37fd4747009856278cee2"
     },
@@ -410,6 +469,7 @@
       "surah_no": 18,
       "ayah_no": 72,
       "text_ar": "قَالَ أَلَمْ أَقُلْ إِنَّكَ لَن تَسْتَطِيعَ مَعِىَ صَبْرًۭا",
+      "text_en": "He answered: \"Did I not tell thee that thou canst have no patience with me?\"",
       "juz_no": 15,
       "text_sha256": "c8c0fe70cb0e93cf1271926c06afc7dea0aeecac6b9d2d77001c871ff4a94ef0"
     },
@@ -418,6 +478,7 @@
       "surah_no": 18,
       "ayah_no": 73,
       "text_ar": "قَالَ لَا تُؤَاخِذْنِى بِمَا نَسِيتُ وَلَا تُرْهِقْنِى مِنْ أَمْرِى عُسْرًۭا",
+      "text_en": "Moses said: \"Rebuke me not for forgetting, nor grieve me by raising difficulties in my case.\"",
       "juz_no": 15,
       "text_sha256": "882c613aaa4466d7fe97078f2803a9e6970931a93f78109e79b95bac7398aab5"
     },
@@ -426,6 +487,7 @@
       "surah_no": 18,
       "ayah_no": 74,
       "text_ar": "فَٱنطَلَقَا حَتَّىٰٓ إِذَا لَقِيَا غُلَٰمًۭا فَقَتَلَهُۥ قَالَ أَقَتَلْتَ نَفْسًۭا زَكِيَّةًۢ بِغَيْرِ نَفْسٍۢ لَّقَدْ جِئْتَ شَيْـًۭٔا نُّكْرًۭا",
+      "text_en": "Then they proceeded: until, when they met a young man, he slew him. Moses said: \"Hast thou slain an innocent person who had slain none? Truly a foul (unheard of) thing hast thou done!\"",
       "juz_no": 15,
       "text_sha256": "c688d3d3f8f80c6f1fddc1b440df219381eb744d933637237cacf52270fd4873"
     },
@@ -434,6 +496,7 @@
       "surah_no": 18,
       "ayah_no": 75,
       "text_ar": "۞ قَالَ أَلَمْ أَقُل لَّكَ إِنَّكَ لَن تَسْتَطِيعَ مَعِىَ صَبْرًۭا",
+      "text_en": "He answered: \"Did I not tell thee that thou canst have no patience with me?\"",
       "juz_no": 16,
       "text_sha256": "798e6d46dc72021755e72c31c444cf547cc4c4787159e937a886efe372b8b964"
     },
@@ -442,6 +505,7 @@
       "surah_no": 18,
       "ayah_no": 76,
       "text_ar": "قَالَ إِن سَأَلْتُكَ عَن شَىْءٍۭ بَعْدَهَا فَلَا تُصَٰحِبْنِى ۖ قَدْ بَلَغْتَ مِن لَّدُنِّى عُذْرًۭا",
+      "text_en": "(Moses) said: \"If ever I ask thee about anything after this, keep me not in thy company: then wouldst thou have received (full) excuse from my side.\"",
       "juz_no": 16,
       "text_sha256": "ae988fc7f9a22c1a7bb1de2ab25150aea806dc14b7a176fa55b3708ccde5a203"
     },
@@ -450,6 +514,7 @@
       "surah_no": 18,
       "ayah_no": 77,
       "text_ar": "فَٱنطَلَقَا حَتَّىٰٓ إِذَآ أَتَيَآ أَهْلَ قَرْيَةٍ ٱسْتَطْعَمَآ أَهْلَهَا فَأَبَوْا۟ أَن يُضَيِّفُوهُمَا فَوَجَدَا فِيهَا جِدَارًۭا يُرِيدُ أَن يَنقَضَّ فَأَقَامَهُۥ ۖ قَالَ لَوْ شِئْتَ لَتَّخَذْتَ عَلَيْهِ أَجْرًۭا",
+      "text_en": "Then they proceeded: until, when they came to the inhabitants of a town, they asked them for food, but they refused them hospitality. They found there a wall on the point of falling down, but he set it up straight. (Moses) said: \"If thou hadst wished, surely thou couldst have exacted some recompense for it!\"",
       "juz_no": 16,
       "text_sha256": "e96426b7a354fcdc353114a6e6625e0308f0032d6af75cb9e092a97a836fd38e"
     },
@@ -458,6 +523,7 @@
       "surah_no": 18,
       "ayah_no": 78,
       "text_ar": "قَالَ هَٰذَا فِرَاقُ بَيْنِى وَبَيْنِكَ ۚ سَأُنَبِّئُكَ بِتَأْوِيلِ مَا لَمْ تَسْتَطِع عَّلَيْهِ صَبْرًا",
+      "text_en": "He answered: \"This is the parting between me and thee: now will I tell thee the interpretation of (those things) over which thou wast unable to hold patience.",
       "juz_no": 16,
       "text_sha256": "6bf7252a8763ec3b22300fa305ab0e7c0a1ed2dccd7ab38e1bb8e2be25b7b94f"
     },
@@ -466,6 +532,7 @@
       "surah_no": 18,
       "ayah_no": 79,
       "text_ar": "أَمَّا ٱلسَّفِينَةُ فَكَانَتْ لِمَسَٰكِينَ يَعْمَلُونَ فِى ٱلْبَحْرِ فَأَرَدتُّ أَنْ أَعِيبَهَا وَكَانَ وَرَآءَهُم مَّلِكٌۭ يَأْخُذُ كُلَّ سَفِينَةٍ غَصْبًۭا",
+      "text_en": "\"As for the boat, it belonged to certain men in dire want: they plied on the water: I but wished to render it unserviceable, for there was after them a certain king who seized on every boat by force.",
       "juz_no": 16,
       "text_sha256": "ec298404da85c92e9953b918fb4aa28c41e61445f03ba128cd534fe167282bd1"
     },
@@ -474,6 +541,7 @@
       "surah_no": 18,
       "ayah_no": 80,
       "text_ar": "وَأَمَّا ٱلْغُلَٰمُ فَكَانَ أَبَوَاهُ مُؤْمِنَيْنِ فَخَشِينَآ أَن يُرْهِقَهُمَا طُغْيَٰنًۭا وَكُفْرًۭا",
+      "text_en": "\"As for the youth, his parents were people of Faith, and we feared that he would grieve them by obstinate rebellion and ingratitude (to God and man).",
       "juz_no": 16,
       "text_sha256": "6411fb5aa3ea652de640fd0f43b188ec96895d1966ba559b0cece8860f6b4ea2"
     },
@@ -482,6 +550,7 @@
       "surah_no": 18,
       "ayah_no": 81,
       "text_ar": "فَأَرَدْنَآ أَن يُبْدِلَهُمَا رَبُّهُمَا خَيْرًۭا مِّنْهُ زَكَوٰةًۭ وَأَقْرَبَ رُحْمًۭا",
+      "text_en": "\"So we desired that their Lord would give them in exchange (a son) better in purity (of conduct) and closer in affection.",
       "juz_no": 16,
       "text_sha256": "4665a091bd68c9f9a51ae0afc7def5571cd6371529bdd9ca2d69fdb3de0cdadc"
     },
@@ -490,6 +559,7 @@
       "surah_no": 18,
       "ayah_no": 82,
       "text_ar": "وَأَمَّا ٱلْجِدَارُ فَكَانَ لِغُلَٰمَيْنِ يَتِيمَيْنِ فِى ٱلْمَدِينَةِ وَكَانَ تَحْتَهُۥ كَنزٌۭ لَّهُمَا وَكَانَ أَبُوهُمَا صَٰلِحًۭا فَأَرَادَ رَبُّكَ أَن يَبْلُغَآ أَشُدَّهُمَا وَيَسْتَخْرِجَا كَنزَهُمَا رَحْمَةًۭ مِّن رَّبِّكَ ۚ وَمَا فَعَلْتُهُۥ عَنْ أَمْرِى ۚ ذَٰلِكَ تَأْوِيلُ مَا لَمْ تَسْطِع عَّلَيْهِ صَبْرًۭا",
+      "text_en": "\"As for the wall, it belonged to two youths, orphans, in the Town; there was, beneath it, a buried treasure, to which they were entitled: their father had been a righteous man: So thy Lord desired that they should attain their age of full strength and get out their treasure - a mercy (and favour) from thy Lord. I did it not of my own accord. Such is the interpretation of (those things) over which thou wast unable to hold patience.\"",
       "juz_no": 16,
       "text_sha256": "ed7ebe2b7142cebb6121753c924968a2b545ff08d2500cd24494fcb489b84e2a"
     }
@@ -535,49 +605,56 @@
             "name": "Muhammad bin Gharir محمد بن غرير",
             "tabaqah": "3rd Century AH [11th generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "NA"
+            "death_year_ah": "NA",
+            "name_en": "Muhammad ibn Ghurayr (Al-Zuhri)"
           },
           {
             "scholar_id": "scholar:rawi:20184",
             "name": "Ya'qub bin Ibrahim bin Sa'd يعقوب بن إبراهيم بن سعد بن إبراهيم",
             "tabaqah": "Succ. (Taba' Tabi') [9th generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "208"
+            "death_year_ah": "208",
+            "name_en": "Ya'qub ibn Ibrahim (Hadith Master)"
           },
           {
             "scholar_id": "scholar:rawi:20150",
             "name": "Ibrahim bin Sa'd bin Ibrahim إبراهيم بن سعد بن إبراهيم",
             "tabaqah": "Succ. (Taba' Tabi') [8th generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "185"
+            "death_year_ah": "185",
+            "name_en": "Ibrahim ibn Sa'd (Baghdad Scholar)"
           },
           {
             "scholar_id": "scholar:rawi:11176",
             "name": "Salah bin Kaysan al-Madni صالح بن كيسان المدني أبو محمد",
             "tabaqah": "Follower(Tabi') [4th generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "140"
+            "death_year_ah": "140",
+            "name_en": "Salih ibn Kaysan (Medina Scholar)"
           },
           {
             "scholar_id": "scholar:rawi:11013",
             "name": "al-Zuhri ابن شهاب الزهري‎, محمد بن مسلم",
             "tabaqah": "Follower(Tabi') [4th generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "124"
+            "death_year_ah": "124",
+            "name_en": "Ibn Shihab al-Zuhri (Senior Tabi'i)"
           },
           {
             "scholar_id": "scholar:rawi:11004",
             "name": "Ubaydullah bin 'Abdullah bin 'Utba عبيد الله بن عبد الله بن عتبة بن مسعود",
             "tabaqah": "Follower(Tabi') [3rd Generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "94"
+            "death_year_ah": "94",
+            "name_en": "Ubaydullah b. Abdullah (Medina Jurist)"
           },
           {
             "scholar_id": "scholar:rawi:17",
             "name": "ibn Abbas ( عبد الله بن العباس بن عبد المطلب  الحبر ( رضي الله عنه",
             "tabaqah": "Comp.(RA) [1st Generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "68"
+            "death_year_ah": "68",
+            "name_en": "Ibn Abbas (Companion / Eyewitness Terminal)"
           }
         ],
         "continuity_status": "UNVERIFIED_EXTRACTION",
@@ -585,7 +662,8 @@
         "derivation_method": "RULE_BASED_PARSER",
         "review_status": "PROPOSED",
         "lead": true
-      }
+      },
+      "title_en": "Sahih al-Bukhari #74"
     },
     {
       "occurrence_id": "hadith:occurrence:bukhari:canonical:122",
@@ -626,35 +704,40 @@
             "name": "Abdullah bin Muhammad al-Musandi عبد الله بن محمد المسندي",
             "tabaqah": "3rd Century AH [10th generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "229"
+            "death_year_ah": "229",
+            "name_en": "Abdullah ibn Muhammad (Al-Ju'fi)"
           },
           {
             "scholar_id": "scholar:rawi:20005",
             "name": "Sufyan bin 'Uyaynah سفيان بن عيينة",
             "tabaqah": "Succ. (Taba' Tabi') [8th generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "196"
+            "death_year_ah": "196",
+            "name_en": "Sufyan ibn 'Uyaynah (Pivotal Hadith Master)"
           },
           {
             "scholar_id": "scholar:rawi:11081",
             "name": "Amr bin Dinar عمرو بن دينار الأثرم الجمحي",
             "tabaqah": "Follower(Tabi') [4th generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "126"
+            "death_year_ah": "126",
+            "name_en": "Amr ibn Dinar (Mecca Hadith Master)"
           },
           {
             "scholar_id": "scholar:rawi:11050",
             "name": "Sa'id bin Jubayr سعيد بن جبير الأسدي",
             "tabaqah": "Follower(Tabi') [3rd Generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "95"
+            "death_year_ah": "95",
+            "name_en": "Sa'id ibn Jubayr (The Common Link / Madar)"
           },
           {
             "scholar_id": "scholar:rawi:17",
             "name": "ibn Abbas ( عبد الله بن العباس بن عبد المطلب  الحبر ( رضي الله عنه",
             "tabaqah": "Comp.(RA) [1st Generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "68"
+            "death_year_ah": "68",
+            "name_en": "Ibn Abbas (Companion / Eyewitness Terminal)"
           }
         ],
         "continuity_status": "UNVERIFIED_EXTRACTION",
@@ -662,7 +745,8 @@
         "derivation_method": "RULE_BASED_PARSER",
         "review_status": "PROPOSED",
         "lead": true
-      }
+      },
+      "title_en": "Sahih al-Bukhari #122"
     },
     {
       "occurrence_id": "hadith:occurrence:bukhari:canonical:3401",
@@ -703,35 +787,40 @@
             "name": "Ali bin al-Madini علي بن المديني",
             "tabaqah": "3rd Century AH [10th generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "234"
+            "death_year_ah": "234",
+            "name_en": "Ali ibn al-Madini (Hadith Critic / Bukhari's Sheikh)"
           },
           {
             "scholar_id": "scholar:rawi:20005",
             "name": "Sufyan bin 'Uyaynah سفيان بن عيينة",
             "tabaqah": "Succ. (Taba' Tabi') [8th generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "196"
+            "death_year_ah": "196",
+            "name_en": "Sufyan ibn 'Uyaynah (Pivotal Hadith Master)"
           },
           {
             "scholar_id": "scholar:rawi:11081",
             "name": "Amr bin Dinar عمرو بن دينار الأثرم الجمحي",
             "tabaqah": "Follower(Tabi') [4th generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "126"
+            "death_year_ah": "126",
+            "name_en": "Amr ibn Dinar (Mecca Hadith Master)"
           },
           {
             "scholar_id": "scholar:rawi:11050",
             "name": "Sa'id bin Jubayr سعيد بن جبير الأسدي",
             "tabaqah": "Follower(Tabi') [3rd Generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "95"
+            "death_year_ah": "95",
+            "name_en": "Sa'id ibn Jubayr (The Common Link / Madar)"
           },
           {
             "scholar_id": "scholar:rawi:17",
             "name": "ibn Abbas ( عبد الله بن العباس بن عبد المطلب  الحبر ( رضي الله عنه",
             "tabaqah": "Comp.(RA) [1st Generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "68"
+            "death_year_ah": "68",
+            "name_en": "Ibn Abbas (Companion / Eyewitness Terminal)"
           }
         ],
         "continuity_status": "UNVERIFIED_EXTRACTION",
@@ -739,7 +828,8 @@
         "derivation_method": "RULE_BASED_PARSER",
         "review_status": "PROPOSED",
         "lead": true
-      }
+      },
+      "title_en": "Sahih al-Bukhari #3401"
     },
     {
       "occurrence_id": "hadith:occurrence:bukhari:canonical:4725",
@@ -780,35 +870,40 @@
             "name": "Abdullah bin al-Zubair bin 'Isa عبد الله بن الزبير بن عيسى الحميدي",
             "tabaqah": "3rd Century AH [10th generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "219"
+            "death_year_ah": "219",
+            "name_en": "Al-Humaydi (Musnad Author / Bukhari's Sheikh)"
           },
           {
             "scholar_id": "scholar:rawi:20005",
             "name": "Sufyan bin 'Uyaynah سفيان بن عيينة",
             "tabaqah": "Succ. (Taba' Tabi') [8th generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "196"
+            "death_year_ah": "196",
+            "name_en": "Sufyan ibn 'Uyaynah (Pivotal Hadith Master)"
           },
           {
             "scholar_id": "scholar:rawi:11081",
             "name": "Amr bin Dinar عمرو بن دينار الأثرم الجمحي",
             "tabaqah": "Follower(Tabi') [4th generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "126"
+            "death_year_ah": "126",
+            "name_en": "Amr ibn Dinar (Mecca Hadith Master)"
           },
           {
             "scholar_id": "scholar:rawi:11050",
             "name": "Sa'id bin Jubayr سعيد بن جبير الأسدي",
             "tabaqah": "Follower(Tabi') [3rd Generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "95"
+            "death_year_ah": "95",
+            "name_en": "Sa'id ibn Jubayr (The Common Link / Madar)"
           },
           {
             "scholar_id": "scholar:rawi:17",
             "name": "ibn Abbas ( عبد الله بن العباس بن عبد المطلب  الحبر ( رضي الله عنه",
             "tabaqah": "Comp.(RA) [1st Generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "68"
+            "death_year_ah": "68",
+            "name_en": "Ibn Abbas (Companion / Eyewitness Terminal)"
           }
         ],
         "continuity_status": "UNVERIFIED_EXTRACTION",
@@ -816,7 +911,8 @@
         "derivation_method": "RULE_BASED_PARSER",
         "review_status": "PROPOSED",
         "lead": true
-      }
+      },
+      "title_en": "Sahih al-Bukhari #4725"
     },
     {
       "occurrence_id": "hadith:occurrence:bukhari:canonical:4726",
@@ -861,42 +957,48 @@
               "name": "Ibrahim bin Musa al-Razi al-Fara' إبراهيم بن موسى الرازي الفراء",
               "tabaqah": "3rd Century AH [10th generation]",
               "reliability_grade": "UNASSIGNED",
-              "death_year_ah": "220"
+              "death_year_ah": "220",
+              "name_en": "Ibrahim ibn Musa (Al-Farra al-Razi)"
             },
             {
               "scholar_id": "scholar:rawi:20467",
               "name": "Hisham bin Yusuf al-Sana'i هشام بن يوسف الصنعاني أبو عبد الرحمن",
               "tabaqah": "Succ. (Taba' Tabi') [9th generation]",
               "reliability_grade": "UNASSIGNED",
-              "death_year_ah": "197"
+              "death_year_ah": "197",
+              "name_en": "Hisham ibn Yusuf (Sana'a Judge)"
             },
             {
               "scholar_id": "scholar:rawi:11070",
               "name": "Ibn Jurayj ابن جريج",
               "tabaqah": "Follower(Tabi') [6th generation]",
               "reliability_grade": "UNASSIGNED",
-              "death_year_ah": "150"
+              "death_year_ah": "150",
+              "name_en": "Ibn Jurayj (Early Hadith Compiler)"
             },
             {
               "scholar_id": "scholar:rawi:11081",
               "name": "Amr bin Dinar عمرو بن دينار الأثرم الجمحي",
               "tabaqah": "Follower(Tabi') [4th generation]",
               "reliability_grade": "UNASSIGNED",
-              "death_year_ah": "126"
+              "death_year_ah": "126",
+              "name_en": "Amr ibn Dinar (Mecca Hadith Master)"
             },
             {
               "scholar_id": "scholar:rawi:11050",
               "name": "Sa'id bin Jubayr سعيد بن جبير الأسدي",
               "tabaqah": "Follower(Tabi') [3rd Generation]",
               "reliability_grade": "UNASSIGNED",
-              "death_year_ah": "95"
+              "death_year_ah": "95",
+              "name_en": "Sa'id ibn Jubayr (The Common Link / Madar)"
             },
             {
               "scholar_id": "scholar:rawi:17",
               "name": "ibn Abbas ( عبد الله بن العباس بن عبد المطلب  الحبر ( رضي الله عنه",
               "tabaqah": "Comp.(RA) [1st Generation]",
               "reliability_grade": "UNASSIGNED",
-              "death_year_ah": "68"
+              "death_year_ah": "68",
+              "name_en": "Ibn Abbas (Companion / Eyewitness Terminal)"
             }
           ],
           "continuity_status": "UNVERIFIED_EXTRACTION",
@@ -915,42 +1017,48 @@
               "name": "Ibrahim bin Musa al-Razi al-Fara' إبراهيم بن موسى الرازي الفراء",
               "tabaqah": "3rd Century AH [10th generation]",
               "reliability_grade": "UNASSIGNED",
-              "death_year_ah": "220"
+              "death_year_ah": "220",
+              "name_en": "Ibrahim ibn Musa (Al-Farra al-Razi)"
             },
             {
               "scholar_id": "scholar:rawi:20467",
               "name": "Hisham bin Yusuf al-Sana'i هشام بن يوسف الصنعاني أبو عبد الرحمن",
               "tabaqah": "Succ. (Taba' Tabi') [9th generation]",
               "reliability_grade": "UNASSIGNED",
-              "death_year_ah": "197"
+              "death_year_ah": "197",
+              "name_en": "Hisham ibn Yusuf (Sana'a Judge)"
             },
             {
               "scholar_id": "scholar:rawi:11070",
               "name": "Ibn Jurayj ابن جريج",
               "tabaqah": "Follower(Tabi') [6th generation]",
               "reliability_grade": "UNASSIGNED",
-              "death_year_ah": "150"
+              "death_year_ah": "150",
+              "name_en": "Ibn Jurayj (Early Hadith Compiler)"
             },
             {
               "scholar_id": "scholar:rawi:11568",
               "name": "Y'la bin Muslim bin Hrmz يعلى بن مسلم بن هرمز",
               "tabaqah": "Follower(Tabi') [6th generation]",
               "reliability_grade": "UNASSIGNED",
-              "death_year_ah": "NA"
+              "death_year_ah": "NA",
+              "name_en": "Ya'la ibn Muslim (Mecca Transmitting Branch)"
             },
             {
               "scholar_id": "scholar:rawi:11050",
               "name": "Sa'id bin Jubayr سعيد بن جبير الأسدي",
               "tabaqah": "Follower(Tabi') [3rd Generation]",
               "reliability_grade": "UNASSIGNED",
-              "death_year_ah": "95"
+              "death_year_ah": "95",
+              "name_en": "Sa'id ibn Jubayr (The Common Link / Madar)"
             },
             {
               "scholar_id": "scholar:rawi:17",
               "name": "ibn Abbas ( عبد الله بن العباس بن عبد المطلب  الحبر ( رضي الله عنه",
               "tabaqah": "Comp.(RA) [1st Generation]",
               "reliability_grade": "UNASSIGNED",
-              "death_year_ah": "68"
+              "death_year_ah": "68",
+              "name_en": "Ibn Abbas (Companion / Eyewitness Terminal)"
             }
           ],
           "continuity_status": "UNVERIFIED_EXTRACTION",
@@ -959,7 +1067,8 @@
           "lead": true,
           "notes": "Extracted named parallel routes (Amr ibn Dinar and Ya'la ibn Muslim); represents documented extracted branches, not an exhaustive enumeration of all possible textual variants."
         }
-      ]
+      ],
+      "title_en": "Sahih al-Bukhari #4726"
     },
     {
       "occurrence_id": "hadith:occurrence:bukhari:canonical:4727",
@@ -1000,35 +1109,40 @@
             "name": "Qutayba bin Sa'id bin Jamil قتيبة بن سعيد بن جميل",
             "tabaqah": "3rd Century AH [10th generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "240"
+            "death_year_ah": "240",
+            "name_en": "Qutaybah ibn Sa'id (Khorasan Hadith Master)"
           },
           {
             "scholar_id": "scholar:rawi:20005",
             "name": "Sufyan bin 'Uyaynah سفيان بن عيينة",
             "tabaqah": "Succ. (Taba' Tabi') [8th generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "196"
+            "death_year_ah": "196",
+            "name_en": "Sufyan ibn 'Uyaynah (Pivotal Hadith Master)"
           },
           {
             "scholar_id": "scholar:rawi:11081",
             "name": "Amr bin Dinar عمرو بن دينار الأثرم الجمحي",
             "tabaqah": "Follower(Tabi') [4th generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "126"
+            "death_year_ah": "126",
+            "name_en": "Amr ibn Dinar (Mecca Hadith Master)"
           },
           {
             "scholar_id": "scholar:rawi:11050",
             "name": "Sa'id bin Jubayr سعيد بن جبير الأسدي",
             "tabaqah": "Follower(Tabi') [3rd Generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "95"
+            "death_year_ah": "95",
+            "name_en": "Sa'id ibn Jubayr (The Common Link / Madar)"
           },
           {
             "scholar_id": "scholar:rawi:17",
             "name": "ibn Abbas ( عبد الله بن العباس بن عبد المطلب  الحبر ( رضي الله عنه",
             "tabaqah": "Comp.(RA) [1st Generation]",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": "68"
+            "death_year_ah": "68",
+            "name_en": "Ibn Abbas (Companion / Eyewitness Terminal)"
           }
         ],
         "continuity_status": "UNVERIFIED_EXTRACTION",
@@ -1036,10 +1150,12 @@
         "derivation_method": "RULE_BASED_PARSER",
         "review_status": "PROPOSED",
         "lead": true
-      }
+      },
+      "title_en": "Sahih al-Bukhari #4727"
     },
     {
       "occurrence_id": "hadith:occurrence:muslim:canonical:2380",
+      "title_en": "Sahih Muslim #2380 (Parallel Canonical Witness)",
       "source_snapshot": {
         "file": "source:canonical:sahih_muslim:dar_ihya:1955",
         "manifestation_id": "manifestation:muslim:dar_ihya_kutub_arabiyyah:1955",
@@ -1068,6 +1184,7 @@
           {
             "scholar_id": "scholar:rawi:amr_al_naqid",
             "name": "عمرو بن محمد الناقد",
+            "name_en": "Amr al-Naqid (Baghdad Hadith Master)",
             "tabaqah": "10th generation",
             "reliability_grade": "UNASSIGNED",
             "death_year_ah": 232
@@ -1075,6 +1192,7 @@
           {
             "scholar_id": "scholar:rawi:20005",
             "name": "سفيان بن عيينة",
+            "name_en": "Sufyan ibn 'Uyaynah (Pivotal Hadith Master)",
             "tabaqah": "Succ. (Taba' Tabi') [8th generation]",
             "reliability_grade": "UNASSIGNED",
             "death_year_ah": 196
@@ -1082,6 +1200,7 @@
           {
             "scholar_id": "scholar:rawi:11081",
             "name": "عمرو بن دينار الأثرم",
+            "name_en": "Amr ibn Dinar (Mecca Hadith Master)",
             "tabaqah": "Follower(Tabi') [4th generation]",
             "reliability_grade": "UNASSIGNED",
             "death_year_ah": 126
@@ -1089,6 +1208,7 @@
           {
             "scholar_id": "scholar:rawi:11050",
             "name": "سعيد بن جبير الأسدي",
+            "name_en": "Sa'id ibn Jubayr (The Common Link / Madar)",
             "tabaqah": "Follower(Tabi') [3rd Generation]",
             "reliability_grade": "UNASSIGNED",
             "death_year_ah": 95
@@ -1096,6 +1216,7 @@
           {
             "scholar_id": "scholar:rawi:17",
             "name": "عبد الله بن العباس",
+            "name_en": "Ibn Abbas (Companion / Eyewitness Terminal)",
             "tabaqah": "Comp.(RA) [1st Generation]",
             "reliability_grade": "UNASSIGNED",
             "death_year_ah": 68
@@ -1116,6 +1237,7 @@
     },
     {
       "occurrence_id": "hadith:occurrence:tirmidhi:canonical:3149",
+      "title_en": "Jami' al-Tirmidhi #3149 (Graded Hasan Sahih)",
       "source_snapshot": {
         "file": "source:canonical:jami_tirmidhi:dar_gharb:1998",
         "manifestation_id": "manifestation:tirmidhi:dar_al_gharb_al_islami:1998",
@@ -1144,6 +1266,7 @@
           {
             "scholar_id": "scholar:rawi:ibn_abi_umar",
             "name": "ابن أبي عمر العدني محمد بن يحيى",
+            "name_en": "Ibn Abi Umar al-Adani (Mecca Hadith Master)",
             "tabaqah": "10th generation",
             "reliability_grade": "UNASSIGNED",
             "death_year_ah": 243
@@ -1151,6 +1274,7 @@
           {
             "scholar_id": "scholar:rawi:20005",
             "name": "سفيان بن عيينة",
+            "name_en": "Sufyan ibn 'Uyaynah (Pivotal Hadith Master)",
             "tabaqah": "Succ. (Taba' Tabi') [8th generation]",
             "reliability_grade": "UNASSIGNED",
             "death_year_ah": 196
@@ -1158,6 +1282,7 @@
           {
             "scholar_id": "scholar:rawi:11081",
             "name": "عمرو بن دينار الأثرم",
+            "name_en": "Amr ibn Dinar (Mecca Hadith Master)",
             "tabaqah": "Follower(Tabi') [4th generation]",
             "reliability_grade": "UNASSIGNED",
             "death_year_ah": 126
@@ -1165,6 +1290,7 @@
           {
             "scholar_id": "scholar:rawi:11050",
             "name": "سعيد بن جبير الأسدي",
+            "name_en": "Sa'id ibn Jubayr (The Common Link / Madar)",
             "tabaqah": "Follower(Tabi') [3rd Generation]",
             "reliability_grade": "UNASSIGNED",
             "death_year_ah": 95
@@ -1172,6 +1298,7 @@
           {
             "scholar_id": "scholar:rawi:17",
             "name": "عبد الله بن العباس",
+            "name_en": "Ibn Abbas (Companion / Eyewitness Terminal)",
             "tabaqah": "Comp.(RA) [1st Generation]",
             "reliability_grade": "UNASSIGNED",
             "death_year_ah": 68
@@ -1192,6 +1319,7 @@
     },
     {
       "occurrence_id": "hadith:occurrence:abudawud:canonical:4705",
+      "title_en": "Sunan Abi Dawud #4705 (The Slain Youth & Qadar)",
       "source_snapshot": {
         "file": "source:canonical:sunan_abi_dawud:dar_risalah:2009",
         "manifestation_id": "manifestation:sunan_abi_dawud:dar_risalah:2009",
@@ -1220,6 +1348,7 @@
           {
             "scholar_id": "scholar:rawi:musaddad_ibn_musarhad",
             "name": "مسدد بن مسرهد البصري",
+            "name_en": "Musaddad ibn Musarhad (Basra Musnad Author)",
             "tabaqah": "10th generation",
             "reliability_grade": "UNASSIGNED",
             "death_year_ah": 228
@@ -1227,6 +1356,7 @@
           {
             "scholar_id": "scholar:rawi:20005",
             "name": "سفيان بن عيينة",
+            "name_en": "Sufyan ibn 'Uyaynah (Pivotal Hadith Master)",
             "tabaqah": "Succ. (Taba' Tabi') [8th generation]",
             "reliability_grade": "UNASSIGNED",
             "death_year_ah": 196
@@ -1234,6 +1364,7 @@
           {
             "scholar_id": "scholar:rawi:11081",
             "name": "عمرو بن دينار الأثرم",
+            "name_en": "Amr ibn Dinar (Mecca Hadith Master)",
             "tabaqah": "Follower(Tabi') [4th generation]",
             "reliability_grade": "UNASSIGNED",
             "death_year_ah": 126
@@ -1241,6 +1372,7 @@
           {
             "scholar_id": "scholar:rawi:11050",
             "name": "سعيد بن جبير الأسدي",
+            "name_en": "Sa'id ibn Jubayr (The Common Link / Madar)",
             "tabaqah": "Follower(Tabi') [3rd Generation]",
             "reliability_grade": "UNASSIGNED",
             "death_year_ah": 95
@@ -1248,6 +1380,7 @@
           {
             "scholar_id": "scholar:rawi:17",
             "name": "عبد الله بن العباس",
+            "name_en": "Ibn Abbas (Companion / Eyewitness Terminal)",
             "tabaqah": "Comp.(RA) [1st Generation]",
             "reliability_grade": "UNASSIGNED",
             "death_year_ah": 68
@@ -1268,6 +1401,7 @@
     },
     {
       "occurrence_id": "hadith:occurrence:al_kafi:canonical:vol2_p44_h6",
+      "title_en": "Al-Kafi Vol. 2 Ch. 30 H. 6 (Exegesis of 18:82)",
       "source_snapshot": {
         "file": "source:canonical:al_kafi:dar_al_hadith:2008",
         "manifestation_id": "manifestation:al_kafi:dar_al_hadith:2008",
@@ -1289,13 +1423,14 @@
         "notes": "Al-Kafi Vol. 2, Book 1, Ch. 30, Hadith 6. Safwan al-Jammal asking Imam al-Sadiq about Quran 18:82 regarding the treasure beneath the wall."
       },
       "text_ar": "عِدَّةٌ مِنْ أَصْحَابِنَا عَنْ أَحْمَدَ بْنِ مُحَمَّدِ بْنِ خَالِدٍ عَنْ أَحْمَدَ بْنِ مُحَمَّدِ بْنِ أَبِي نَصْرٍ عَنْ صَفْوَانَ الْجَمَّالِ قَالَ: سَأَلْتُ أَبَا عَبْدِ اللَّهِ (عَلَيْهِ السَّلام) عَنْ قَوْلِ اللَّهِ عَزَّ وَجَلَّ: {وَكَانَ تَحْتَهُ كَنْزٌ لَهُمَا وَكَانَ أَبُوهُمَا صَالِحًا} قَالَ: أَمَا إِنَّهُ مَا كَانَ ذَهَبًا وَلا فِضَّةً وَإِنَّمَا كَانَ أَرْبَعَ كَلِمَاتٍ: لا إِلَهَ إِلا أَنَا، مَنْ أَيْقَنَ بِالْمَوْتِ لَمْ يَضْحَكْ سِنُّهُ، وَمَنْ أَيْقَنَ بِالْحِسَابِ لَمْ يَفْرَحْ قَلْبُهُ، وَمَنْ أَيْقَنَ بِالْقَدَرِ لَمْ يَخْشَ إِلا اللَّهَ.",
-      "text_en": "A group of our companions from Ahmad ibn Muhammad ibn Khalid from Ahmad ibn Muhammad ibn Abi Nasr from Safwan al-Jammal who said: I asked Abu Abdillah (AS) about the words of Allah: 'And beneath it was a treasure for them, and their father had been righteous' (18:82): He said: 'It was neither gold nor silver, but four sentences: None has the right to be worshipped except Me; whoever is certain of death, his tooth does not laugh; whoever is certain of the Reckoning, his heart does not rejoice; and whoever is certain of Destiny, he fears none except Allah.'",
+      "text_en": "A group of our companions, from Ahmad ibn Muhammad ibn Khalid, from Ahmad ibn Muhammad ibn Abi Nasr, from Safwan al-Jammal who said: I asked Abu Abdillah (AS) about the words of Allah: 'And beneath it was a treasure for them, and their father had been righteous' (18:82): He said: 'It was neither gold nor silver, but four sentences: None has the right to be worshipped except Me; whoever is certain of death, his tooth does not laugh; whoever is certain of the Reckoning, his heart does not rejoice; and whoever is certain of Destiny, he fears none except Allah.'",
       "outer_chain": {
         "chain_role": "OUTER_COMPILER_CHAIN",
         "transmitters": [
           {
             "scholar_id": "scholar:rawi:iddah_min_ashabina",
             "name": "عدة من أصحابنا",
+            "name_en": "Group of Companions (عدة من أصحابنا)",
             "tabaqah": "Collective Transmission Group",
             "reliability_grade": "UNASSIGNED",
             "death_year_ah": "300+"
@@ -1303,6 +1438,7 @@
           {
             "scholar_id": "scholar:rawi:ahmad_ibn_muhammad_al_barqi",
             "name": "أحمد بن محمد بن خالد البرقي",
+            "name_en": "Ahmad b. Muhammad al-Barqi (Qom Scholar)",
             "tabaqah": "Thiqah Imamiyyah",
             "reliability_grade": "UNASSIGNED",
             "death_year_ah": 274
@@ -1310,6 +1446,7 @@
           {
             "scholar_id": "scholar:rawi:al_bazanti",
             "name": "أحمد بن محمد بن أبي نصر البزنطي",
+            "name_en": "Ahmad b. Muhammad al-Bazanti (Ashab al-Ijma')",
             "tabaqah": "Ashab al-Ijma'",
             "reliability_grade": "UNASSIGNED",
             "death_year_ah": 221
@@ -1317,6 +1454,7 @@
           {
             "scholar_id": "scholar:rawi:safwan_al_jammal",
             "name": "صفوان بن مهران الجمال",
+            "name_en": "Safwan al-Jammal (Companion of Imam al-Sadiq)",
             "tabaqah": "Thiqah",
             "reliability_grade": "UNASSIGNED",
             "death_year_ah": 180
@@ -1324,6 +1462,7 @@
           {
             "scholar_id": "scholar:rawi:imam_jafar_al_sadiq",
             "name": "الإمام جعفر بن محمد الصادق عليه السلام",
+            "name_en": "Imam Ja'far al-Sadiq (AS) (6th Shia Imam)",
             "tabaqah": "Imam (Ahl al-Bayt)",
             "reliability_grade": "UNASSIGNED",
             "death_year_ah": 148
@@ -1344,6 +1483,7 @@
     },
     {
       "occurrence_id": "hadith:occurrence:tafsir_al_ayyashi:canonical:vol2_p332_h43",
+      "title_en": "Tafsir al-Ayyashi Vol. 2 H. 43 (Discipleship Compact)",
       "source_snapshot": {
         "file": "source:canonical:tafsir_al_ayyashi:muassasat_al_almi:1991",
         "manifestation_id": "manifestation:al_ayyashi:muassasat_al_almi:1991",
@@ -1372,6 +1512,7 @@
           {
             "scholar_id": "scholar:rawi:hisham_ibn_salim",
             "name": "هشام بن سالم الجواليقي",
+            "name_en": "Hisham ibn Salim (Kufa Companion)",
             "tabaqah": "Thiqah",
             "reliability_grade": "UNASSIGNED",
             "death_year_ah": 183
@@ -1379,6 +1520,7 @@
           {
             "scholar_id": "scholar:rawi:imam_jafar_al_sadiq",
             "name": "الإمام جعفر بن محمد الصادق عليه السلام",
+            "name_en": "Imam Ja'far al-Sadiq (AS) (6th Shia Imam)",
             "tabaqah": "Imam (Ahl al-Bayt)",
             "reliability_grade": "UNASSIGNED",
             "death_year_ah": 148
@@ -1399,6 +1541,7 @@
     },
     {
       "occurrence_id": "hadith:occurrence:musnad_al_rabi:canonical:h182",
+      "title_en": "Musnad al-Rabi' ibn Habib #182 (Ibadi Tradition)",
       "source_snapshot": {
         "file": "source:canonical:musnad_al_rabi:maktabat_al_istiqamah:1985",
         "manifestation_id": "manifestation:musnad_al_rabi:maktabat_al_istiqamah:1985",
@@ -1427,6 +1570,7 @@
           {
             "scholar_id": "scholar:rawi:abu_ubaydah_muslim_ibn_abi_karimah",
             "name": "أبو عبيدة مسلم بن أبي كريمة التميمي",
+            "name_en": "Abu Ubaydah (Basra Ibadi Imam)",
             "tabaqah": "Ibadi Imam / Follower",
             "reliability_grade": "UNASSIGNED",
             "death_year_ah": 150
@@ -1434,6 +1578,7 @@
           {
             "scholar_id": "scholar:rawi:jabir_ibn_zayd",
             "name": "جابر بن زيد الأزدي أبو الشعثاء",
+            "name_en": "Jabir ibn Zayd al-Azdi (Tabi'i)",
             "tabaqah": "Follower(Tabi') [3rd Generation]",
             "reliability_grade": "UNASSIGNED",
             "death_year_ah": 93
@@ -1441,6 +1586,7 @@
           {
             "scholar_id": "scholar:rawi:17",
             "name": "عبد الله بن العباس",
+            "name_en": "Ibn Abbas (Companion / Eyewitness Terminal)",
             "tabaqah": "Comp.(RA) [1st Generation]",
             "reliability_grade": "UNASSIGNED",
             "death_year_ah": 68
@@ -1464,6 +1610,7 @@
   "assertions": [
     {
       "id": "assertion:bukhari_4725_explains_18_60",
+      "title_en": "Bukhari #4725 Explains Background of Ayah 18:60",
       "subject_id": "hadith:occurrence:bukhari:canonical:4725",
       "predicate": "EXPLAINS_BACKGROUND",
       "object_id": "quran:18:60",
@@ -1495,6 +1642,7 @@
     },
     {
       "id": "assertion:muslim_2380_variant_of_bukhari_4725",
+      "title_en": "Muslim #2380 Parallel Transmission to Bukhari #4725",
       "subject_id": "hadith:occurrence:muslim:canonical:2380",
       "predicate": "VARIANT_OF",
       "object_id": "hadith:occurrence:bukhari:canonical:4725",
@@ -1524,6 +1672,7 @@
     },
     {
       "id": "assertion:tirmidhi_3149_variant_of_bukhari_4725",
+      "title_en": "Tirmidhi #3149 Parallel Transmission to Bukhari #4725",
       "subject_id": "hadith:occurrence:tirmidhi:canonical:3149",
       "predicate": "VARIANT_OF",
       "object_id": "hadith:occurrence:bukhari:canonical:4725",
@@ -1553,6 +1702,7 @@
     },
     {
       "id": "assertion:al_kafi_explains_18_82",
+      "title_en": "Al-Kafi #6 Exegesis of the Orphan Treasure in 18:82",
       "subject_id": "hadith:occurrence:al_kafi:canonical:vol2_p44_h6",
       "predicate": "EXPLAINS_BACKGROUND",
       "object_id": "quran:18:82",
@@ -1585,6 +1735,7 @@
     },
     {
       "id": "assertion:khidr_status_prophet_qurtubi",
+      "title_en": "Al-Qurtubi: Al-Khidr Was an Inspired Prophet (Nabi)",
       "subject_id": "entity:person:al_khidr",
       "predicate": "INTERPRETS_MEANING",
       "object_id": "concept:theology:prophethood",
@@ -1614,6 +1765,7 @@
     },
     {
       "id": "assertion:khidr_status_wali_dispute",
+      "title_en": "Tafsir al-Ayyashi: Al-Khidr Was a Non-Prophet Sage (Wali)",
       "subject_id": "entity:person:al_khidr",
       "predicate": "INTERPRETS_MEANING",
       "object_id": "concept:theology:sainthood",
@@ -1643,6 +1795,7 @@
     },
     {
       "id": "assertion:dispute_khidr_prophet_vs_wali",
+      "title_en": "Theological Ikhtilaf: Prophet vs. Righteous Wali",
       "subject_id": "assertion:khidr_status_prophet_qurtubi",
       "predicate": "DISPUTES",
       "object_id": "assertion:khidr_status_wali_dispute",
@@ -1672,6 +1825,7 @@
     },
     {
       "id": "assertion:munasabah_18_59_to_18_60",
+      "title_en": "Intra-Quranic Munasabat: 18:59 Structural Transition to 18:60",
       "subject_id": "quran:18:60",
       "predicate": "STRUCTURALLY_COHERENT_WITH",
       "object_id": "quran:18:59",
@@ -1700,6 +1854,7 @@
     },
     {
       "id": "assertion:qushayri_ladunni_knowledge_18_65",
+      "title_en": "Al-Qushayri: Mystical Exegesis of 'Ilm Ladunni in 18:65",
       "subject_id": "entity:person:al_khidr",
       "predicate": "INTERPRETS_MEANING",
       "object_id": "quran:18:65",
@@ -1728,6 +1883,7 @@
     },
     {
       "id": "assertion:daaim_al_islam_tawil_18_60",
+      "title_en": "Da'a'im al-Islam: Ismaili Esoteric Ta'wil of Musa and Khidr",
       "subject_id": "entity:person:al_khidr",
       "predicate": "INTERPRETS_MEANING",
       "object_id": "quran:18:60",
@@ -1761,6 +1917,9 @@
   let studioData = window.BUNDLED_MUSA_KHIDR_DATA;
   let activeAyahUrn = "quran:18:60";
   let activeDossierItem = null;
+  let currentZoomTransform = d3.zoomIdentity;
+  let zoomBehavior = null;
+  let svgSelection = null;
 
   async function initStudio() {
     try {
@@ -1780,6 +1939,26 @@
     }
 
     document.getElementById("lensSelect").onchange = () => renderGraph(activeAyahUrn);
+    document.getElementById("verseSearch").oninput = (e) => filterVerses(e.target.value);
+
+    // Zoom buttons
+    document.getElementById("btnZoomIn").onclick = () => {
+      if (svgSelection && zoomBehavior) svgSelection.transition().duration(250).call(zoomBehavior.scaleBy, 1.25);
+    };
+    document.getElementById("btnZoomOut").onclick = () => {
+      if (svgSelection && zoomBehavior) svgSelection.transition().duration(250).call(zoomBehavior.scaleBy, 0.8);
+    };
+    document.getElementById("btnResetZoom").onclick = () => {
+      if (svgSelection && zoomBehavior) svgSelection.transition().duration(250).call(zoomBehavior.transform, d3.zoomIdentity);
+    };
+  }
+
+  function filterVerses(query) {
+    const q = (query || "").toLowerCase().trim();
+    document.querySelectorAll(".verse-item").forEach((el) => {
+      const text = el.innerText.toLowerCase();
+      el.style.display = text.includes(q) ? "block" : "none";
+    });
   }
 
   function renderVerses() {
@@ -1795,6 +1974,7 @@
           <span>Ayah 18:${v.ayah_no}</span>
           <span>Juz ${v.juz_no}</span>
         </div>
+        <div class="verse-en">${v.text_en}</div>
         <div class="verse-ar">${v.text_ar}</div>
       `;
       div.onclick = () => {
@@ -1812,16 +1992,17 @@
     activeDossierItem = {
       title: `Surah Al-Kahf (18:${verse.ayah_no})`,
       urn: verse.ayah_urn,
-      footnote: `Holy Quran, Surah Al-Kahf 18:${verse.ayah_no} (Tanzil Uthmani Text).`
+      footnote: `Holy Quran, Surah Al-Kahf 18:${verse.ayah_no} (trans. Abdullah Yusuf Ali).`
     };
     document.getElementById("dossierTierBadge").className = "badge-pill badge-tier-a";
-    document.getElementById("dossierTierBadge").innerText = "Canonical Mushaf";
+    document.getElementById("dossierTierBadge").innerText = "Canonical Quranic Ayah";
     document.getElementById("dossierTitle").innerText = `Surah Al-Kahf (18:${verse.ayah_no})`;
     document.getElementById("dossierURN").innerText = verse.ayah_urn;
+    document.getElementById("dossierEnglishText").innerText = verse.text_en;
     document.getElementById("dossierArabicText").innerText = verse.text_ar;
-    document.getElementById("dossierEnglishText").innerText = "Surah Al-Kahf, Verse " + verse.ayah_no + ". Text verified against Tanzil standard Uthmani script.";
     document.getElementById("dossierEditionText").innerHTML = `
       <strong>Source Work:</strong> Holy Quran (Tanzil Uthmani Mushaf)<br>
+      <strong>English Translation:</strong> Abdullah Yusuf Ali Translation<br>
       <strong>Juz:</strong> ${verse.juz_no} | <strong>Surah:</strong> 18 (Al-Kahf)<br>
       <strong>Citation Scheme:</strong> Canonical Verse Index (18:${verse.ayah_no})
     `;
@@ -1835,26 +2016,35 @@
   function showOccurrenceDossier(occ) {
     const coll = occ.canonical_reference?.collection || occ.collection || "Hadith Collection";
     const hNo = occ.canonical_reference?.hadith_no || occ.hadith_no || "";
-    const isShia = coll.includes("Al-Kafi");
+    const isShia = coll.includes("Al-Kafi") || coll.includes("Ayyashi");
+    const isIbadi = coll.includes("Rabi");
 
     activeDossierItem = {
       title: `${coll} #${hNo}`,
       urn: occ.occurrence_id,
-      footnote: `${coll}, Hadith no. ${hNo}, permalink: ${occ.canonical_reference?.sunnah_com_url || ''}`
+      footnote: `${coll}, Hadith no. ${hNo}, permalink: ${occ.canonical_reference?.sunnah_com_url || occ.canonical_reference?.thaqalayn_url || ''}`
     };
 
-    document.getElementById("dossierTierBadge").className = isShia ? "badge-pill badge-tier-b" : "badge-pill badge-tier-a";
-    document.getElementById("dossierTierBadge").innerText = isShia ? "Canonical Shia Witness" : "Sunni Canonical Witness";
-    document.getElementById("dossierTitle").innerText = `${coll} #${hNo}`;
+    let badgeClass = "badge-pill badge-tier-a";
+    let badgeLabel = "Sunni Canonical Witness";
+    if (isShia) { badgeClass = "badge-pill badge-tier-b"; badgeLabel = "Shia Canonical Witness"; }
+    if (isIbadi) { badgeClass = "badge-pill badge-proposed"; badgeLabel = "Ibadi Canonical Witness"; }
+
+    document.getElementById("dossierTierBadge").className = badgeClass;
+    document.getElementById("dossierTierBadge").innerText = badgeLabel;
+    document.getElementById("dossierTitle").innerText = occ.title_en || `${coll} #${hNo}`;
     document.getElementById("dossierURN").innerText = occ.occurrence_id;
-    document.getElementById("dossierArabicText").innerText = occ.text_ar;
     document.getElementById("dossierEnglishText").innerText = occ.text_en || "English translation reference excerpt.";
+    document.getElementById("dossierArabicText").innerText = occ.text_ar;
+    
+    const permalink = occ.canonical_reference?.sunnah_com_url || occ.canonical_reference?.thaqalayn_url || "#";
     document.getElementById("dossierEditionText").innerHTML = `
       <strong>Collection:</strong> ${coll}<br>
       <strong>Canonical Number:</strong> #${hNo}<br>
       <strong>Numbering Scheme:</strong> ${occ.canonical_reference?.numbering_scheme || "sunnah_com_canonical"}<br>
       <strong>Reconciliation:</strong> ${occ.reconciliation?.status || "MATCH"} (${occ.reconciliation?.method || "METHOD"})<br>
-      <strong>Canonical Permalink:</strong> <a href="${occ.canonical_reference?.sunnah_com_url}" target="_blank" style="color: var(--cyan); text-decoration: underline;">${occ.canonical_reference?.sunnah_com_url}</a>
+      <strong>Primary Edition:</strong> ${occ.source_snapshot?.manifestation_id || "Registered Print Manifestation"}<br>
+      <strong>Canonical Permalink:</strong> <a href="${permalink}" target="_blank" style="color: var(--cyan); text-decoration: underline;">${permalink}</a>
     `;
     document.getElementById("dossierChecksum").innerHTML = `
       Verification: ${occ.outer_chain?.review_status || 'PROPOSED'} | Lead: ${occ.outer_chain?.lead ? 'YES (Dashed)' : 'NO'}<br>
@@ -1866,16 +2056,16 @@
 
   function showTransmitterDossier(t) {
     activeDossierItem = {
-      title: t.name,
+      title: t.name_en || t.name,
       urn: t.scholar_id,
-      footnote: `Biographical Record for ${t.name} (${t.scholar_id}), Death Year: ${t.death_year_ah} AH.`
+      footnote: `Biographical Record for ${t.name_en || t.name} (${t.scholar_id}), Death Year: ${t.death_year_ah} AH.`
     };
     document.getElementById("dossierTierBadge").className = "badge-pill badge-proposed";
-    document.getElementById("dossierTierBadge").innerText = "Transmitter / Rawi";
-    document.getElementById("dossierTitle").innerText = t.name;
+    document.getElementById("dossierTierBadge").innerText = "Transmitter / Narrator";
+    document.getElementById("dossierTitle").innerText = t.name_en || t.name;
     document.getElementById("dossierURN").innerText = t.scholar_id;
+    document.getElementById("dossierEnglishText").innerText = `Transmitter: ${t.name_en || t.name} | Generational Tier: ${t.tabaqah} | Death: ${t.death_year_ah} AH.`;
     document.getElementById("dossierArabicText").innerText = t.name;
-    document.getElementById("dossierEnglishText").innerText = `Generational Tier (Tabaqah): ${t.tabaqah} | Death: ${t.death_year_ah} AH.`;
     document.getElementById("dossierEditionText").innerHTML = `
       <strong>Generational Tier (Tabaqah):</strong> ${t.tabaqah}<br>
       <strong>Reliability Grade:</strong> ${t.reliability_grade} (Awaiting classical Jarh wa Ta'deel citation)<br>
@@ -1890,21 +2080,21 @@
 
   function showAssertionDossier(a) {
     activeDossierItem = {
-      title: `Assertion: ${a.predicate}`,
+      title: a.title_en || `Assertion: ${a.predicate}`,
       urn: a.id,
       footnote: `Munasabat Assertion ${a.id} [${a.predicate}], Subject: ${a.subject_id}, Object: ${a.object_id}.`
     };
     const ev = a.evidence && a.evidence[0] ? a.evidence[0] : {};
     document.getElementById("dossierTierBadge").className = a.attestation_tier === "A" ? "badge-pill badge-tier-a" : "badge-pill badge-proposed";
     document.getElementById("dossierTierBadge").innerText = `Tier ${a.attestation_tier} Assertion`;
-    document.getElementById("dossierTitle").innerText = `Predicate: ${a.predicate}`;
+    document.getElementById("dossierTitle").innerText = a.title_en || `Predicate: ${a.predicate}`;
     document.getElementById("dossierURN").innerText = a.id;
+    document.getElementById("dossierEnglishText").innerText = `Relationship: ${a.predicate} | Subject: ${a.subject_id} --> Object: ${a.object_id} | Dispute Status: ${a.dispute_status || 'UNDISPUTED'}`;
     document.getElementById("dossierArabicText").innerText = ev.passage_text_ar || "الشاهد النصي مثبت في سجل الحجة";
-    document.getElementById("dossierEnglishText").innerText = `Subject: ${a.subject_id} --> Object: ${a.object_id} | Status: ${a.dispute_status || 'UNDISPUTED'}`;
     document.getElementById("dossierEditionText").innerHTML = `
       <strong>Evidence Type:</strong> ${a.evidence_type}<br>
-      <strong>Manifestation:</strong> ${ev.manifestation_id || 'N/A'}<br>
-      <strong>Volume/Page:</strong> Vol ${ev.volume || 'N/A'}, p. ${ev.page || 'N/A'}<br>
+      <strong>Manifestation ID:</strong> ${ev.manifestation_id || 'N/A'}<br>
+      <strong>Volume / Page:</strong> Vol ${ev.volume || 'N/A'}, p. ${ev.page || 'N/A'}<br>
       <strong>Precision Level:</strong> Level ${ev.precision_level || 'N/A'} (Exact: ${ev.locator_exact})<br>
       <strong>Dispute Status:</strong> ${a.dispute_status || 'UNDISPUTED'}
     `;
@@ -1917,6 +2107,7 @@
 
   function renderGraph(anchorUrn) {
     const svg = d3.select("#graph-svg");
+    svgSelection = svg;
     svg.selectAll("*").remove();
 
     const rect = svg.node().getBoundingClientRect();
@@ -1926,115 +2117,126 @@
     const lens = document.getElementById("lensSelect").value;
     const ayahNo = anchorUrn.split(":")[2];
 
-    // Dynamic center label
     const nodes = [
-      { id: anchorUrn, label: `Ayah 18:${ayahNo}`, type: "ayah", color: "#e3b341" }
+      { id: anchorUrn, label: `Ayah 18:${ayahNo} (The Anchor)`, type: "ayah", color: "#e3b341" }
     ];
     const links = [];
 
-    // Query studioData.assertions for records linked to active Ayah
-    const relevantOccIds = new Set();
-    if (studioData && studioData.assertions) {
-      studioData.assertions.forEach((a) => {
-        if (a.object_id === anchorUrn && a.predicate === "EXPLAINS_BACKGROUND") {
-          relevantOccIds.add(a.subject_id);
-          links.push({ source: anchorUrn, target: a.subject_id, dashed: true, assertion: a });
-        }
-        if (a.subject_id === anchorUrn && a.predicate === "STRUCTURALLY_COHERENT_WITH") {
-          if (!nodes.find(n => n.id === a.object_id)) {
-            nodes.push({ id: a.object_id, label: "Ayah 18:59", type: "ayah", color: "#a371f7", rawAssertion: a });
-          }
-          links.push({ source: anchorUrn, target: a.object_id, dashed: false, assertion: a });
-        }
-      });
-    }
-
-    // Default fallback: if no direct assertion links, show primary occurrences for story context
-    if (relevantOccIds.size === 0 && studioData && studioData.occurrences) {
-      studioData.occurrences.forEach(o => relevantOccIds.add(o.occurrence_id));
-    }
+    // For Ayah 18:60 (or narrative root), include the complete constellation of all 12 occurrences
+    const isAnchorStoryRoot = (ayahNo === "60" || ayahNo === "82");
 
     if (studioData && studioData.occurrences) {
       studioData.occurrences.forEach((occ) => {
         const coll = occ.canonical_reference?.collection || occ.collection || "";
         const hNo = occ.canonical_reference?.hadith_no || occ.hadith_no || "";
         const occId = occ.occurrence_id;
-        const isShia = coll.includes("Al-Kafi");
+        const isShia = coll.includes("Al-Kafi") || coll.includes("Ayyashi");
+        const isIbadi = coll.includes("Rabi");
 
-        if (!relevantOccIds.has(occId)) return;
-        if (lens === "canonical_sunni" && isShia) return;
+        if (lens === "canonical_sunni" && (isShia || isIbadi)) return;
         if (lens === "shia_witnesses" && !isShia) return;
+        if (lens === "ibadi_tradition" && !isIbadi) return;
 
-        if (!nodes.find(n => n.id === occId)) {
+        let nodeColor = "#2ea043"; // Sunni green
+        let nodeType = "hadith";
+        if (isShia) { nodeColor = "#388bfd"; nodeType = "shia"; }
+        if (isIbadi) { nodeColor = "#d29922"; nodeType = "ibadi"; }
+
+        // In Ayah 18:60, show the full constellation
+        if (isAnchorStoryRoot || occId.includes("4725")) {
           nodes.push({
             id: occId,
-            label: `${coll} #${hNo}`,
-            type: isShia ? "shia" : "hadith",
-            color: isShia ? "#388bfd" : "#2ea043",
+            label: occ.title_en || `${coll} #${hNo}`,
+            type: nodeType,
+            color: nodeColor,
             rawObj: occ,
             isOccurrence: true
           });
-          if (!links.find(l => l.target === occId && l.source === anchorUrn)) {
-            links.push({ source: anchorUrn, target: occId, dashed: true });
-          }
-        }
 
-        // Add transmitters for DAG view
-        if (lens !== "ikhtilaf") {
-          if (occ.outer_chain && occ.outer_chain.transmitters) {
-            let prevNode = occId;
-            occ.outer_chain.transmitters.forEach((t) => {
-              if (!nodes.find(n => n.id === t.scholar_id)) {
-                nodes.push({ id: t.scholar_id, label: t.name, type: "transmitter", color: "#a371f7", rawTransmitter: t });
-              }
-              links.push({ source: prevNode, target: t.scholar_id, dashed: true });
-              prevNode = t.scholar_id;
-            });
-          }
+          links.push({ source: anchorUrn, target: occId, dashed: true, rel: "EXPLAINS_BACKGROUND" });
 
-          if (occ.transmission_branches) {
-            occ.transmission_branches.forEach((b) => {
+          // Add transmitters
+          if (lens !== "ikhtilaf") {
+            if (occ.outer_chain && occ.outer_chain.transmitters) {
               let prevNode = occId;
-              b.transmitters.forEach((t) => {
+              occ.outer_chain.transmitters.forEach((t) => {
                 if (!nodes.find(n => n.id === t.scholar_id)) {
-                  nodes.push({ id: t.scholar_id, label: t.name, type: "transmitter", color: "#a371f7", rawTransmitter: t });
+                  nodes.push({ id: t.scholar_id, label: t.name_en || t.name, type: "transmitter", color: "#a371f7", rawTransmitter: t });
                 }
-                links.push({ source: prevNode, target: t.scholar_id, dashed: true });
+                links.push({ source: prevNode, target: t.scholar_id, dashed: false, rel: "TRANSMITTED_TO" });
                 prevNode = t.scholar_id;
               });
-            });
+            }
+
+            if (occ.transmission_branches) {
+              occ.transmission_branches.forEach((b) => {
+                let prevNode = occId;
+                b.transmitters.forEach((t) => {
+                  if (!nodes.find(n => n.id === t.scholar_id)) {
+                    nodes.push({ id: t.scholar_id, label: t.name_en || t.name, type: "transmitter", color: "#a371f7", rawTransmitter: t });
+                  }
+                  links.push({ source: prevNode, target: t.scholar_id, dashed: false, rel: "TRANSMITTED_TO" });
+                  prevNode = t.scholar_id;
+                });
+              });
+            }
+
+            // Add embedded reporter (Ubayy ibn Ka'b)
+            if (occ.embedded_report && occ.embedded_report.has_embedded_report) {
+              const repId = occ.embedded_report.reported_by;
+              if (!nodes.find(n => n.id === repId)) {
+                nodes.push({ id: repId, label: "Ubayy ibn Ka'b (Embedded Witness)", type: "transmitter", color: "#e3b341" });
+              }
+              links.push({ source: occId, target: repId, dashed: true, rel: "EMBEDS_REPORT" });
+            }
           }
         }
       });
     }
 
-    // Render theological disputes
-    if (studioData && studioData.assertions && (lens === "all" || lens === "ikhtilaf")) {
+    // Render assertions (DISPUTES, STRUCTURAL_MUNASABAH, VARIANT_OF)
+    if (studioData && studioData.assertions) {
       studioData.assertions.forEach((a) => {
-        if (a.predicate === "DISPUTES") {
-          nodes.push({
-            id: a.id,
-            label: "Ikhtilāf: Prophet vs. Walī",
-            type: "dispute",
-            color: "#d29922",
-            rawAssertion: a
-          });
-          links.push({ source: anchorUrn, target: a.id, dashed: true });
+        if (a.predicate === "DISPUTES" && (lens === "all" || lens === "ikhtilaf")) {
+          if (!nodes.find(n => n.id === a.id)) {
+            nodes.push({
+              id: a.id,
+              label: a.title_en || "Theological Ikhtilaf: Prophet vs. Wali",
+              type: "dispute",
+              color: "#d29922",
+              rawAssertion: a
+            });
+            links.push({ source: anchorUrn, target: a.id, dashed: true, rel: "DISPUTES" });
+          }
+        }
+        if (a.predicate === "STRUCTURALLY_COHERENT_WITH" && a.subject_id === anchorUrn) {
+          if (!nodes.find(n => n.id === a.object_id)) {
+            nodes.push({
+              id: a.object_id,
+              label: "Ayah 18:59 (Moral Transition)",
+              type: "ayah",
+              color: "#a371f7",
+              rawAssertion: a
+            });
+            links.push({ source: anchorUrn, target: a.object_id, dashed: false, rel: "STRUCTURALLY_COHERENT_WITH" });
+          }
         }
       });
     }
 
     // Add D3 Zoom container
     const gContainer = svg.append("g");
-    svg.call(d3.zoom().scaleExtent([0.3, 2.5]).on("zoom", (e) => {
+    zoomBehavior = d3.zoom().scaleExtent([0.25, 3.0]).on("zoom", (e) => {
+      currentZoomTransform = e.transform;
       gContainer.attr("transform", e.transform);
-    }));
+    });
+    svg.call(zoomBehavior);
 
     const simulation = d3.forceSimulation(nodes)
-      .force("link", d3.forceLink(links).id(d => d.id).distance(d => d.dashed ? 130 : 80))
-      .force("charge", d3.forceManyBody().strength(-280))
+      .force("link", d3.forceLink(links).id(d => d.id).distance(d => d.dashed ? 140 : 85))
+      .force("charge", d3.forceManyBody().strength(-300))
       .force("center", d3.forceCenter(width / 2, height / 2))
-      .force("collision", d3.forceCollide().radius(25));
+      .force("collision", d3.forceCollide().radius(30));
 
     const link = gContainer.append("g")
       .selectAll("line")
@@ -2064,18 +2266,19 @@
       });
 
     node.append("circle")
-      .attr("r", d => d.type === "ayah" ? 18 : (d.type === "dispute" ? 14 : 10))
+      .attr("r", d => d.type === "ayah" ? 20 : (d.type === "dispute" ? 15 : 11))
       .attr("fill", d => d.color)
       .attr("stroke", "#ffffff")
-      .attr("stroke-width", 1.5)
+      .attr("stroke-width", 1.8)
       .style("cursor", "pointer");
 
     node.append("text")
-      .attr("x", 14)
+      .attr("x", 16)
       .attr("y", 4)
       .text(d => d.label)
       .attr("fill", "#e6edf3")
       .attr("font-size", "11px")
+      .attr("font-weight", "500")
       .attr("font-family", "sans-serif")
       .style("pointer-events", "none");
 
