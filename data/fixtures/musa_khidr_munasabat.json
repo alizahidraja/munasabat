@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/assertion.schema.json",
-  "dataset_id": "dataset:curated:musa_khidr_reference:v0.2",
-  "generated_at": "2026-12-30T05:00:00Z",
+  "dataset_id": "dataset:curated:musa_khidr_reference:v0.2.1",
+  "generated_at": "2026-12-30T05:30:00Z",
   "review_status": "PROPOSED",
   "lead": true,
   "quran_verses_count": 23,
@@ -756,13 +756,6 @@
         "chain_role": "OUTER_COMPILER_CHAIN",
         "transmitters": [
           {
-            "scholar_id": "scholar:rawi:muslim_ibn_al_hajjaj",
-            "name": "مسلم بن الحجاج النيسابوري",
-            "tabaqah": "Compiler",
-            "reliability_grade": "UNASSIGNED",
-            "death_year_ah": 261
-          },
-          {
             "scholar_id": "scholar:rawi:zuhayr_ibn_harb",
             "name": "زهير بن حرب أبو خيثمة",
             "tabaqah": "10th generation",
@@ -838,13 +831,6 @@
         "chain_role": "OUTER_COMPILER_CHAIN",
         "transmitters": [
           {
-            "scholar_id": "scholar:rawi:al_tirmidhi",
-            "name": "محمد بن عيسى الترمذي",
-            "tabaqah": "Compiler",
-            "reliability_grade": "UNASSIGNED",
-            "death_year_ah": 279
-          },
-          {
             "scholar_id": "scholar:rawi:ibn_abi_umar",
             "name": "ابن أبي عمر العدني محمد بن يحيى",
             "tabaqah": "10th generation",
@@ -901,7 +887,7 @@
         "raw_id": "al_kafi_vol2_p44_h6",
         "raw_hadith_id": "al_kafi_2_1_30_6",
         "local_hadith_no": "6",
-        "text_ar_sha256": "c01250f42bb682760b018b3e3d1f10cde822870529001799111c7a8ab3aba869"
+        "text_ar_sha256": "eb7ce46a5932942ec353f22050b9c3bf0acdc4d53574e1111688e9bd14d0ca8d"
       },
       "canonical_reference": {
         "collection": "Al-Kafi (Al-Kulayni)",
@@ -914,17 +900,17 @@
         "method": "CLASSICAL_COMPILATION_CITATION",
         "notes": "Al-Kafi Vol. 2, Book 1, Ch. 30, Hadith 6. Safwan al-Jammal asking Imam al-Sadiq about Quran 18:82 regarding the treasure beneath the wall."
       },
-      "text_ar": "عِدَّةٌ مِنْ أَصْحَابِنَا، عَنْ أَحْمَدَ بْنِ مُحَمَّدِ بْنِ خَالِدٍ، عَنْ أَحْمَدَ بْنِ مُحَمَّدِ بْنِ أَبِي نَصْرٍ، عَنْ صَفْوَانَ الْجَمَّالِ، عَنْ أَبِي عَبْدِ اللَّهِ عَلَيْهِ السَّلاَمُ فِي قَوْلِ اللَّهِ عَزَّ وَجَلَّ: {وَكَانَ تَحْتَهُ كَنْزٌ لَهُمَا وَكَانَ أَبُوهُمَا صَالِحًا} قَالَ: أَمَا إِنَّهُ لَمْ يَكُنْ ذَهَبًا وَلاَ فِضَّةً، وَإِنَّمَا كَانَ لَوْحًا فِيهِ أَرْبَعَةُ أَسْطُرٍ...",
-      "text_en": "A group of our companions from Ahmad ibn Muhammad ibn Khalid from Ahmad ibn Muhammad ibn Abi Nasr from Safwan al-Jammal from Abu Abdillah (AS) regarding the words of Allah: 'And beneath it was a treasure for them, and their father had been righteous' (18:82): He said, 'It was neither gold nor silver, but a tablet inscribed with four lines...'",
+      "text_ar": "عِدَّةٌ مِنْ أَصْحَابِنَا عَنْ أَحْمَدَ بْنِ مُحَمَّدِ بْنِ خَالِدٍ عَنْ أَحْمَدَ بْنِ مُحَمَّدِ بْنِ أَبِي نَصْرٍ عَنْ صَفْوَانَ الْجَمَّالِ عَنْ أَبِي عَبْدِ اللَّهِ (عَلَيْهِ السَّلام) فِي قَوْلِ اللَّهِ عَزَّ وَجَلَّ: {وَكَانَ تَحْتَهُ كَنْزٌ لَهُمَا وَكَانَ أَبُوهُمَا صَالِحًا} قَالَ: أَمَا إِنَّهُ لَمْ يَكُنْ ذَهَبًا وَلا فِضَّةً وَإِنَّمَا كَانَ أَرْبَعَ كَلِمَاتٍ: لا إِلَهَ إِلا أَنَا، مَنْ أَيْقَنَ بِالْمَوْتِ لَمْ يَضْحَكْ سِنُّهُ، وَمَنْ أَيْقَنَ بِالْحِسَابِ لَمْ يَفْرَحْ قَلْبُهُ، وَمَنْ أَيْقَنَ بِالْقَدَرِ لَمْ يَخْشَ إِلا اللَّهَ.",
+      "text_en": "A group of our companions, from Ahmad ibn Muhammad ibn Khalid, from Ahmad ibn Muhammad ibn Abi Nasr, from Safwan al-Jammal, from Abu Abdillah (AS) regarding the words of Allah: 'And beneath it was a treasure for them, and their father had been righteous' (18:82): He said: 'It was neither gold nor silver, but four sentences: None has the right to be worshipped except Me; whoever is certain of death, his tooth does not laugh; whoever is certain of the Reckoning, his heart does not rejoice; and whoever is certain of Destiny, he fears none except Allah.'",
       "outer_chain": {
         "chain_role": "OUTER_COMPILER_CHAIN",
         "transmitters": [
           {
-            "scholar_id": "scholar:rawi:al_kulayni",
-            "name": "محمد بن يعقوب الكليني",
-            "tabaqah": "Compiler (d. 329 AH)",
+            "scholar_id": "scholar:rawi:iddah_min_ashabina",
+            "name": "عدة من أصحابنا",
+            "tabaqah": "Collective Transmission Group",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": 329
+            "death_year_ah": "300+"
           },
           {
             "scholar_id": "scholar:rawi:ahmad_ibn_muhammad_al_barqi",
@@ -982,7 +968,7 @@
       "dispute_status": "UNDISPUTED",
       "lifecycle": "ACTIVE",
       "lead": true,
-      "attestation_tier": "A",
+      "attestation_tier": "B",
       "evidence": [
         {
           "manifestation_id": "manifestation:bukhari:dar_tawq_najat:1422",
@@ -1013,7 +999,7 @@
       "dispute_status": "UNDISPUTED",
       "lifecycle": "ACTIVE",
       "lead": true,
-      "attestation_tier": "A",
+      "attestation_tier": "B",
       "evidence": [
         {
           "manifestation_id": "manifestation:muslim:dar_ihya_kutub_arabiyyah:1955",
@@ -1042,7 +1028,7 @@
       "dispute_status": "UNDISPUTED",
       "lifecycle": "ACTIVE",
       "lead": true,
-      "attestation_tier": "A",
+      "attestation_tier": "B",
       "evidence": [
         {
           "manifestation_id": "manifestation:tirmidhi:dar_al_gharb_al_islami:1998",
@@ -1071,7 +1057,7 @@
       "dispute_status": "UNDISPUTED",
       "lifecycle": "ACTIVE",
       "lead": true,
-      "attestation_tier": "A",
+      "attestation_tier": "B",
       "evidence": [
         {
           "manifestation_id": "manifestation:al_kafi:dar_al_hadith:2008",

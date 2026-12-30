@@ -128,7 +128,9 @@
     #graph-svg {
       width: 100%;
       height: 100%;
+      cursor: grab;
     }
+    #graph-svg:active { cursor: grabbing; }
     .canvas-legend {
       position: absolute;
       bottom: 16px;
@@ -227,7 +229,7 @@
         <option value="canonical_sunni">Sunni Kutub al-Sittah</option>
         <option value="shia_witnesses">Twelver Shia Traditions</option>
         <option value="ikhtilaf">Theological Disputes (Ikhtilāf)</option>
-        <option value="isnad_branches">Full Isnād DAG</option>
+        <option value="isnad_branches">Full Isnād Branches</option>
       </select>
     </label>
     <button class="btn-gold" id="btnExport">Export Citable Dossier (JSON-LD)</button>
@@ -254,7 +256,7 @@
       <div class="legend-item"><div class="legend-dot" style="background: var(--purple);"></div> Transmitter / Narrator</div>
       <div class="legend-item"><div class="legend-dot" style="background: var(--orange);"></div> Disputed Assertion (Ikhtilāf)</div>
       <div class="legend-item"><span style="border-bottom: 2px dashed #8b949e; width: 14px;"></span> Unverified Candidate Lead</div>
-      <div class="legend-item"><span style="border-bottom: 2px solid #2ea043; width: 14px;"></span> Verified Classical Relation</div>
+      <div class="legend-item"><span style="border-bottom: 2px solid #2ea043; width: 14px;"></span> Source-Checked Classical Relation</div>
     </div>
   </div>
 
@@ -301,8 +303,8 @@
   // Bundled fallback data to guarantee 100% offline & zero 404 on GitHub Pages
   window.BUNDLED_MUSA_KHIDR_DATA = {
   "$schema": "../../schema/assertion.schema.json",
-  "dataset_id": "dataset:curated:musa_khidr_reference:v0.2",
-  "generated_at": "2026-12-30T05:00:00Z",
+  "dataset_id": "dataset:curated:musa_khidr_reference:v0.2.1",
+  "generated_at": "2026-12-30T05:30:00Z",
   "review_status": "PROPOSED",
   "lead": true,
   "quran_verses_count": 23,
@@ -1057,13 +1059,6 @@
         "chain_role": "OUTER_COMPILER_CHAIN",
         "transmitters": [
           {
-            "scholar_id": "scholar:rawi:muslim_ibn_al_hajjaj",
-            "name": "مسلم بن الحجاج النيسابوري",
-            "tabaqah": "Compiler",
-            "reliability_grade": "UNASSIGNED",
-            "death_year_ah": 261
-          },
-          {
             "scholar_id": "scholar:rawi:zuhayr_ibn_harb",
             "name": "زهير بن حرب أبو خيثمة",
             "tabaqah": "10th generation",
@@ -1139,13 +1134,6 @@
         "chain_role": "OUTER_COMPILER_CHAIN",
         "transmitters": [
           {
-            "scholar_id": "scholar:rawi:al_tirmidhi",
-            "name": "محمد بن عيسى الترمذي",
-            "tabaqah": "Compiler",
-            "reliability_grade": "UNASSIGNED",
-            "death_year_ah": 279
-          },
-          {
             "scholar_id": "scholar:rawi:ibn_abi_umar",
             "name": "ابن أبي عمر العدني محمد بن يحيى",
             "tabaqah": "10th generation",
@@ -1202,7 +1190,7 @@
         "raw_id": "al_kafi_vol2_p44_h6",
         "raw_hadith_id": "al_kafi_2_1_30_6",
         "local_hadith_no": "6",
-        "text_ar_sha256": "c01250f42bb682760b018b3e3d1f10cde822870529001799111c7a8ab3aba869"
+        "text_ar_sha256": "eb7ce46a5932942ec353f22050b9c3bf0acdc4d53574e1111688e9bd14d0ca8d"
       },
       "canonical_reference": {
         "collection": "Al-Kafi (Al-Kulayni)",
@@ -1215,17 +1203,17 @@
         "method": "CLASSICAL_COMPILATION_CITATION",
         "notes": "Al-Kafi Vol. 2, Book 1, Ch. 30, Hadith 6. Safwan al-Jammal asking Imam al-Sadiq about Quran 18:82 regarding the treasure beneath the wall."
       },
-      "text_ar": "عِدَّةٌ مِنْ أَصْحَابِنَا، عَنْ أَحْمَدَ بْنِ مُحَمَّدِ بْنِ خَالِدٍ، عَنْ أَحْمَدَ بْنِ مُحَمَّدِ بْنِ أَبِي نَصْرٍ، عَنْ صَفْوَانَ الْجَمَّالِ، عَنْ أَبِي عَبْدِ اللَّهِ عَلَيْهِ السَّلاَمُ فِي قَوْلِ اللَّهِ عَزَّ وَجَلَّ: {وَكَانَ تَحْتَهُ كَنْزٌ لَهُمَا وَكَانَ أَبُوهُمَا صَالِحًا} قَالَ: أَمَا إِنَّهُ لَمْ يَكُنْ ذَهَبًا وَلاَ فِضَّةً، وَإِنَّمَا كَانَ لَوْحًا فِيهِ أَرْبَعَةُ أَسْطُرٍ...",
-      "text_en": "A group of our companions from Ahmad ibn Muhammad ibn Khalid from Ahmad ibn Muhammad ibn Abi Nasr from Safwan al-Jammal from Abu Abdillah (AS) regarding the words of Allah: 'And beneath it was a treasure for them, and their father had been righteous' (18:82): He said, 'It was neither gold nor silver, but a tablet inscribed with four lines...'",
+      "text_ar": "عِدَّةٌ مِنْ أَصْحَابِنَا عَنْ أَحْمَدَ بْنِ مُحَمَّدِ بْنِ خَالِدٍ عَنْ أَحْمَدَ بْنِ مُحَمَّدِ بْنِ أَبِي نَصْرٍ عَنْ صَفْوَانَ الْجَمَّالِ عَنْ أَبِي عَبْدِ اللَّهِ (عَلَيْهِ السَّلام) فِي قَوْلِ اللَّهِ عَزَّ وَجَلَّ: {وَكَانَ تَحْتَهُ كَنْزٌ لَهُمَا وَكَانَ أَبُوهُمَا صَالِحًا} قَالَ: أَمَا إِنَّهُ لَمْ يَكُنْ ذَهَبًا وَلا فِضَّةً وَإِنَّمَا كَانَ أَرْبَعَ كَلِمَاتٍ: لا إِلَهَ إِلا أَنَا، مَنْ أَيْقَنَ بِالْمَوْتِ لَمْ يَضْحَكْ سِنُّهُ، وَمَنْ أَيْقَنَ بِالْحِسَابِ لَمْ يَفْرَحْ قَلْبُهُ، وَمَنْ أَيْقَنَ بِالْقَدَرِ لَمْ يَخْشَ إِلا اللَّهَ.",
+      "text_en": "A group of our companions, from Ahmad ibn Muhammad ibn Khalid, from Ahmad ibn Muhammad ibn Abi Nasr, from Safwan al-Jammal, from Abu Abdillah (AS) regarding the words of Allah: 'And beneath it was a treasure for them, and their father had been righteous' (18:82): He said: 'It was neither gold nor silver, but four sentences: None has the right to be worshipped except Me; whoever is certain of death, his tooth does not laugh; whoever is certain of the Reckoning, his heart does not rejoice; and whoever is certain of Destiny, he fears none except Allah.'",
       "outer_chain": {
         "chain_role": "OUTER_COMPILER_CHAIN",
         "transmitters": [
           {
-            "scholar_id": "scholar:rawi:al_kulayni",
-            "name": "محمد بن يعقوب الكليني",
-            "tabaqah": "Compiler (d. 329 AH)",
+            "scholar_id": "scholar:rawi:iddah_min_ashabina",
+            "name": "عدة من أصحابنا",
+            "tabaqah": "Collective Transmission Group",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": 329
+            "death_year_ah": "300+"
           },
           {
             "scholar_id": "scholar:rawi:ahmad_ibn_muhammad_al_barqi",
@@ -1283,7 +1271,7 @@
       "dispute_status": "UNDISPUTED",
       "lifecycle": "ACTIVE",
       "lead": true,
-      "attestation_tier": "A",
+      "attestation_tier": "B",
       "evidence": [
         {
           "manifestation_id": "manifestation:bukhari:dar_tawq_najat:1422",
@@ -1314,7 +1302,7 @@
       "dispute_status": "UNDISPUTED",
       "lifecycle": "ACTIVE",
       "lead": true,
-      "attestation_tier": "A",
+      "attestation_tier": "B",
       "evidence": [
         {
           "manifestation_id": "manifestation:muslim:dar_ihya_kutub_arabiyyah:1955",
@@ -1343,7 +1331,7 @@
       "dispute_status": "UNDISPUTED",
       "lifecycle": "ACTIVE",
       "lead": true,
-      "attestation_tier": "A",
+      "attestation_tier": "B",
       "evidence": [
         {
           "manifestation_id": "manifestation:tirmidhi:dar_al_gharb_al_islami:1998",
@@ -1372,7 +1360,7 @@
       "dispute_status": "UNDISPUTED",
       "lifecycle": "ACTIVE",
       "lead": true,
-      "attestation_tier": "A",
+      "attestation_tier": "B",
       "evidence": [
         {
           "manifestation_id": "manifestation:al_kafi:dar_al_hadith:2008",
@@ -1528,7 +1516,6 @@
     renderVerses();
     renderGraph(activeAyahUrn);
 
-    // Initial default: display Ayah 18:60 dossier
     if (studioData && studioData.quran_verses && studioData.quran_verses.length > 0) {
       showVerseDossier(studioData.quran_verses[0]);
     }
@@ -1678,11 +1665,35 @@
     const height = rect.height || 600;
 
     const lens = document.getElementById("lensSelect").value;
+    const ayahNo = anchorUrn.split(":")[2];
 
+    // Dynamic center label
     const nodes = [
-      { id: anchorUrn, label: "Surah 18:60", type: "ayah", color: "#e3b341" }
+      { id: anchorUrn, label: `Ayah 18:${ayahNo}`, type: "ayah", color: "#e3b341" }
     ];
     const links = [];
+
+    // Query studioData.assertions for records linked to active Ayah
+    const relevantOccIds = new Set();
+    if (studioData && studioData.assertions) {
+      studioData.assertions.forEach((a) => {
+        if (a.object_id === anchorUrn && a.predicate === "EXPLAINS_BACKGROUND") {
+          relevantOccIds.add(a.subject_id);
+          links.push({ source: anchorUrn, target: a.subject_id, dashed: true, assertion: a });
+        }
+        if (a.subject_id === anchorUrn && a.predicate === "STRUCTURALLY_COHERENT_WITH") {
+          if (!nodes.find(n => n.id === a.object_id)) {
+            nodes.push({ id: a.object_id, label: "Ayah 18:59", type: "ayah", color: "#a371f7", rawAssertion: a });
+          }
+          links.push({ source: anchorUrn, target: a.object_id, dashed: false, assertion: a });
+        }
+      });
+    }
+
+    // Default fallback: if no direct assertion links, show primary occurrences for story context
+    if (relevantOccIds.size === 0 && studioData && studioData.occurrences) {
+      studioData.occurrences.forEach(o => relevantOccIds.add(o.occurrence_id));
+    }
 
     if (studioData && studioData.occurrences) {
       studioData.occurrences.forEach((occ) => {
@@ -1691,21 +1702,25 @@
         const occId = occ.occurrence_id;
         const isShia = coll.includes("Al-Kafi");
 
+        if (!relevantOccIds.has(occId)) return;
         if (lens === "canonical_sunni" && isShia) return;
         if (lens === "shia_witnesses" && !isShia) return;
 
-        nodes.push({
-          id: occId,
-          label: `${coll} #${hNo}`,
-          type: isShia ? "shia" : "hadith",
-          color: isShia ? "#388bfd" : "#2ea043",
-          rawObj: occ,
-          isOccurrence: true
-        });
+        if (!nodes.find(n => n.id === occId)) {
+          nodes.push({
+            id: occId,
+            label: `${coll} #${hNo}`,
+            type: isShia ? "shia" : "hadith",
+            color: isShia ? "#388bfd" : "#2ea043",
+            rawObj: occ,
+            isOccurrence: true
+          });
+          if (!links.find(l => l.target === occId && l.source === anchorUrn)) {
+            links.push({ source: anchorUrn, target: occId, dashed: true });
+          }
+        }
 
-        links.push({ source: anchorUrn, target: occId, dashed: true });
-
-        // Add transmitters
+        // Add transmitters for DAG view
         if (lens !== "ikhtilaf") {
           if (occ.outer_chain && occ.outer_chain.transmitters) {
             let prevNode = occId;
@@ -1713,7 +1728,7 @@
               if (!nodes.find(n => n.id === t.scholar_id)) {
                 nodes.push({ id: t.scholar_id, label: t.name, type: "transmitter", color: "#a371f7", rawTransmitter: t });
               }
-              links.push({ source: prevNode, target: t.scholar_id, dashed: false });
+              links.push({ source: prevNode, target: t.scholar_id, dashed: true });
               prevNode = t.scholar_id;
             });
           }
@@ -1725,7 +1740,7 @@
                 if (!nodes.find(n => n.id === t.scholar_id)) {
                   nodes.push({ id: t.scholar_id, label: t.name, type: "transmitter", color: "#a371f7", rawTransmitter: t });
                 }
-                links.push({ source: prevNode, target: t.scholar_id, dashed: false });
+                links.push({ source: prevNode, target: t.scholar_id, dashed: true });
                 prevNode = t.scholar_id;
               });
             });
@@ -1734,7 +1749,7 @@
       });
     }
 
-    // Render assertions (DISPUTES, VARIANT_OF, STRUCTURAL_MUNASABAH)
+    // Render theological disputes
     if (studioData && studioData.assertions && (lens === "all" || lens === "ikhtilaf")) {
       studioData.assertions.forEach((a) => {
         if (a.predicate === "DISPUTES") {
@@ -1750,13 +1765,19 @@
       });
     }
 
+    // Add D3 Zoom container
+    const gContainer = svg.append("g");
+    svg.call(d3.zoom().scaleExtent([0.3, 2.5]).on("zoom", (e) => {
+      gContainer.attr("transform", e.transform);
+    }));
+
     const simulation = d3.forceSimulation(nodes)
-      .force("link", d3.forceLink(links).id(d => d.id).distance(d => d.dashed ? 140 : 80))
+      .force("link", d3.forceLink(links).id(d => d.id).distance(d => d.dashed ? 130 : 80))
       .force("charge", d3.forceManyBody().strength(-280))
       .force("center", d3.forceCenter(width / 2, height / 2))
       .force("collision", d3.forceCollide().radius(25));
 
-    const link = svg.append("g")
+    const link = gContainer.append("g")
       .selectAll("line")
       .data(links)
       .join("line")
@@ -1764,7 +1785,7 @@
       .attr("stroke-width", 1.8)
       .attr("stroke-dasharray", d => d.dashed ? "4,4" : "none");
 
-    const node = svg.append("g")
+    const node = gContainer.append("g")
       .selectAll("g")
       .data(nodes)
       .join("g")
@@ -1777,7 +1798,10 @@
         if (d.isOccurrence) showOccurrenceDossier(d.rawObj);
         else if (d.rawTransmitter) showTransmitterDossier(d.rawTransmitter);
         else if (d.rawAssertion) showAssertionDossier(d.rawAssertion);
-        else if (d.type === "ayah") showVerseDossier(studioData.quran_verses.find(v => v.ayah_urn === d.id));
+        else if (d.type === "ayah") {
+          const vObj = studioData.quran_verses ? studioData.quran_verses.find(v => v.ayah_urn === d.id) : null;
+          if (vObj) showVerseDossier(vObj);
+        }
       });
 
     node.append("circle")
@@ -1821,7 +1845,15 @@
   };
 
   document.getElementById("btnExport").onclick = () => {
-    const blob = new Blob([JSON.stringify(studioData, null, 2)], { type: "application/ld+json" });
+    const jsonLdExport = {
+      "@context": {
+        "@vocab": "https://munasabat.org/ontology#",
+        "prov": "http://www.w3.org/ns/prov#",
+        "dc": "http://purl.org/dc/terms/"
+      },
+      ...studioData
+    };
+    const blob = new Blob([JSON.stringify(jsonLdExport, null, 2)], { type: "application/ld+json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;

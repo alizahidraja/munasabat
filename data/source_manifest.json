@@ -1,12 +1,12 @@
 {
   "$schema": "../schema/source_manifest.schema.json",
   "manifest_version": "0.3",
-  "generated_at": "2026-12-30T04:30:00Z",
+  "generated_at": "2026-12-30T05:30:00Z",
   "sources": [
     {
       "source_id": "source:local:quran_text",
       "source_name": "Tanzil Quranic Text (Verbatim Uthmani Reference)",
-      "version": "1.0",
+      "version": "1.1",
       "format": "csv",
       "source_url": "https://tanzil.net/pub/download/index.php",
       "license": "CC-BY-3.0",
@@ -32,12 +32,12 @@
       "source_name": "Fahd09 Hadith Narrators Dataset (Upstream Source of Rawis Extract)",
       "version": "1.0",
       "format": "csv",
-      "source_url": "https://www.kaggle.com/datasets/fahd09/hadith-narrators-dataset",
+      "source_url": "https://www.kaggle.com/datasets/fahd09/hadith-narrators",
       "license": "CC0-1.0",
       "redistribution": "ALLOWED",
       "commercial_use": "ALLOWED",
       "attribution_required": true,
-      "attribution_statement": "Biographical facts (names, lifespans, geographic stays) derived from classical Rijal literature (Ibn Hajar, Al-Dhahabi, Al-Mizzi)."
+      "attribution_statement": "Biographical facts derived from classical Rijal literature (Ibn Hajar, Al-Dhahabi, Al-Mizzi)."
     },
     {
       "source_id": "source:mendeley:sanadset_v5",
@@ -49,7 +49,7 @@
       "redistribution": "ALLOWED",
       "commercial_use": "ALLOWED",
       "attribution_required": true,
-      "attribution_statement": "Mghari, M., Bouras, O., & El Hibaoui, A. (2024). Sanadset: 650K Data on Hadith Narrators. Mendeley Data, V5, doi: 10.17632/5xth87zwb5.5"
+      "attribution_statement": "Mghari, M., Bouras, O., & El Hibaoui, A. (2022). Sanadset: 650K Data on Hadith Narrators. Mendeley Data, V5, doi: 10.17632/5xth87zwb5.5"
     },
     {
       "source_id": "source:early_islamic_works:catalog",
@@ -62,6 +62,94 @@
       "commercial_use": "ALLOWED",
       "attribution_required": true,
       "attribution_statement": "Early Islamic Works (islamicworks.vercel.app), CC BY 4.0."
+    },
+    {
+      "source_id": "manifestation:bukhari:dar_tawq_najat:1422",
+      "source_name": "Sahih al-Bukhari (Dar Tawq al-Najat Edition)",
+      "version": "1422 AH",
+      "format": "print_edition_citation",
+      "license": "PUBLIC_DOMAIN_ARABIC_HERITAGE",
+      "redistribution": "ALLOWED_CITATION",
+      "commercial_use": "ALLOWED_CITATION",
+      "attribution_required": true,
+      "attribution_statement": "Ed. Muhammad Zuhayr al-Nasir, 9 volumes. Beirut: Dar Tawq al-Najat, 1422 AH."
+    },
+    {
+      "source_id": "manifestation:muslim:dar_ihya_kutub_arabiyyah:1955",
+      "source_name": "Sahih Muslim (Dar Ihya al-Kutub al-Arabiyyah Edition)",
+      "version": "1955",
+      "format": "print_edition_citation",
+      "license": "PUBLIC_DOMAIN_ARABIC_HERITAGE",
+      "redistribution": "ALLOWED_CITATION",
+      "commercial_use": "ALLOWED_CITATION",
+      "attribution_required": true,
+      "attribution_statement": "Ed. Muhammad Fu'ad Abd al-Baqi, 5 volumes. Cairo: Dar Ihya al-Kutub al-Arabiyyah, 1955."
+    },
+    {
+      "source_id": "manifestation:tirmidhi:dar_al_gharb_al_islami:1998",
+      "source_name": "Jami' al-Tirmidhi (Dar al-Gharb al-Islami Edition)",
+      "version": "1998",
+      "format": "print_edition_citation",
+      "license": "PUBLIC_DOMAIN_ARABIC_HERITAGE",
+      "redistribution": "ALLOWED_CITATION",
+      "commercial_use": "ALLOWED_CITATION",
+      "attribution_required": true,
+      "attribution_statement": "Ed. Dr. Bashar Awwad Ma'ruf, 6 volumes. Beirut: Dar al-Gharb al-Islami, 1998."
+    },
+    {
+      "source_id": "manifestation:al_kafi:dar_al_hadith:2008",
+      "source_name": "Al-Kafi (Dar al-Hadith Critical Edition)",
+      "version": "2008",
+      "format": "print_edition_citation",
+      "license": "PUBLIC_DOMAIN_ARABIC_HERITAGE",
+      "redistribution": "ALLOWED_CITATION",
+      "commercial_use": "ALLOWED_CITATION",
+      "attribution_required": true,
+      "attribution_statement": "Critical edition by Markaz Buhuth Dar al-Hadith, 15 volumes. Qom: Dar al-Hadith, 2008."
+    },
+    {
+      "source_id": "manifestation:qurtubi:dar_kutub_ilmiyyah:1993",
+      "source_name": "Al-Jami' li-Ahkam al-Qur'an (Tafsir al-Qurtubi)",
+      "version": "1993",
+      "format": "print_edition_citation",
+      "license": "PUBLIC_DOMAIN_ARABIC_HERITAGE",
+      "redistribution": "ALLOWED_CITATION",
+      "commercial_use": "ALLOWED_CITATION",
+      "attribution_required": true,
+      "attribution_statement": "Beirut: Dar al-Kutub al-Ilmiyyah, 1993."
+    },
+    {
+      "source_id": "manifestation:al_mizan:muassasat_al_alami:1997",
+      "source_name": "Al-Mizan fi Tafsir al-Qur'an (Allamah Tabataba'i)",
+      "version": "1997",
+      "format": "print_edition_citation",
+      "license": "ALLOWED_EXCERPT_CITATION",
+      "redistribution": "ALLOWED_CITATION",
+      "commercial_use": "ALLOWED_CITATION",
+      "attribution_required": true,
+      "attribution_statement": "Beirut: Mu'assasat al-A'lami lil-Matbu'at, 1997."
+    },
+    {
+      "source_id": "manifestation:nazm_al_durar_biqai:dar_kutub_ilmiyyah:1995",
+      "source_name": "Nazm al-Durar fi Tanasub al-Ayat wal-Suwar (Burhan al-Din al-Biqa'i)",
+      "version": "1995",
+      "format": "print_edition_citation",
+      "license": "PUBLIC_DOMAIN_ARABIC_HERITAGE",
+      "redistribution": "ALLOWED_CITATION",
+      "commercial_use": "ALLOWED_CITATION",
+      "attribution_required": true,
+      "attribution_statement": "Beirut: Dar al-Kutub al-Ilmiyyah, 1995."
+    },
+    {
+      "source_id": "manifestation:al_ayyashi:muassasat_al_almi:1991",
+      "source_name": "Tafsir al-Ayyashi (Muhammad ibn Mas'ud al-Ayyashi)",
+      "version": "1991",
+      "format": "print_edition_citation",
+      "license": "PUBLIC_DOMAIN_ARABIC_HERITAGE",
+      "redistribution": "ALLOWED_CITATION",
+      "commercial_use": "ALLOWED_CITATION",
+      "attribution_required": true,
+      "attribution_statement": "Beirut: Mu'assasat al-A'lami lil-Matbu'at, 1991."
     }
   ]
 }
