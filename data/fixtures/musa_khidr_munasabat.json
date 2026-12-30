@@ -1,0 +1,1199 @@
+{
+  "$schema": "../../schema/assertion.schema.json",
+  "dataset_id": "dataset:curated:musa_khidr_reference:v0.2",
+  "generated_at": "2026-12-30T04:45:00Z",
+  "review_status": "PROPOSED",
+  "lead": true,
+  "quran_verses_count": 23,
+  "quran_verses": [
+    {
+      "ayah_urn": "quran:18:60",
+      "surah_no": 18,
+      "ayah_no": 60,
+      "text_ar": "وَإِذْ قَالَ مُوسَىٰ لِفَتَىٰهُ لَآ أَبْرَحُ حَتَّىٰٓ أَبْلُغَ مَجْمَعَ ٱلْبَحْرَيْنِ أَوْ أَمْضِىَ حُقُبًۭا",
+      "juz_no": 15,
+      "text_sha256": "9827c13fedb790a09c4bf904b1650675765abd486ecb5c465a29ad03601e6aa6"
+    },
+    {
+      "ayah_urn": "quran:18:61",
+      "surah_no": 18,
+      "ayah_no": 61,
+      "text_ar": "فَلَمَّا بَلَغَا مَجْمَعَ بَيْنِهِمَا نَسِيَا حُوتَهُمَا فَٱتَّخَذَ سَبِيلَهُۥ فِى ٱلْبَحْرِ سَرَبًۭا",
+      "juz_no": 15,
+      "text_sha256": "e82fec03e1b6049fb43f4ad5cc270bfe49e41dae8bf247cbe1ba974998e77209"
+    },
+    {
+      "ayah_urn": "quran:18:62",
+      "surah_no": 18,
+      "ayah_no": 62,
+      "text_ar": "فَلَمَّا جَاوَزَا قَالَ لِفَتَىٰهُ ءَاتِنَا غَدَآءَنَا لَقَدْ لَقِينَا مِن سَفَرِنَا هَٰذَا نَصَبًۭا",
+      "juz_no": 15,
+      "text_sha256": "4877804408a8adfb8931eed6cc5ae4f453b2bc37cd82912d4e06edcfab24c36c"
+    },
+    {
+      "ayah_urn": "quran:18:63",
+      "surah_no": 18,
+      "ayah_no": 63,
+      "text_ar": "قَالَ أَرَءَيْتَ إِذْ أَوَيْنَآ إِلَى ٱلصَّخْرَةِ فَإِنِّى نَسِيتُ ٱلْحُوتَ وَمَآ أَنسَىٰنِيهُ إِلَّا ٱلشَّيْطَٰنُ أَنْ أَذْكُرَهُۥ ۚ وَٱتَّخَذَ سَبِيلَهُۥ فِى ٱلْبَحْرِ عَجَبًۭا",
+      "juz_no": 15,
+      "text_sha256": "1a752e7a74cc6a7989144d747658872b178881791cd7a1c212fb24e7d54d2e55"
+    },
+    {
+      "ayah_urn": "quran:18:64",
+      "surah_no": 18,
+      "ayah_no": 64,
+      "text_ar": "قَالَ ذَٰلِكَ مَا كُنَّا نَبْغِ ۚ فَٱرْتَدَّا عَلَىٰٓ ءَاثَارِهِمَا قَصَصًۭا",
+      "juz_no": 15,
+      "text_sha256": "c8073b99404e05a7d84223b2a13b241961e8cf2e1156575c1c043ebe1b16cafe"
+    },
+    {
+      "ayah_urn": "quran:18:65",
+      "surah_no": 18,
+      "ayah_no": 65,
+      "text_ar": "فَوَجَدَا عَبْدًۭا مِّنْ عِبَادِنَآ ءَاتَيْنَٰهُ رَحْمَةًۭ مِّنْ عِندِنَا وَعَلَّمْنَٰهُ مِن لَّدُنَّا عِلْمًۭا",
+      "juz_no": 15,
+      "text_sha256": "4a4446993c6314474d0b902d23edb08414627b3cb1a64c699bbac2b6e3010475"
+    },
+    {
+      "ayah_urn": "quran:18:66",
+      "surah_no": 18,
+      "ayah_no": 66,
+      "text_ar": "قَالَ لَهُۥ مُوسَىٰ هَلْ أَتَّبِعُكَ عَلَىٰٓ أَن تُعَلِّمَنِ مِمَّا عُلِّمْتَ رُشْدًۭا",
+      "juz_no": 15,
+      "text_sha256": "80fd15243a1fce5234d95345f65fc12fd03dd796a8281bc66757f4a640dbf61d"
+    },
+    {
+      "ayah_urn": "quran:18:67",
+      "surah_no": 18,
+      "ayah_no": 67,
+      "text_ar": "قَالَ إِنَّكَ لَن تَسْتَطِيعَ مَعِىَ صَبْرًۭا",
+      "juz_no": 15,
+      "text_sha256": "b8b2c5007be23e6c8546035bb14da55e84113a362dac7bd085406d3dd698d33c"
+    },
+    {
+      "ayah_urn": "quran:18:68",
+      "surah_no": 18,
+      "ayah_no": 68,
+      "text_ar": "وَكَيْفَ تَصْبِرُ عَلَىٰ مَا لَمْ تُحِطْ بِهِۦ خُبْرًۭا",
+      "juz_no": 15,
+      "text_sha256": "edd835af7967779c615ff9d2d7142775756cce7a3ea75b2b5674e0f3a6acd42e"
+    },
+    {
+      "ayah_urn": "quran:18:69",
+      "surah_no": 18,
+      "ayah_no": 69,
+      "text_ar": "قَالَ سَتَجِدُنِىٓ إِن شَآءَ ٱللَّهُ صَابِرًۭا وَلَآ أَعْصِى لَكَ أَمْرًۭا",
+      "juz_no": 15,
+      "text_sha256": "bd02839d795eea5efa4487f3fd9a7e70eeed68ece8ef59dcb0fe7ba986957e4c"
+    },
+    {
+      "ayah_urn": "quran:18:70",
+      "surah_no": 18,
+      "ayah_no": 70,
+      "text_ar": "قَالَ فَإِنِ ٱتَّبَعْتَنِى فَلَا تَسْـَٔلْنِى عَن شَىْءٍ حَتَّىٰٓ أُحْدِثَ لَكَ مِنْهُ ذِكْرًۭا",
+      "juz_no": 15,
+      "text_sha256": "6df90a5716fe2e71e1ae58f37aa4f7a6b42bdce1782eefe9801f4d44734fd9ac"
+    },
+    {
+      "ayah_urn": "quran:18:71",
+      "surah_no": 18,
+      "ayah_no": 71,
+      "text_ar": "فَٱنطَلَقَا حَتَّىٰٓ إِذَا رَكِبَا فِى ٱلسَّفِينَةِ خَرَقَهَا ۖ قَالَ أَخَرَقْتَهَا لِتُغْرِقَ أَهْلَهَا لَقَدْ جِئْتَ شَيْـًٔا إِمْرًۭا",
+      "juz_no": 15,
+      "text_sha256": "68014d7902afd1299eae30c0402ff9c9db861a9c3ef37fd4747009856278cee2"
+    },
+    {
+      "ayah_urn": "quran:18:72",
+      "surah_no": 18,
+      "ayah_no": 72,
+      "text_ar": "قَالَ أَلَمْ أَقُلْ إِنَّكَ لَن تَسْتَطِيعَ مَعِىَ صَبْرًۭا",
+      "juz_no": 15,
+      "text_sha256": "c8c0fe70cb0e93cf1271926c06afc7dea0aeecac6b9d2d77001c871ff4a94ef0"
+    },
+    {
+      "ayah_urn": "quran:18:73",
+      "surah_no": 18,
+      "ayah_no": 73,
+      "text_ar": "قَالَ لَا تُؤَاخِذْنِى بِمَا نَسِيتُ وَلَا تُرْهِقْنِى مِنْ أَمْرِى عُسْرًۭا",
+      "juz_no": 15,
+      "text_sha256": "882c613aaa4466d7fe97078f2803a9e6970931a93f78109e79b95bac7398aab5"
+    },
+    {
+      "ayah_urn": "quran:18:74",
+      "surah_no": 18,
+      "ayah_no": 74,
+      "text_ar": "فَٱنطَلَقَا حَتَّىٰٓ إِذَا لَقِيَا غُلَٰمًۭا فَقَتَلَهُۥ قَالَ أَقَتَلْتَ نَفْسًۭا زَكِيَّةًۢ بِغَيْرِ نَفْسٍۢ لَّقَدْ جِئْتَ شَيْـًۭٔا نُّكْرًۭا",
+      "juz_no": 15,
+      "text_sha256": "c688d3d3f8f80c6f1fddc1b440df219381eb744d933637237cacf52270fd4873"
+    },
+    {
+      "ayah_urn": "quran:18:75",
+      "surah_no": 18,
+      "ayah_no": 75,
+      "text_ar": "۞ قَالَ أَلَمْ أَقُل لَّكَ إِنَّكَ لَن تَسْتَطِيعَ مَعِىَ صَبْرًۭا",
+      "juz_no": 16,
+      "text_sha256": "798e6d46dc72021755e72c31c444cf547cc4c4787159e937a886efe372b8b964"
+    },
+    {
+      "ayah_urn": "quran:18:76",
+      "surah_no": 18,
+      "ayah_no": 76,
+      "text_ar": "قَالَ إِن سَأَلْتُكَ عَن شَىْءٍۭ بَعْدَهَا فَلَا تُصَٰحِبْنِى ۖ قَدْ بَلَغْتَ مِن لَّدُنِّى عُذْرًۭا",
+      "juz_no": 16,
+      "text_sha256": "ae988fc7f9a22c1a7bb1de2ab25150aea806dc14b7a176fa55b3708ccde5a203"
+    },
+    {
+      "ayah_urn": "quran:18:77",
+      "surah_no": 18,
+      "ayah_no": 77,
+      "text_ar": "فَٱنطَلَقَا حَتَّىٰٓ إِذَآ أَتَيَآ أَهْلَ قَرْيَةٍ ٱسْتَطْعَمَآ أَهْلَهَا فَأَبَوْا۟ أَن يُضَيِّفُوهُمَا فَوَجَدَا فِيهَا جِدَارًۭا يُرِيدُ أَن يَنقَضَّ فَأَقَامَهُۥ ۖ قَالَ لَوْ شِئْتَ لَتَّخَذْتَ عَلَيْهِ أَجْرًۭا",
+      "juz_no": 16,
+      "text_sha256": "e96426b7a354fcdc353114a6e6625e0308f0032d6af75cb9e092a97a836fd38e"
+    },
+    {
+      "ayah_urn": "quran:18:78",
+      "surah_no": 18,
+      "ayah_no": 78,
+      "text_ar": "قَالَ هَٰذَا فِرَاقُ بَيْنِى وَبَيْنِكَ ۚ سَأُنَبِّئُكَ بِتَأْوِيلِ مَا لَمْ تَسْتَطِع عَّلَيْهِ صَبْرًا",
+      "juz_no": 16,
+      "text_sha256": "6bf7252a8763ec3b22300fa305ab0e7c0a1ed2dccd7ab38e1bb8e2be25b7b94f"
+    },
+    {
+      "ayah_urn": "quran:18:79",
+      "surah_no": 18,
+      "ayah_no": 79,
+      "text_ar": "أَمَّا ٱلسَّفِينَةُ فَكَانَتْ لِمَسَٰكِينَ يَعْمَلُونَ فِى ٱلْبَحْرِ فَأَرَدتُّ أَنْ أَعِيبَهَا وَكَانَ وَرَآءَهُم مَّلِكٌۭ يَأْخُذُ كُلَّ سَفِينَةٍ غَصْبًۭا",
+      "juz_no": 16,
+      "text_sha256": "ec298404da85c92e9953b918fb4aa28c41e61445f03ba128cd534fe167282bd1"
+    },
+    {
+      "ayah_urn": "quran:18:80",
+      "surah_no": 18,
+      "ayah_no": 80,
+      "text_ar": "وَأَمَّا ٱلْغُلَٰمُ فَكَانَ أَبَوَاهُ مُؤْمِنَيْنِ فَخَشِينَآ أَن يُرْهِقَهُمَا طُغْيَٰنًۭا وَكُفْرًۭا",
+      "juz_no": 16,
+      "text_sha256": "6411fb5aa3ea652de640fd0f43b188ec96895d1966ba559b0cece8860f6b4ea2"
+    },
+    {
+      "ayah_urn": "quran:18:81",
+      "surah_no": 18,
+      "ayah_no": 81,
+      "text_ar": "فَأَرَدْنَآ أَن يُبْدِلَهُمَا رَبُّهُمَا خَيْرًۭا مِّنْهُ زَكَوٰةًۭ وَأَقْرَبَ رُحْمًۭا",
+      "juz_no": 16,
+      "text_sha256": "4665a091bd68c9f9a51ae0afc7def5571cd6371529bdd9ca2d69fdb3de0cdadc"
+    },
+    {
+      "ayah_urn": "quran:18:82",
+      "surah_no": 18,
+      "ayah_no": 82,
+      "text_ar": "وَأَمَّا ٱلْجِدَارُ فَكَانَ لِغُلَٰمَيْنِ يَتِيمَيْنِ فِى ٱلْمَدِينَةِ وَكَانَ تَحْتَهُۥ كَنزٌۭ لَّهُمَا وَكَانَ أَبُوهُمَا صَٰلِحًۭا فَأَرَادَ رَبُّكَ أَن يَبْلُغَآ أَشُدَّهُمَا وَيَسْتَخْرِجَا كَنزَهُمَا رَحْمَةًۭ مِّن رَّبِّكَ ۚ وَمَا فَعَلْتُهُۥ عَنْ أَمْرِى ۚ ذَٰلِكَ تَأْوِيلُ مَا لَمْ تَسْطِع عَّلَيْهِ صَبْرًۭا",
+      "juz_no": 16,
+      "text_sha256": "ed7ebe2b7142cebb6121753c924968a2b545ff08d2500cd24494fcb489b84e2a"
+    }
+  ],
+  "occurrences_count": 9,
+  "occurrences": [
+    {
+      "occurrence_id": "hadith:occurrence:bukhari:canonical:74",
+      "source_snapshot": {
+        "file": "data/hadith/kaggle_hadiths_clean.csv",
+        "csv_row_number": 74,
+        "raw_id": "15",
+        "raw_hadith_id": "74",
+        "local_hadith_no": "74",
+        "text_ar_sha256": "2059b201dd47cade0edcd870b20d65b4542fd47678de8b61ad3dcd5a4d503fd4"
+      },
+      "canonical_reference": {
+        "collection": "Sahih al-Bukhari",
+        "hadith_no": 74,
+        "numbering_scheme": "sunnah_com_canonical",
+        "sunnah_com_url": "https://sunnah.com/bukhari:74"
+      },
+      "reconciliation": {
+        "status": "INCIPIT_MATCH",
+        "method": "VERBATIM_ARABIC_INCIPIT",
+        "notes": "Incipit matches canonical Sunnah.com Bukhari #74. Outer chain terminates at Ibn Abbas; embeds Ubayy ibn Ka'b dialogue in matn."
+      },
+      "text_ar": "حدثنا محمد بن غرير الزهري، قال حدثنا يعقوب بن إبراهيم، قال حدثني أبي، عن صالح، عن ابن شهاب، حدث أن عبيد الله بن عبد الله أخبره عن ابن عباس، أنه تمارى هو والحر بن قيس بن حصن الفزاري في صاحب موسى قال ابن عباس هو خضر‏.‏ فمر بهما أبى بن كعب، فدعاه ابن عباس فقال إني تماريت أنا وصاحبي، هذا في صاحب موسى الذي سأل موسى السبيل إلى لقيه، هل سمعت النبي صلى الله عليه وسلم يذكر شأنه قال نعم سمعت رسول الله صلى الله عليه وسلم يقول ‏\"‏ بينما موسى في ملإ من بني إسرائيل، جاءه رجل فقال هل تعلم أحدا أعلم منك قال موسى لا‏.‏ فأوحى الله إلى موسى بلى، عبدنا خضر، فسأل موسى السبيل إليه، فجعل الله له الحوت آية، وقيل له إذا فقدت الحوت فارجع، فإنك ستلقاه، وكان يتبع أثر الحوت في البحر، فقال لموسى فتاه أرأيت إذ أوينا إلى الصخرة فإني نسيت الحوت، وما أنسانيه إلا الشيطان أن أذكره‏.‏ قال ذلك ما كنا نبغي، فارتدا على آثارهما قصصا، فوجدا خضرا‏.‏ فكان من شأنهما الذي قص الله  عز وجل  في كتابه ‏\"‏‏.‏",
+      "text_en": "Narrated Ibn `Abbas:                     That he differed with Hur bin Qais bin Hisn Al-Fazari regarding the companion of (the Prophet) Moses. Ibn `Abbas said that he was Al Khadir. Meanwhile, Ubai bin Ka`b passed by them and Ibn `Abbas called him, saying \"My friend (Hur) and I have differed regarding Moses' companion, whom Moses asked the way to meet. Have you heard the Prophet mentioning something about him? He said, \"Yes. I heard Allah's Apostle saying, \"While Moses was sitting in the company of some Israelites, a man came and asked him. \"Do you know anyone who is more learned than you? Moses replied: \"No.\" So Allah sent the Divine Inspiration to Moses: 'Yes, Our slave Khadir (is more learned than you.)' Moses asked (Allah) how to meet him (Khadir). So Allah made the fish as a sign for him and he was told that when the fish was lost, he should return (to the place where he had lost it) and there he would meet him (Al-Khadir). So Moses went on looking for the sign of the fish in the sea. The servant-boy of Moses said to him: Do you remember when we betook ourselves to the rock, I indeed forgot the fish, none but Satan made me forget to remember it. On that Moses said: 'That is what we have been seeking? (18.64) So they went back retracing their footsteps, and found Khadir. (And) what happened further to them is narrated in the Holy Qur'an by Allah. (18.54 up to 18.82)",
+      "embedded_report": {
+        "has_embedded_report": true,
+        "reported_by": "scholar:rawi:39",
+        "attributed_to": "scholar:prophet_muhammad",
+        "is_outer_transmitter": false,
+        "narrative_context_ar": "حوار ابن عباس وسؤاله لأبي بن كعب رضي الله عنهما"
+      },
+      "outer_chain": {
+        "chain_role": "OUTER_COMPILER_CHAIN",
+        "transmitters": [
+          {
+            "scholar_id": "scholar:rawi:30109",
+            "name": "Muhammad bin Gharir محمد بن غرير",
+            "tabaqah": "3rd Century AH [11th generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "NA"
+          },
+          {
+            "scholar_id": "scholar:rawi:20184",
+            "name": "Ya'qub bin Ibrahim bin Sa'd يعقوب بن إبراهيم بن سعد بن إبراهيم",
+            "tabaqah": "Succ. (Taba' Tabi') [9th generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "208"
+          },
+          {
+            "scholar_id": "scholar:rawi:20150",
+            "name": "Ibrahim bin Sa'd bin Ibrahim إبراهيم بن سعد بن إبراهيم",
+            "tabaqah": "Succ. (Taba' Tabi') [8th generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "185"
+          },
+          {
+            "scholar_id": "scholar:rawi:11176",
+            "name": "Salah bin Kaysan al-Madni صالح بن كيسان المدني أبو محمد",
+            "tabaqah": "Follower(Tabi') [4th generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "140"
+          },
+          {
+            "scholar_id": "scholar:rawi:11013",
+            "name": "al-Zuhri ابن شهاب الزهري‎, محمد بن مسلم",
+            "tabaqah": "Follower(Tabi') [4th generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "124"
+          },
+          {
+            "scholar_id": "scholar:rawi:11004",
+            "name": "Ubaydullah bin 'Abdullah bin 'Utba عبيد الله بن عبد الله بن عتبة بن مسعود",
+            "tabaqah": "Follower(Tabi') [3rd Generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "94"
+          },
+          {
+            "scholar_id": "scholar:rawi:17",
+            "name": "ibn Abbas ( عبد الله بن العباس بن عبد المطلب  الحبر ( رضي الله عنه",
+            "tabaqah": "Comp.(RA) [1st Generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "68"
+          }
+        ],
+        "continuity_status": "UNVERIFIED_EXTRACTION",
+        "continuity_note": "Outer compiler chain ends at Ibn Abbas; embeds Ubayy ibn Ka'b dialogue in matn",
+        "derivation_method": "RULE_BASED_PARSER",
+        "review_status": "PROPOSED",
+        "lead": true
+      }
+    },
+    {
+      "occurrence_id": "hadith:occurrence:bukhari:canonical:122",
+      "source_snapshot": {
+        "file": "data/hadith/kaggle_hadiths_clean.csv",
+        "csv_row_number": 122,
+        "raw_id": "63",
+        "raw_hadith_id": "122",
+        "local_hadith_no": "122",
+        "text_ar_sha256": "58acc077cfc38cbf68dc5d58ee0d56ff9fd2d09d98c751f1b58c1d050917f6fd"
+      },
+      "canonical_reference": {
+        "collection": "Sahih al-Bukhari",
+        "hadith_no": 122,
+        "numbering_scheme": "sunnah_com_canonical",
+        "sunnah_com_url": "https://sunnah.com/bukhari:122"
+      },
+      "reconciliation": {
+        "status": "INCIPIT_MATCH",
+        "method": "VERBATIM_ARABIC_INCIPIT",
+        "notes": "Incipit matches canonical Bukhari #122. Outer chain terminates at Ibn Abbas; matn contains Sa'id ibn Jubayr's discussion regarding Nawf al-Bikali."
+      },
+      "text_ar": "حدثنا عبد الله بن محمد، قال حدثنا سفيان، قال حدثنا عمرو، قال أخبرني سعيد بن جبير، قال قلت لابن عباس إن نوفا البكالي يزعم أن موسى ليس بموسى بني إسرائيل، إنما هو موسى آخر‏.‏ فقال كذب عدو الله، حدثنا أبى بن كعب عن النبي صلى الله عليه وسلم قال ‏\"‏ قام موسى النبي خطيبا في بني إسرائيل، فسئل أى الناس أعلم فقال أنا أعلم‏.‏ فعتب الله عليه، إذ لم يرد العلم إليه، فأوحى الله إليه أن عبدا من عبادي بمجمع البحرين هو أعلم منك‏.‏ قال يا رب وكيف به فقيل له احمل حوتا في مكتل فإذا فقدته فهو ثم، فانطلق وانطلق بفتاه يوشع بن نون، وحملا حوتا في مكتل، حتى كانا عند الصخرة وضعا رءوسهما وناما فانسل الحوت من المكتل فاتخذ سبيله في البحر سربا، وكان لموسى وفتاه عجبا، فانطلقا بقية ليلتهما ويومهما فلما أصبح قال موسى لفتاه آتنا غداءنا، لقد لقينا من سفرنا هذا نصبا، ولم يجد موسى مسا من النصب حتى جاوز المكان الذي أمر به‏.‏ فقال له فتاه أرأيت إذ أوينا إلى الصخرة فإني نسيت الحوت، قال موسى ذلك ما كنا نبغي، فارتدا على آثارهما قصصا، فلما انتهيا إلى الصخرة إذا رجل مسجى بثوب  أو قال تسجى بثوبه  فسلم موسى‏.‏ فقال الخضر وأنى بأرضك السلام فقال أنا موسى‏.‏ فقال موسى بني إسرائيل قال نعم‏.‏ قال هل أتبعك على أن تعلمني مما علمت رشدا قال إنك لن تستطيع معي صبرا، يا موسى إني على علم من علم الله علمنيه لا تعلمه أنت، وأنت على علم علمكه لا أعلمه‏.‏ قال ستجدني إن شاء الله صابرا، ولا أعصي لك أمرا، فانطلقا يمشيان على ساحل البحر ليس لهما سفينة، فمرت بهما سفينة، فكلموهم أن يحملوهما، فعرف الخضر، فحملوهما بغير نول، فجاء عصفور فوقع على حرف السفينة، فنقر نقرة أو نقرتين في البحر‏.‏ فقال الخضر يا موسى، ما نقص علمي وعلمك من علم الله إلا كنقرة هذا العصفور في البحر‏.‏ فعمد الخضر إلى لوح من ألواح السفينة فنزعه‏.‏ فقال موسى قوم حملونا بغير نول، عمدت إلى سفينتهم فخرقتها لتغرق أهلها قال ألم أقل إنك لن تستطيع معي صبرا قال لا تؤاخذني بما نسيت‏.‏ فكانت الأولى من موسى نسيانا‏.‏ فانطلقا فإذا غلام يلعب مع الغلمان، فأخذ الخضر برأسه من أعلاه فاقتلع رأسه بيده‏.‏ فقال موسى أقتلت نفسا زكية بغير نفس قال ألم أقل لك إنك لن تستطيع معي صبرا  قال ابن عيينة وهذا أوكد  فانطلقا حتى إذا أتيا أهل قرية استطعما أهلها، فأبوا أن يضيفوهما، فوجدا فيها جدارا يريد أن ينقض فأقامه‏.‏ قال الخضر بيده فأقامه‏.‏ فقال له موسى لو شئت لاتخذت عليه أجرا‏.‏ قال هذا فراق بيني وبينك ‏\"‏‏.‏ قال النبي صلى الله عليه وسلم ‏\"‏ يرحم الله موسى، لوددنا لو صبر حتى يقص علينا من أمرهما ‏\"‏‏.‏",
+      "text_en": "Narrated Sa`id bin Jubair:                     I said to Ibn `Abbas, \"Nauf-Al-Bakali claims that Moses (the companion of Khadir) was not the Moses of Bani Israel but he was another Moses.\" Ibn `Abbas remarked that the enemy of Allah (Nauf) was a liar.Narrated Ubai bin Ka`b:The Prophet said, \"Once the Prophet Moses stood up and addressed Bani Israel. He was asked, \"Who is the most learned man amongst the people. He said, \"I am the most learned.\" Allah admonished Moses as he did not attribute absolute knowledge to Him (Allah). So Allah inspired to him \"At the junction of the two seas there is a slave amongst my slaves who is more learned than you.\" Moses said, \"O my Lord! How can I meet him?\" Allah said: Take a fish in a large basket (and proceed) and you will find him at the place where you will lose the fish. So Moses set out along with his (servant) boy, Yusha` bin Noon and carried a fish in a large basket till they reached a rock, where they laid their heads (i.e. lay down) and slept. The fish came out of the basket and it took its way into the sea as in a tunnel. So it was an amazing thing for both Moses and his (servant) boy. They proceeded for the rest of that night and the following day. When the day broke, Moses said to his (servant) boy: \"Bring us our early meal. No doubt, we have suffered much fatigue in this journey.\" Moses did not get tired till he passed the place about which he was told. There the (servant) boy told Moses, \"Do you remember when we betook ourselves to the rock, I indeed forgot the fish.\" Moses remarked, \"That is what we have been seeking. So they went back retracing their footsteps, till they reached the rock. There they saw a man covered with a garment (or covering himself with his own garment). Moses greeted him. Al-Khadir replied saying, \"How do people greet each other in your land?\" Moses said, \"I am Moses.\" He asked, \"The Moses of Bani Israel?\" Moses replied in the affirmative and added, \"May I follow you so that you teach me of that knowledge which you have been taught.\" Al-Khadir replied, \"Verily! You will not be able to remain patient with me, O Moses! I have some of the knowledge of Allah which He has taught me and which you do not know, while you have some knowledge which Allah has taught you which I do not know.\" Moses said, \"Allah willing, you will find me patient and I will disobey no order of yours. So both of them set out walking along the seashore, as they did not have a boat. In the meantime a boat passed by them and they requested the crew of the boat to take them on board. The crew recognized Al-Khadir and took them on board without fare. Then a sparrow came and stood on the edge of the boat and dipped its beak once or twice in the sea. Al-Khadir said: \"O Moses! My knowledge and your knowledge have not decreased Allah's knowledge except as much as this sparrow has decreased the water of the sea with its beak.\" Al- Khadir went to one of the planks of the boat and plucked it out. Moses said, \"These people gave us a free lift but you have broken their boat and scuttled it so as to drown its people.\" Al-Khadir replied, \"Didn't I tell you that you will not be able to remain patient with me.\" Moses said, \"Call me not to account for what I forgot.\" The first (excuse) of Moses was that he had forgotten. Then they proceeded further and found a boy playing with other boys. Al-Khadir took hold of the boy's head from the top and plucked it out with his hands (i.e. killed him). Moses said, \"Have you killed an innocent soul who has killed none.\" Al-Khadir replied, \"Did I not tell you that you cannot remain patient with me?\" Then they both proceeded till when they came to the people of a town, they asked them for food, but they refused to entertain them. Then they found there a wall on the point of collapsing. Al-Khadir repaired it with his own hands. Moses said, \"If you had wished, surely you could have taken wages for it.\" Al-Khadir replied, \"This is the parting between you and me.\" The Prophet added, \"May Allah be Merciful to Moses! Would that he could have been more patient to learn more about his story with Al-Khadir. \"",
+      "embedded_report": {
+        "has_embedded_report": true,
+        "reported_by": "scholar:rawi:39",
+        "attributed_to": "scholar:prophet_muhammad",
+        "is_outer_transmitter": false,
+        "narrative_context_ar": "حوار ابن عباس وسؤاله لأبي بن كعب رضي الله عنهما"
+      },
+      "outer_chain": {
+        "chain_role": "OUTER_COMPILER_CHAIN",
+        "transmitters": [
+          {
+            "scholar_id": "scholar:rawi:30351",
+            "name": "Abdullah bin Muhammad al-Musandi عبد الله بن محمد المسندي",
+            "tabaqah": "3rd Century AH [10th generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "229"
+          },
+          {
+            "scholar_id": "scholar:rawi:20005",
+            "name": "Sufyan bin 'Uyaynah سفيان بن عيينة",
+            "tabaqah": "Succ. (Taba' Tabi') [8th generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "196"
+          },
+          {
+            "scholar_id": "scholar:rawi:11081",
+            "name": "Amr bin Dinar عمرو بن دينار الأثرم الجمحي",
+            "tabaqah": "Follower(Tabi') [4th generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "126"
+          },
+          {
+            "scholar_id": "scholar:rawi:11050",
+            "name": "Sa'id bin Jubayr سعيد بن جبير الأسدي",
+            "tabaqah": "Follower(Tabi') [3rd Generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "95"
+          },
+          {
+            "scholar_id": "scholar:rawi:17",
+            "name": "ibn Abbas ( عبد الله بن العباس بن عبد المطلب  الحبر ( رضي الله عنه",
+            "tabaqah": "Comp.(RA) [1st Generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "68"
+          }
+        ],
+        "continuity_status": "UNVERIFIED_EXTRACTION",
+        "continuity_note": "Outer compiler chain ends at Ibn Abbas; embeds Ubayy ibn Ka'b dialogue in matn",
+        "derivation_method": "RULE_BASED_PARSER",
+        "review_status": "PROPOSED",
+        "lead": true
+      }
+    },
+    {
+      "occurrence_id": "hadith:occurrence:bukhari:canonical:3401",
+      "source_snapshot": {
+        "file": "data/hadith/kaggle_hadiths_clean.csv",
+        "csv_row_number": 3264,
+        "raw_id": "73",
+        "raw_hadith_id": "3266",
+        "local_hadith_no": "3401",
+        "text_ar_sha256": "f210370316c48791ff56688eba3f52c41d14da0b88f980a4c701dae698f8dbff"
+      },
+      "canonical_reference": {
+        "collection": "Sahih al-Bukhari",
+        "hadith_no": 3401,
+        "numbering_scheme": "sunnah_com_canonical",
+        "sunnah_com_url": "https://sunnah.com/bukhari:3401"
+      },
+      "reconciliation": {
+        "status": "INCIPIT_MATCH",
+        "method": "VERBATIM_ARABIC_INCIPIT",
+        "notes": "Incipit matches canonical Bukhari #3401 (Ali ibn al-Madini -> Sufyan -> Amr -> Sa'id -> Ibn Abbas). Embeds Ubayy narration."
+      },
+      "text_ar": "حدثنا علي بن عبد الله، حدثنا سفيان، حدثنا عمرو بن دينار، قال أخبرني سعيد بن جبير، قال قلت لابن عباس إن نوفا البكالي يزعم أن موسى صاحب الخضر ليس هو موسى بني إسرائيل، إنما هو موسى آخر‏.‏ فقال كذب عدو الله حدثنا أبى بن كعب عن النبي صلى الله عليه وسلم ‏\"‏ أن موسى قام خطيبا في بني إسرائيل، فسئل أى الناس أعلم فقال أنا‏.‏ فعتب الله عليه إذ لم يرد العلم إليه‏.‏ فقال له بلى، لي عبد بمجمع البحرين هو أعلم منك‏.‏ قال أى رب ومن لي به  وربما قال سفيان أى رب وكيف لي به  قال تأخذ حوتا، فتجعله في مكتل، حيثما فقدت الحوت فهو ثم  وربما قال فهو ثمه  وأخذ حوتا، فجعله في مكتل، ثم انطلق هو وفتاه يوشع بن نون، حتى أتيا الصخرة، وضعا رءوسهما فرقد موسى، واضطرب الحوت فخرج فسقط في البحر، فاتخذ سبيله في البحر سربا، فأمسك الله عن الحوت جرية الماء، فصار مثل الطاق، فقال هكذا مثل الطاق‏.‏ فانطلقا يمشيان بقية ليلتهما ويومهما، حتى إذا كان من الغد قال لفتاه آتنا غداءنا لقد لقينا من سفرنا هذا نصبا‏.‏ ولم يجد موسى النصب حتى جاوز حيث أمره الله‏.‏ قال له فتاه أرأيت إذ أوينا إلى الصخرة فإني نسيت الحوت، وما أنسانيه إلا الشيطان أن أذكره، واتخذ سبيله في البحر عجبا، فكان للحوت سربا ولهما عجبا‏.‏ قال له موسى ذلك ما كنا نبغي، فارتدا على آثارهما قصصا، رجعا يقصان آثارهما حتى انتهيا إلى الصخرة، فإذا رجل مسجى بثوب، فسلم موسى، فرد عليه‏.‏ فقال وأنى بأرضك السلام‏.‏ قال أنا موسى‏.‏ قال موسى بني إسرائيل قال نعم، أتيتك لتعلمني مما علمت رشدا‏.‏ قال يا موسى إني على علم من علم الله، علمنيه الله لا تعلمه وأنت على علم من علم الله علمكه الله لا أعلمه‏.‏ قال هل أتبعك قال ‏{‏إنك لن تستطيع معي صبرا * وكيف تصبر على ما لم تحط به خبرا‏}‏ إلى قوله ‏{‏إمرا‏}‏ فانطلقا يمشيان على ساحل البحر، فمرت بهما سفينة، كلموهم أن يحملوهم، فعرفوا الخضر، فحملوه بغير نول، فلما ركبا في السفينة جاء عصفور، فوقع على حرف السفينة، فنقر في البحر نقرة أو نقرتين، قال له الخضر يا موسى، ما نقص علمي وعلمك من علم الله إلا مثل ما نقص هذا العصفور بمنقاره من البحر‏.‏ إذ أخذ الفأس فنزع لوحا، قال فلم يفجأ موسى إلا وقد قلع لوحا بالقدوم‏.‏ فقال له موسى ما صنعت قوم حملونا بغير نول، عمدت إلى سفينتهم فخرقتها لتغرق أهلها، لقد جئت شيئا إمرا‏.‏ قال ألم أقل إنك لن تستطيع معي صبرا‏.‏ قال لا تؤاخذني بما نسيت ولا ترهقني من أمري عسرا، فكانت الأولى من موسى نسيانا‏.‏ فلما خرجا من البحر مروا بغلام يلعب مع الصبيان، فأخذ الخضر برأسه فقلعه بيده هكذا  وأومأ سفيان بأطراف أصابعه كأنه يقطف شيئا  فقال له موسى أقتلت نفسا زكية بغير نفس لقد جئت شيئا نكرا‏.‏ قال ألم أقل لك إنك لن تستطيع معي صبرا‏.‏ قال إن سألتك عن شىء بعدها فلا تصاحبني، قد بلغت من لدني عذرا‏.‏ فانطلقا حتى إذا أتيا أهل قرية استطعما أهلها فأبوا أن يضيفوهما فوجدا فيها جدارا يريد أن ينقض مائلا  أومأ بيده هكذا وأشار سفيان كأنه يمسح شيئا إلى فوق، فلم أسمع سفيان يذكر مائلا إلا مرة  قال قوم أتيناهم فلم يطعمونا ولم يضيفونا عمدت إلى حائطهم لو شئت لاتخذت عليه أجرا‏.‏ قال هذا فراق بيني وبينك، سأنبئك بتأويل ما لم تستطع عليه صبرا‏\"‏‏.‏ قال النبي صلى الله عليه وسلم ‏\"‏ وددنا أن موسى كان صبر، فقص الله علينا من خبرهما ‏\"‏‏.‏ قال سفيان قال النبي صلى الله عليه وسلم ‏\"‏ يرحم الله موسى، لو كان صبر يقص علينا من أمرهما ‏\"‏‏.‏ وقرأ ابن عباس أمامهم ملك يأخذ كل سفينة صالحة غصبا، وأما الغلام فكان كافرا وكان أبواه مؤمنين‏.‏ ثم قال لي سفيان سمعته منه مرتين وحفظته منه‏.‏ قيل لسفيان حفظته قبل أن تسمعه من عمرو، أو تحفظته من إنسان فقال ممن أتحفظه ورواه أحد عن عمرو غيري سمعته منه مرتين أو ثلاثا وحفظته منه‏.‏",
+      "text_en": "Narrated Sa`id bin Jubair:                     I said to Ibn `Abbas, \"Nauf Al-Bukah claims that Moses, the companion of Al-Khadir was not Moses (the prophet) of the children of Israel, but some other Moses.\" Ibn `Abbas said, \"Allah's enemy (i.e. Nauf) has told a lie. Ubai bin Ka`b told us that the Prophet said, 'Once Moses stood up and addressed Bani Israel. He was asked who was the most learned man amongst the people. He said, 'I.' Allah admonished him as he did not attribute absolute knowledge to Him (Allah). So, Allah said to him, 'Yes, at the junction of the two seas there is a Slave of Mine who is more learned than you.' Moses said, 'O my Lord! How can I meet him?' Allah said, 'Take a fish and put it in a large basket and you will find him at the place where you will lose the fish.' Moses took a fish and put it in a basket and proceeded along with his (servant) boy, Yusha` bin Noon, till they reached the rock where they laid their heads (i.e. lay down). Moses slept, and the fish, moving out of the basket, fell into the sea. It took its way into the sea (straight) as in a tunnel. Allah stopped the flow of water over the fish and it became like an arch (the Prophet pointed out this arch with his hands). They travelled the rest of the night, and the next day Moses said to his boy (servant), 'Give us our food, for indeed, we have suffered much fatigue in this journey of ours.' Moses did not feel tired till he crossed that place which Allah had ordered him to seek after. His boy (servant) said to him, 'Do you know that when we were sitting near that rock, I forgot the fish, and none but Satan caused me to forget to tell (you) about it, and it took its course into the sea in an amazing way?.' So there was a path for the fish and that astonished them. Moses said, 'That was what we were seeking after.' So, both of them retraced their footsteps till they reached the rock. There they saw a man Lying covered with a garment. Moses greeted him and he replied saying, 'How do people greet each other in your land?' Moses said, 'I am Moses.' The man asked, 'Moses of Bani Israel?' Moses said, 'Yes, I have come to you so that you may teach me from those things which Allah has taught you.' He said, 'O Moses! I have some of the Knowledge of Allah which Allah has taught me, and which you do not know, while you have some of the Knowledge of Allah which Allah has taught you and which I do not know.' Moses asked, 'May I follow you?' He said, 'But you will not be able to remain patient with me for how can you be patient about things which you will not be able to understand?' (Moses said, 'You will find me, if Allah so will, truly patient, and I will not disobey you in aught.') So, both of them set out walking along the sea-shore, a boat passed by them and they asked the crew of the boat to take them on board. The crew recognized Al-Khadir and so they took them on board without fare. When they were on board the boat, a sparrow came and stood on the edge of the boat and dipped its beak once or twice into the sea. Al-Khadir said to Moses, 'O Moses! My knowledge and your knowledge have not decreased Allah's Knowledge except as much as this sparrow has decreased the water of the sea with its beak.' Then suddenly Al-Khadir took an adze and plucked a plank, and Moses did not notice it till he had plucked a plank with the adze. Moses said to him, 'What have you done? They took us on board charging us nothing; yet you I have intentionally made a hole in their boat so as to drown its passengers. Verily, you have done a dreadful thing.' Al-Khadir replied, 'Did I not tell you that you would not be able to remain patient with me?' Moses replied, 'Do not blame me for what I have forgotten, and do not be hard upon me for my fault.' So the first excuse of Moses was that he had forgotten. When they had left the sea, they passed by a boy playing with other boys. Al-Khadir took hold of the boys head and plucked it with his hand like this. (Sufyan, the sub narrator pointed with his fingertips as if he was plucking some fruit.) Moses said to him, \"Have you killed an innocent person who has not killed any person? You have really done a horrible thing.\" Al-Khadir said, \"Did I not tell you that you could not remain patient with me?' Moses said \"If I ask you about anything after this, don't accompany me. You have received an excuse from me.' Then both of them went on till they came to some people of a village, and they asked its inhabitant for wood but they refused to entertain them as guests. Then they saw therein a wall which was just going to collapse (and Al Khadir repaired it just by touching it with his hands). (Sufyan, the sub-narrator, pointed with his hands, illustrating how Al-Khadir passed his hands over the wall upwards.) Moses said, \"These are the people whom we have called on, but they neither gave us food, nor entertained us as guests, yet you have repaired their wall. If you had wished, you could have taken wages for it.\" Al-Khadir said, \"This is the parting between you and me, and I shall tell you the explanation of those things on which you could not remain patient.\" The Prophet added, \"We wished that Moses could have remained patient by virtue of which Allah might have told us more about their story. (Sufyan the sub-narrator said that the Prophet said, \"May Allah bestow His Mercy on Moses! If he had remained patient, we would have been told further about their case.\")",
+      "embedded_report": {
+        "has_embedded_report": true,
+        "reported_by": "scholar:rawi:39",
+        "attributed_to": "scholar:prophet_muhammad",
+        "is_outer_transmitter": false,
+        "narrative_context_ar": "حوار ابن عباس وسؤاله لأبي بن كعب رضي الله عنهما"
+      },
+      "outer_chain": {
+        "chain_role": "OUTER_COMPILER_CHAIN",
+        "transmitters": [
+          {
+            "scholar_id": "scholar:rawi:30026",
+            "name": "Ali bin al-Madini علي بن المديني",
+            "tabaqah": "3rd Century AH [10th generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "234"
+          },
+          {
+            "scholar_id": "scholar:rawi:20005",
+            "name": "Sufyan bin 'Uyaynah سفيان بن عيينة",
+            "tabaqah": "Succ. (Taba' Tabi') [8th generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "196"
+          },
+          {
+            "scholar_id": "scholar:rawi:11081",
+            "name": "Amr bin Dinar عمرو بن دينار الأثرم الجمحي",
+            "tabaqah": "Follower(Tabi') [4th generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "126"
+          },
+          {
+            "scholar_id": "scholar:rawi:11050",
+            "name": "Sa'id bin Jubayr سعيد بن جبير الأسدي",
+            "tabaqah": "Follower(Tabi') [3rd Generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "95"
+          },
+          {
+            "scholar_id": "scholar:rawi:17",
+            "name": "ibn Abbas ( عبد الله بن العباس بن عبد المطلب  الحبر ( رضي الله عنه",
+            "tabaqah": "Comp.(RA) [1st Generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "68"
+          }
+        ],
+        "continuity_status": "UNVERIFIED_EXTRACTION",
+        "continuity_note": "Outer compiler chain ends at Ibn Abbas; embeds Ubayy ibn Ka'b dialogue in matn",
+        "derivation_method": "RULE_BASED_PARSER",
+        "review_status": "PROPOSED",
+        "lead": true
+      }
+    },
+    {
+      "occurrence_id": "hadith:occurrence:bukhari:canonical:4725",
+      "source_snapshot": {
+        "file": "data/hadith/kaggle_hadiths_clean.csv",
+        "csv_row_number": 4541,
+        "raw_id": "253",
+        "raw_hadith_id": "4567",
+        "local_hadith_no": "4772",
+        "text_ar_sha256": "fdc89ff64f4da8fdf3ad11cb5add68d82e27190af617926939b2e740f279afd1"
+      },
+      "canonical_reference": {
+        "collection": "Sahih al-Bukhari",
+        "hadith_no": 4725,
+        "numbering_scheme": "sunnah_com_canonical",
+        "sunnah_com_url": "https://sunnah.com/bukhari:4725"
+      },
+      "reconciliation": {
+        "status": "SOURCE_NUMBERING_DISCREPANCY",
+        "method": "VERBATIM_ARABIC_INCIPIT",
+        "notes": "Local snapshot numbers as 4772; verbatim Arabic incipit matches canonical Bukhari #4725 (Al-Humaydi -> Sufyan -> Amr -> Sa'id -> Ibn Abbas)."
+      },
+      "text_ar": "حدثنا الحميدي، حدثنا سفيان، حدثنا عمرو بن دينار، قال أخبرني سعيد بن جبير، قال قلت لابن عباس إن نوفا البكالي يزعم أن موسى صاحب الخضر ليس هو موسى صاحب بني إسرائيل‏.‏ فقال ابن عباس كذب عدو الله حدثني أبى بن كعب أنه سمع رسول الله صلى الله عليه وسلم يقول ‏\"‏ إن موسى قام خطيبا في بني إسرائيل فسئل أى الناس أعلم فقال أنا فعتب الله عليه، إذ لم يرد العلم إليه فأوحى الله إليه إن لي عبدا بمجمع البحرين، هو أعلم منك قال موسى يا رب فكيف لي به قال تأخذ معك حوتا فتجعله في مكتل، فحيثما فقدت الحوت فهو ثم، فأخذ حوتا فجعله في مكتل ثم انطلق، وانطلق معه بفتاه يوشع بن نون، حتى إذا أتيا الصخرة وضعا رءوسهما فناما، واضطرب الحوت في المكتل، فخرج منه، فسقط في البحر فاتخذ سبيله في البحر سربا، وأمسك الله عن الحوت جرية الماء فصار عليه مثل الطاق فلما استيقظ، نسي صاحبه أن يخبره بالحوت، فانطلقا بقية يومهما وليلتهما، حتى إذا كان من الغد قال موسى لفتاه آتنا غداءنا لقد لقينا من سفرنا هذا نصبا قال ولم يجد موسى النصب حتى جاوز المكان الذي أمر الله به فقال له فتاه أرأيت إذ أوينا إلى الصخرة فإني نسيت الحوت وما أنسانيه إلا الشيطان أن أذكره، واتخذ سبيله في البحر عجبا قال فكان للحوت سربا ولموسى ولفتاه عجبا فقال موسى ذلك ما كنا نبغي فارتدا على آثارهما قصصا قال رجعا يقصان آثارهما حتى انتهيا إلى الصخرة، فإذا رجل مسجى ثوبا، فسلم عليه موسى‏.‏ فقال الخضر وأنى بأرضك السلام قال أنا موسى‏.‏ قال موسى بني إسرائيل قال نعم أتيتك لتعلمني مما علمت رشدا‏.‏ قال إنك لن تستطيع معي صبرا، يا موسى إني على علم من علم الله علمنيه لا تعلمه أنت وأنت على علم من علم الله علمك الله لا أعلمه‏.‏ فقال موسى ستجدني إن شاء الله صابرا، ولا أعصي لك أمرا‏.‏ فقال له الخضر، فإن اتبعتني فلا تسألني عن شىء حتى أحدث لك منه ذكرا، فانطلقا يمشيان على ساحل البحر، فمرت سفينة فكلموهم أن يحملوهم، فعرفوا الخضر، فحملوه بغير نول فلما ركبا في السفينة، لم يفجأ إلا والخضر قد قلع لوحا من ألواح السفينة بالقدوم‏.‏ فقال له موسى قوم حملونا بغير نول، عمدت إلى سفينتهم فخرقتها لتغرق أهلها لقد جئت شيئا إمرا‏.‏ قال ألم أقل إنك لن تستطيع معي صبرا‏.‏ قال لا تؤاخذني بما نسيت ولا ترهقني من أمري عسرا ‏\"‏‏.‏ قال وقال رسول الله صلى الله عليه وسلم ‏\"‏ وكانت الأولى من موسى نسيانا قال وجاء عصفور فوقع على حرف السفينة فنقر في البحر نقرة، فقال له الخضر ما علمي وعلمك من علم الله إلا مثل ما نقص هذا العصفور من هذا البحر ثم خرجا من السفينة، فبينا هما يمشيان على الساحل، إذ أبصر الخضر غلاما يلعب مع الغلمان، فأخذ الخضر رأسه بيده فاقتلعه بيده فقتله‏.‏ فقال له موسى أقتلت نفسا زاكية بغير نفس لقد جئت شيئا نكرا‏.‏ قال ألم أقل لك إنك لن تستطيع معي صبرا قال وهذا أشد من الأولى، قال إن سألتك عن شىء بعدها فلا تصاحبني قد بلغت من لدني عذرا فانطلقا حتى إذا أتيا أهل قرية استطعما أهلها فأبوا أن يضيفوهما فوجدا فيها جدارا يريد أن ينقض  قال مائل  فقام الخضر فأقامه بيده فقال موسى قوم أتيناهم فلم يطعمونا، ولم يضيفونا، لو شئت لاتخذت عليه أجرا‏.‏ قال ‏{‏هذا فراق بيني وبينك‏}‏ إلى قوله ‏{‏ذلك تأويل ما لم تسطع عليه صبرا‏}‏‏.‏ فقال رسول الله صلى الله عليه وسلم ‏\"‏ وددنا أن موسى كان صبر حتى يقص الله علينا من خبرهما ‏\"‏‏.‏ قال سعيد بن جبير فكان ابن عباس يقرأ وكان أمامهم ملك يأخذ كل سفينة صالحة غصبا، وكان يقرأ وأما الغلام فكان كافرا وكان أبواه مؤمنين‏.‏",
+      "text_en": "Narrated Sa`id bin Jubair:                     I said to Ibn `Abbas, \"Nauf Al-Bikali claims that Moses, the companion of Al-Khadir was not the Moses of the children of Israel\" Ibn `Abbas said, \"The enemy of Allah (Nauf) told a lie.\" Narrated Ubai bin Ka`b that he heard Allah's Apostle saying, \"Moses got up to deliver a speech before the children of Israel and he was asked, Who is the most learned person among the people?' Moses replied, 'I (am the most learned).' Allah admonished him for he did not ascribe knowledge to Allah alone. So Allah revealed to him: 'At the junction of the two seas there is a slave of Ours who is more learned than you.' Moses asked, 'O my Lord, how can I meet him?' Allah said, 'Take a fish and put it in a basket (and set out), and where you, will lose the fish, you will find him.' So Moses (took a fish and put it in a basket and) set out, along with his boy-servant Yusha` bin Noon, till they reached a rock (on which) they both lay their heads and slept. The fish moved vigorously in the basket and got out of it and fell into the sea and there it took its way through the sea (straight) as in a tunnel). (18.61) Allah stopped the current of water on both sides of the way created by the fish, and so that way was like a tunnel. When Moses got up, his companion forgot to tell him about the fish, and so they carried on their journey during the rest of the day and the whole night. The next morning Moses asked his boy-servant 'Bring us our early meal; no doubt, we have suffered much fatigue in this journey of ours.' (18.62) Moses did not get tired till he had passed the place which Allah had ordered him to seek after. His boy-servant then said to him,' 'Do you remember when we be-took ourselves to the rock I indeed forgot the fish, none but Satan made me forget to remember it. It took its course into the sea in a marvelous way.' (18.63) There was a tunnel for the fish and for Moses and his boy-servant there was astonishment. Moses said, 'That is what we have been seeking'. So they went back retracing their footsteps. (18.64) They both returned, retracing their steps till they reached the rock. Behold ! There they found a man covered with a garment. Moses greeted him. Al-Khadir said astonishingly. 'Is there such a greeting in your land?' Moses said, 'I am Moses.' He said, 'Are you the Moses of the children of Israel?' Moses said, 'I have come to you so that you may teach me of what you have been taught. Al-Khadir said, 'You will not be able to have patience with me. (18.66) O Moses! I have some of Allah's knowledge which He has bestowed upon me but you do not know it; and you too, have some of Allah's knowledge which He has bestowed upon you, but I do not know it.\" Moses said, \"Allah willing, you will find me patient, and I will not disobey you in anything.' (18.6) Al-Khadir said to him. 'If you then follow me, do not ask me about anything until I myself speak to you concerning it.' (18.70), After that both of them proceeded along the sea coast, till a boat passed by and they requested the crew to let them go on board. The crew recognized Al-Khadir and allowed them to get on board free of charge. When they got on board suddenly Moses saw that Al-Khadir had pulled out one of the planks of the boat with an adze. Moses said to him.' These people gave us a free lift, yet you have scuttled their boat so as to drown its people! Truly, you have done a dreadful thing.' (18.71) Al-Khadir said, 'Didn't I say that you can have no patience with me ?' (18.72) Moses said, 'Call me not to account for what I forgot and be not hard upon me for my affair (with you.)\" (18.73) Allah's Apostle said, \"The first excuse given by Moses, was that he had forgotten. Then a sparrow came and sat over the edge of the boat and dipped its beak once in the sea. Al-Khadir said to Moses, 'My knowledge and your knowledge, compared to Allah's knowledge is like what this sparrow has taken out of the sea.' Then they both got out of the boat, and while they were walking on the sea shore, Al-Khadir saw a boy playing with other boys. Al-Khadir got hold of the head of that boy and pulled it out with his hands and killed him. Moses said, 'Have you killed an innocent soul who has killed nobody! Truly, you have done an illegal thing.' (18.74) He said, \"Didn't I tell you that you can have no patience with me?' (18.75) (The sub narrator said, the second blame was stronger than the first one.) Moses said, 'If I ask you about anything after this, keep me not in your company, you have received an excuse from me.' (18.76) Then they both proceeded until they came to the inhabitants of a town. They asked them food but they refused to entertain them. (In that town) they found there a wall on the point of falling down. (18.77) Al-Khadir set it up straight with his own hands. Moses said, 'These are people to whom we came, but they neither fed us nor received us as guests. If you had wished, you could surely have exacted some recompense for it. Al-Khadir said, 'This is the parting between me and you ..that is the interpretation of (those things) over which you were unable to hold patience.' (18.78-82) Allah's Apostle said, \"We wished that Moses could have been more patient so that Allah might have described to us more about their story.\"",
+      "embedded_report": {
+        "has_embedded_report": true,
+        "reported_by": "scholar:rawi:39",
+        "attributed_to": "scholar:prophet_muhammad",
+        "is_outer_transmitter": false,
+        "narrative_context_ar": "حوار ابن عباس وسؤاله لأبي بن كعب رضي الله عنهما"
+      },
+      "outer_chain": {
+        "chain_role": "OUTER_COMPILER_CHAIN",
+        "transmitters": [
+          {
+            "scholar_id": "scholar:rawi:30418",
+            "name": "Abdullah bin al-Zubair bin 'Isa عبد الله بن الزبير بن عيسى الحميدي",
+            "tabaqah": "3rd Century AH [10th generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "219"
+          },
+          {
+            "scholar_id": "scholar:rawi:20005",
+            "name": "Sufyan bin 'Uyaynah سفيان بن عيينة",
+            "tabaqah": "Succ. (Taba' Tabi') [8th generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "196"
+          },
+          {
+            "scholar_id": "scholar:rawi:11081",
+            "name": "Amr bin Dinar عمرو بن دينار الأثرم الجمحي",
+            "tabaqah": "Follower(Tabi') [4th generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "126"
+          },
+          {
+            "scholar_id": "scholar:rawi:11050",
+            "name": "Sa'id bin Jubayr سعيد بن جبير الأسدي",
+            "tabaqah": "Follower(Tabi') [3rd Generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "95"
+          },
+          {
+            "scholar_id": "scholar:rawi:17",
+            "name": "ibn Abbas ( عبد الله بن العباس بن عبد المطلب  الحبر ( رضي الله عنه",
+            "tabaqah": "Comp.(RA) [1st Generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "68"
+          }
+        ],
+        "continuity_status": "UNVERIFIED_EXTRACTION",
+        "continuity_note": "Outer compiler chain ends at Ibn Abbas; embeds Ubayy ibn Ka'b dialogue in matn",
+        "derivation_method": "RULE_BASED_PARSER",
+        "review_status": "PROPOSED",
+        "lead": true
+      }
+    },
+    {
+      "occurrence_id": "hadith:occurrence:bukhari:canonical:4726",
+      "source_snapshot": {
+        "file": "data/hadith/kaggle_hadiths_clean.csv",
+        "csv_row_number": 4542,
+        "raw_id": "254",
+        "raw_hadith_id": "4568",
+        "local_hadith_no": "4773",
+        "text_ar_sha256": "9eb9ff68521f663310521489ad1e9f2d3bd3027707b770228ff76589c750c7aa"
+      },
+      "canonical_reference": {
+        "collection": "Sahih al-Bukhari",
+        "hadith_no": 4726,
+        "numbering_scheme": "sunnah_com_canonical",
+        "sunnah_com_url": "https://sunnah.com/bukhari:4726"
+      },
+      "reconciliation": {
+        "status": "SOURCE_NUMBERING_DISCREPANCY",
+        "method": "VERBATIM_ARABIC_INCIPIT",
+        "notes": "Local snapshot numbers as 4773; text matches canonical Bukhari #4726. Contains Ibn Jurayj's parallel branching between Amr ibn Dinar and Ya'la ibn Muslim."
+      },
+      "text_ar": "حدثنا إبراهيم بن موسى، أخبرنا هشام بن يوسف، أن ابن جريج، أخبرهم قال أخبرني يعلى بن مسلم، وعمرو بن دينار، عن سعيد بن جبير، يزيد أحدهما على صاحبه وغيرهما قد سمعته يحدثه عن سعيد قال إنا لعند ابن عباس في بيته، إذ قال سلوني قلت أى أبا عباس  جعلني الله فداك  بالكوفة رجل قاص يقال له نوف، يزعم أنه ليس بموسى بني إسرائيل، أما عمرو فقال لي قال قد كذب عدو الله، وأما يعلى فقال لي قال ابن عباس حدثني أبى بن كعب قال قال رسول الله صلى الله عليه وسلم ‏\"‏ موسى رسول الله  عليه السلام  قال ذكر الناس يوما حتى إذا فاضت العيون، ورقت القلوب ولى، فأدركه رجل، فقال أى رسول الله هل في الأرض أحد أعلم منك قال لا، فعتب عليه إذ لم يرد العلم إلى الله قيل بلى قال أى رب فأين قال بمجمع البحرين قال أى رب اجعل لي علما أعلم ذلك به ‏\"‏‏.‏ فقال لي عمرو قال ‏\"‏ حيث يفارقك الحوت ‏\"‏‏.‏ وقال لي يعلى قال ‏\"‏ خذ نونا ميتا حيث ينفخ فيه الروح، فأخذ حوتا فجعله في مكتل فقال لفتاه لا أكلفك إلا أن تخبرني بحيث يفارقك الحوت‏.‏ قال ما كلفت كثيرا فذلك قوله جل ذكره ‏{‏وإذ قال موسى لفتاه‏}‏ يوشع بن نون  ليست عن سعيد  قال فبينما هو في ظل صخرة في مكان ثريان، إذ تضرب الحوت، وموسى نائم، فقال فتاه لا أوقظه حتى إذا استيقظ نسي أن يخبره، وتضرب الحوت، حتى دخل البحر فأمسك الله عنه جرية البحر حتى كأن أثره في حجر  قال لي عمرو هكذا كأن أثره في حجر، وحلق بين إبهاميه واللتين تليانهما  لقد لقينا من سفرنا هذا نصبا قال قد قطع الله عنك النصب  ليست هذه عن سعيد  أخبره، فرجعا فوجدا خضرا  قال لي عثمان بن أبي سليمان  على طنفسة خضراء على كبد البحر  قال سعيد بن جبير  مسجى بثوبه قد جعل طرفه تحت رجليه، وطرفه تحت رأسه، فسلم عليه موسى، فكشف عن وجهه، وقال هل بأرضي من سلام من أنت قال أنا موسى‏.‏ قال موسى بني إسرائيل قال نعم‏.‏ قال فما شأنك قال جئت لتعلمني مما علمت رشدا‏.‏ قال أما يكفيك أن التوراة بيديك، وأن الوحى يأتيك، يا موسى إن لي علما لا ينبغي لك أن تعلمه وإن لك علما لا ينبغي لي أن أعلمه، فأخذ طائر بمنقاره من البحر وقال والله ما علمي وما علمك في جنب علم الله إلا كما أخذ هذا الطائر بمنقاره من البحر، حتى إذا ركبا في السفينة وجدا معابر صغارا تحمل أهل هذا الساحل إلى أهل هذا الساحل الآخر عرفوه، فقالوا عبد الله الصالح  قال قلنا لسعيد خضر قال نعم  لا نحمله بأجر، فخرقها ووتد فيها وتدا‏.‏ قال موسى أخرقتها لتغرق أهلها لقد جئت شيئا إمرا  قال مجاهد منكرا  قال ألم أقل إنك لن تستطيع معي صبرا كانت الأولى نسيانا والوسطى شرطا والثالثة عمدا قال لا تؤاخذني بما نسيت ولا ترهقني من أمري عسرا، لقيا غلاما فقتله  قال يعلى قال سعيد  وجد غلمانا يلعبون، فأخذ غلاما كافرا ظريفا فأضجعه، ثم ذبحه بالسكين‏.‏ قال أقتلت نفسا زكية بغير نفس لم تعمل بالحنث  وكان ابن عباس قرأها زكية زاكية مسلمة كقولك غلاما زكيا  فانطلقا، فوجدا جدارا يريد أن ينقض فأقامه  قال سعيد بيده هكذا  ورفع يده فاستقام  قال يعلى  حسبت أن سعيدا قال فمسحه بيده فاستقام، لو شئت لاتخذت عليه أجرا  قال سعيد أجرا نأكله  وكان وراءهم، وكان أمامهم  قرأها ابن عباس أمامهم ملك  يزعمون عن غير سعيد أنه هدد بن بدد، والغلام المقتول، اسمه يزعمون جيسور ملك يأخذ كل سفينة غصبا، فأردت إذا هي مرت به أن يدعها لعيبها، فإذا جاوزوا أصلحوها فانتفعوا بها ومنهم من يقول سدوها بقارورة ومنهم من يقول بالقار، كان أبواه مؤمنين، وكان كافرا فخشينا أن يرهقهما طغيانا وكفرا، أن يحملهما حبه على أن يتابعاه على دينه فأردنا أن يبدلهما ربهما خيرا منه زكاة لقوله أقتلت نفسا زكية وأقرب رحما هما به أرحم منهما بالأول، الذي قتل خضر وزعم غير سعيد أنهما أبدلا جارية، وأما داود بن أبي عاصم فقال عن غير واحد إنها جارية‏\"‏‏.‏",
+      "text_en": "Narrated Ibn Juraij:                     Ya`la bin Muslim and `Amr bin Dinar and some others narrated the narration of Sa`id bin Jubair. Narrated Sa`id: While we were at the house of Ibn `Abbas, Ibn `Abbas said, \"Ask me (any question)\" I said, \"O Abu `Abbas! May Allah let me be sacrificed for you ! There is a man at Kufa who is a storyteller called Nauf; who claims that he (Al-Khadir's companion) is not Moses of Bani Israel.\" As for `Amr, he said to me, \"Ibn `Abbas said, \"(Nauf) the enemy of Allah told a lie.\" But Ya`la said to me, \"Ibn `Abbas said, Ubai bin Ka`b said, Allah's Apostle said, 'Once Moses, Allah's Apostle, preached to the people till their eyes shed tears and their hearts became tender, whereupon he finished his sermon. Then a man came to Moses and asked, 'O Allah's Apostle! Is there anyone on the earth who is more learned than you?' Moses replied, 'No.' So Allah admonished him (Moses), for he did not ascribe all knowledge to Allah. It was said, (on behalf of Allah), 'Yes, (there is a slave of ours who knows more than you ).' Moses said, 'O my Lord! Where is he?' Allah said, 'At the junction of the two seas.' Moses said, 'O my Lord ! Tell I me of a sign whereby I will recognize the place.' \" `Amr said to me, Allah said, \"That place will be where the fish will leave you.\" Ya`la said to me, \"Allah said (to Moses), 'Take a dead fish (and your goal will be) the place where it will become alive.' \" So Moses took a fish and put it in a basket and said to his boy-servant \"I don't want to trouble you, except that you should inform me as soon as this fish leaves you.\" He said (to Moses).\" You have not demanded too much.\" And that is as mentioned by Allah: 'And (remember) when Moses said to his attendant .... ' (18.60) Yusha` bin Noon. (Sa`id did not state that). The Prophet said, \"While the attendant was in the shade of the rock at a wet place, the fish slipped out (alive) while Moses was sleeping. His attend an said (to himself), \"I will not wake him, but when he woke up, he forgot to tell him The fish slipped out and entered the sea. Allah stopped the flow of the sea. where the fish was, so that its trace looked as if it was made on a rock. `Amr forming a hole with his two thumbs an index fingers, said to me, \"Like this, as in its trace was made on a rock.\" Moses said \"We have suffered much fatigue on this journey of ours.\" (This was not narrated by Sa`id). Then they returned back and found Al-Khadir. `Uthman bin Abi Sulaiman said to me, (they found him) on a green carpet in the middle of the sea. Al-Khadir was covered with his garment with one end under his feet and the other end under his head. When Moses greeted, he uncovered his face and said astonishingly, 'Is there such a greeting in my land? Who are you?' Moses said, 'I am Moses.' Al- Khadir said, 'Are you the Moses of Bani Israel?' Moses said, 'Yes.' Al-Khadir said, \"What do you want?' Moses said, ' I came to you so that you may teach me of the truth which you were taught.' Al- Khadir said, 'Is it not sufficient for you that the Torah is in your hands and the Divine Inspiration comes to you, O Moses? Verily, I have a knowledge that you ought not learn, and you have a knowledge which I ought not learn.' At that time a bird took with its beak (some water) from the sea: Al-Khadir then said, 'By Allah, my knowledge and your knowledge besides Allah's Knowledge is like what this bird has taken with its beak from the sea.' Until, when they went on board the boat (18.71). They found a small boat which used to carry the people from this sea-side to the other sea-side. The crew recognized Al-Khadir and said, 'The pious slave of Allah.' (We said to Sa`id \"Was that Khadir?\" He said, \"Yes.\") The boat men said, 'We will not get him on board with fare.' Al-Khadir scuttled the boat and then plugged the hole with a piece o wood. Moses said, 'Have you scuttle it in order to drown these people surely, you have done a dreadful thing. (18.71) (Mujahid said. \"Moses said so protestingly.\") Al-Khadir said, didn't I say that you can have no patience with me?' (18.72) The first inquiry of Moses was done because of forget fullness, the second caused him to be bound with a stipulation, and the third was done he intentionally. Moses said, 'Call me not to account for what I forgot and be not hard upon me for my affair (with you).' (18.73) (Then) they found a boy and Al-Khadir killed him. Ya`la- said: Sa`id said 'They found boys playing and Al-Khadir got hold of a handsome infidel boy laid him down and then slew him with knife. Moses said, 'Have you killed a innocent soul who has killed nobody' (18.74) Then they proceeded and found a wall which was on the point of falling down, and Al-Khadir set it up straight Sa`id moved his hand thus and said 'Al-Khadir raised his hand and the wall became straight. Ya`la said, 'I think Sa`id said, 'Al-Khadir touched the wall with his hand and it became straight (Moses said to Al-Khadir), 'If you had wished, you could have taken wages for it. Sa`id said, 'Wages that we might had eaten.' And there was a king in furor (ahead) of them\" (18.79) And there was in front of them. Ibn `Abbas recited: 'In front of them (was) a king.' It is said on the authority of somebody other than Sa`id that the king was Hudad bin Budad. They say that the boy was called Haisur. 'A king who seized every ship by force. (18.79) So I wished that if that boat passed by him, he would leave it because of its defect and when they have passed they would repair it and get benefit from it. Some people said that they closed that hole with a bottle, and some said with tar. 'His parents were believers, and he (the boy) was a non-believer and we(Khadir) feared lest he would oppress them by obstinate rebellion and disbelief.' (18.80) (i.e. that their love for him would urge them to follow him in his religion, 'so we (Khadir) desired that their Lord should change him for them for one better in righteousness and near to mercy' (18:81). This was in reply to Moses' saying: Have you killed an innocent soul.'? (18.74). 'Near to mercy\" means they will be more merciful to him than they were to the former whom Khadir had killed. Other than Sa`id, said that they were compensated with a girl. Dawud bin Abi `Asim said on the authority of more than one that this next child was a girl.",
+      "embedded_report": {
+        "has_embedded_report": true,
+        "reported_by": "scholar:rawi:39",
+        "attributed_to": "scholar:prophet_muhammad",
+        "is_outer_transmitter": false,
+        "narrative_context_ar": "حوار ابن عباس وسؤاله لأبي بن كعب رضي الله عنهما"
+      },
+      "transmission_branches": [
+        {
+          "branch_id": "branch:amr_ibn_dinar",
+          "chain_role": "OUTER_COMPILER_CHAIN",
+          "branch_transmitter": "scholar:rawi:11081",
+          "transmitters": [
+            {
+              "scholar_id": "scholar:rawi:30309",
+              "name": "Ibrahim bin Musa al-Razi al-Fara' إبراهيم بن موسى الرازي الفراء",
+              "tabaqah": "3rd Century AH [10th generation]",
+              "reliability_grade": "UNASSIGNED",
+              "death_year_ah": "220"
+            },
+            {
+              "scholar_id": "scholar:rawi:20467",
+              "name": "Hisham bin Yusuf al-Sana'i هشام بن يوسف الصنعاني أبو عبد الرحمن",
+              "tabaqah": "Succ. (Taba' Tabi') [9th generation]",
+              "reliability_grade": "UNASSIGNED",
+              "death_year_ah": "197"
+            },
+            {
+              "scholar_id": "scholar:rawi:11070",
+              "name": "Ibn Jurayj ابن جريج",
+              "tabaqah": "Follower(Tabi') [6th generation]",
+              "reliability_grade": "UNASSIGNED",
+              "death_year_ah": "150"
+            },
+            {
+              "scholar_id": "scholar:rawi:11081",
+              "name": "Amr bin Dinar عمرو بن دينار الأثرم الجمحي",
+              "tabaqah": "Follower(Tabi') [4th generation]",
+              "reliability_grade": "UNASSIGNED",
+              "death_year_ah": "126"
+            },
+            {
+              "scholar_id": "scholar:rawi:11050",
+              "name": "Sa'id bin Jubayr سعيد بن جبير الأسدي",
+              "tabaqah": "Follower(Tabi') [3rd Generation]",
+              "reliability_grade": "UNASSIGNED",
+              "death_year_ah": "95"
+            },
+            {
+              "scholar_id": "scholar:rawi:17",
+              "name": "ibn Abbas ( عبد الله بن العباس بن عبد المطلب  الحبر ( رضي الله عنه",
+              "tabaqah": "Comp.(RA) [1st Generation]",
+              "reliability_grade": "UNASSIGNED",
+              "death_year_ah": "68"
+            }
+          ],
+          "continuity_status": "UNVERIFIED_EXTRACTION",
+          "derivation_method": "RULE_BASED_PARSER",
+          "review_status": "PROPOSED",
+          "lead": true,
+          "notes": "Extracted named parallel routes (Amr ibn Dinar and Ya'la ibn Muslim); represents documented extracted branches, not an exhaustive enumeration of all possible textual variants."
+        },
+        {
+          "branch_id": "branch:yala_ibn_muslim",
+          "chain_role": "OUTER_COMPILER_CHAIN",
+          "branch_transmitter": "scholar:rawi:11568",
+          "transmitters": [
+            {
+              "scholar_id": "scholar:rawi:30309",
+              "name": "Ibrahim bin Musa al-Razi al-Fara' إبراهيم بن موسى الرازي الفراء",
+              "tabaqah": "3rd Century AH [10th generation]",
+              "reliability_grade": "UNASSIGNED",
+              "death_year_ah": "220"
+            },
+            {
+              "scholar_id": "scholar:rawi:20467",
+              "name": "Hisham bin Yusuf al-Sana'i هشام بن يوسف الصنعاني أبو عبد الرحمن",
+              "tabaqah": "Succ. (Taba' Tabi') [9th generation]",
+              "reliability_grade": "UNASSIGNED",
+              "death_year_ah": "197"
+            },
+            {
+              "scholar_id": "scholar:rawi:11070",
+              "name": "Ibn Jurayj ابن جريج",
+              "tabaqah": "Follower(Tabi') [6th generation]",
+              "reliability_grade": "UNASSIGNED",
+              "death_year_ah": "150"
+            },
+            {
+              "scholar_id": "scholar:rawi:11568",
+              "name": "Y'la bin Muslim bin Hrmz يعلى بن مسلم بن هرمز",
+              "tabaqah": "Follower(Tabi') [6th generation]",
+              "reliability_grade": "UNASSIGNED",
+              "death_year_ah": "NA"
+            },
+            {
+              "scholar_id": "scholar:rawi:11050",
+              "name": "Sa'id bin Jubayr سعيد بن جبير الأسدي",
+              "tabaqah": "Follower(Tabi') [3rd Generation]",
+              "reliability_grade": "UNASSIGNED",
+              "death_year_ah": "95"
+            },
+            {
+              "scholar_id": "scholar:rawi:17",
+              "name": "ibn Abbas ( عبد الله بن العباس بن عبد المطلب  الحبر ( رضي الله عنه",
+              "tabaqah": "Comp.(RA) [1st Generation]",
+              "reliability_grade": "UNASSIGNED",
+              "death_year_ah": "68"
+            }
+          ],
+          "continuity_status": "UNVERIFIED_EXTRACTION",
+          "derivation_method": "RULE_BASED_PARSER",
+          "review_status": "PROPOSED",
+          "lead": true,
+          "notes": "Extracted named parallel routes (Amr ibn Dinar and Ya'la ibn Muslim); represents documented extracted branches, not an exhaustive enumeration of all possible textual variants."
+        }
+      ]
+    },
+    {
+      "occurrence_id": "hadith:occurrence:bukhari:canonical:4727",
+      "source_snapshot": {
+        "file": "data/hadith/kaggle_hadiths_clean.csv",
+        "csv_row_number": 4543,
+        "raw_id": "255",
+        "raw_hadith_id": "4569",
+        "local_hadith_no": "4774",
+        "text_ar_sha256": "9271b665fec69c3361563a92096aba484e42f1cab22dec94f7cdc63fbb6b136b"
+      },
+      "canonical_reference": {
+        "collection": "Sahih al-Bukhari",
+        "hadith_no": 4727,
+        "numbering_scheme": "sunnah_com_canonical",
+        "sunnah_com_url": "https://sunnah.com/bukhari:4727"
+      },
+      "reconciliation": {
+        "status": "SOURCE_NUMBERING_DISCREPANCY",
+        "method": "VERBATIM_ARABIC_INCIPIT",
+        "notes": "Local snapshot numbers as 4774; text matches canonical Bukhari #4727 (Qutaybah ibn Sa'id -> Sufyan -> Amr -> Sa'id -> Ibn Abbas)."
+      },
+      "text_ar": "حدثني قتيبة بن سعيد، قال حدثني سفيان بن عيينة، عن عمرو بن دينار، عن سعيد بن جبير، قال قلت لابن عباس إن نوفا البكالي يزعم أن موسى بني إسرائيل ليس بموسى الخضر‏.‏ فقال كذب عدو الله حدثنا أبى بن كعب عن رسول الله صلى الله عليه وسلم قال ‏\"‏ قام موسى خطيبا في بني إسرائيل فقيل له أى الناس أعلم قال أنا، فعتب الله عليه، إذ لم يرد العلم إليه، وأوحى إليه بلى عبد من عبادي بمجمع البحرين، هو أعلم منك قال أى رب كيف السبيل إليه قال تأخذ حوتا في مكتل فحيثما فقدت الحوت فاتبعه قال فخرج موسى، ومعه فتاه يوشع بن نون، ومعهما الحوت حتى انتهيا إلى الصخرة، فنزلا عندها قال فوضع موسى رأسه فنام  قال سفيان وفي حديث غير عمرو قال  وفي أصل الصخرة عين يقال لها الحياة لا يصيب من مائها شىء إلا حيي، فأصاب الحوت من ماء تلك العين، قال فتحرك، وانسل من المكتل، فدخل البحر فلما استيقظ موسى ‏{‏قال لفتاه آتنا غداءنا‏}‏ الآية قال ولم يجد النصب حتى جاوز ما أمر به، قال له فتاه يوشع بن نون ‏{‏أرأيت إذ أوينا إلى الصخرة فإني نسيت الحوت‏}‏ الآية قال فرجعا يقصان في آثارهما، فوجدا في البحر كالطاق ممر الحوت، فكان لفتاه عجبا، وللحوت سربا قال فلما انتهيا إلى الصخرة، إذ هما برجل مسجى بثوب، فسلم عليه موسى قال وأنى بأرضك السلام فقال أنا موسى‏.‏ قال موسى بني إسرائيل قال نعم هل أتبعك على أن تعلمني مما علمت رشدا‏.‏ قال له الخضر يا موسى إنك على علم من علم الله علمكه الله لا أعلمه، وأنا على علم من علم الله علمنيه الله لا تعلمه‏.‏ قال بل أتبعك‏.‏ قال فإن اتبعتني فلا تسألني عن شىء حتى أحدث لك منه ذكرا، فانطلقا يمشيان على الساحل فمرت بهما سفينة فعرف الخضر فحملوهم في سفينتهم بغير نول  يقول بغير أجر  فركبا السفينة قال ووقع عصفور على حرف السفينة، فغمس منقاره البحر فقال الخضر لموسى ما علمك وعلمي وعلم الخلائق في علم الله إلا مقدار ما غمس هذا العصفور منقاره قال فلم يفجأ موسى، إذ عمد الخضر إلى قدوم فخرق السفينة، فقال له موسى قوم حملونا بغير نول، عمدت إلى سفينتهم فخرقتها ‏{‏لتغرق أهلها لقد جئت‏}‏ الآية فانطلقا إذا هما بغلام يلعب مع الغلمان، فأخذ الخضر برأسه فقطعه‏.‏ قال له موسى ‏{‏أقتلت نفسا زكية بغير نفس لقد جئت شيئا نكرا * قال ألم أقل لك إنك لن تستطيع معي صبرا‏}‏ إلى قوله ‏{‏فأبوا أن يضيفوهما فوجدا فيها جدارا يريد أن ينقض‏}‏ فقال بيده هكذا فأقامه، فقال له موسى إنا دخلنا هذه القرية، فلم يضيفونا ولم يطعمونا، لو شئت لاتخذت عليه أجرا‏.‏ قال هذا فراق بيني وبينك سأنبئك بتأويل ما لم تستطع عليه صبرا‏.‏ فقال رسول الله صلى الله عليه وسلم ‏\"‏ وددنا أن موسى صبر حتى يقص علينا من أمرهما ‏\"‏‏.‏ قال وكان ابن عباس يقرأ وكان أمامهم ملك يأخذ كل سفينة صالحة غصبا، وأما الغلام فكان كافرا‏.‏",
+      "text_en": "Narrated Sa`id bin Jubair:                     I said to Ibn `Abbas, \"Nauf-al-Bakali \" claims that Moses of Bani Israel was not Moses, the companion of Al-Khadir.\" Ibn `Abbas said, \"Allah's enemy tells a lie! Ubai bin Ka`b narrated to us that Allah's Apostle said, 'Moses got up to deliver a sermon before Bani Israel and he was asked, 'Who is the most learned person among the people?' Moses replied, 'I (am the most learned).' Allah then admonished Moses for he did not ascribe all knowledge to Allah only (Then) came the Divine Inspiration:-- 'Yes, one of Our slaves at the junction of the two seas is more learned than you.' Moses said, 'O my Lord ! How can meet him?' Allah said, 'Take a fish in a basket and wherever the fish is lost, follow it (you will find him at that place). So Moses set out along with his attendant Yusha` bin Noon, and they carried with them a fish till they reached a rock and rested there. Moses put his head down and slept. (Sufyan, a sub-narrator said that somebody other than `Amr said) 'At the rock there was a water spring called 'Al-Hayat' and none came in touch with its water but became alive. So some of the water of that spring fell over that fish, so it moved and slipped out of the basket and entered the sea. When Moses woke up, he asked his attendant, 'Bring our early meal' (18.62). The narrator added: Moses did not suffer from fatigue except after he had passed the place he had been ordered to observe. His attendant Yusha` bin Noon said to him, 'Do you remember (what happened) when we betook ourselves to the rock? I did indeed forget (about) the fish ...' (18.63) The narrator added: So they came back, retracing their steps and then they found in the sea, the way of the fish looking like a tunnel. So there was an astonishing event for his attendant, and there was tunnel for the fish. When they reached the rock, they found a man covered with a garment. Moses greeted him. The man said astonishingly, 'Is there any such greeting in your land?' Moses said, 'I am Moses.' The man said, 'Moses of Bani Israel?' Moses said, 'Yes,' and added, 'may I follow you so that you teach me something of the Knowledge which you have been taught?' (18.66). Al-Khadir said to him, 'O Moses! You have something of Allah's knowledge which Allah has taught you and which I do not know; and I have something of Allah's knowledge which Allah has taught me and which you do not know.' Moses said, 'But I will follow you.' Al-Khadir said, 'Then if you follow me, ask me no question about anything until I myself speak to you concerning it.' (18.70). After that both of them proceeded along the seashore. There passed by them a boat whose crew recognized Al-Khadir and received them on board free of charge. So they both got on board. A sparrow came and sat on the edge of the boat and dipped its beak unto the sea. Al-Khadir said to Moses. 'My knowledge and your knowledge and all the creation's knowledge compared to Allah's knowledge is not more than the water taken by this sparrow's beak.' Then Moses was startled by Al-Khadir's action of taking an adze and scuttling the boat with it. Moses said to him, 'These people gave us a free lift, but you intentionally scuttled their boat so as to drown them. Surely you have...' (18.71) Then they both proceeded and found a boy playing with other boys. Al-Khadir took hold of him by the head and cut it off. Moses said to him, 'Have you killed an innocent soul who has killed nobody? Surely you have done an illegal thing! ' (18.74) He said, \"Didn't I tell you that you will not be able to have patient with me up to ..but they refused to entertain them as their guests. There they found a wall therein at the point of collapsing.' (18.75-77) Al-Khadir moved his hand thus and set it upright (repaired it). Moses said to him, 'When we entered this town, they neither gave us hospitality nor fed us; if you had wished, you could have taken wages for it,' Al- Khadir said, 'This is the parting between you and me I will tell you the interpretation of (those things) about which you were unable to hold patience.'...(18.78) Allah's Apostle said, 'We wished that Moses could have been more patient so that He (Allah) could have described to us more about their story.' Ibn `Abbas used to recite:-- 'And in front (ahead) of them there was a king who used to seize every (serviceable) boat by force. (18.79) ...and as for the boy he was a disbeliever. \"",
+      "embedded_report": {
+        "has_embedded_report": true,
+        "reported_by": "scholar:rawi:39",
+        "attributed_to": "scholar:prophet_muhammad",
+        "is_outer_transmitter": false,
+        "narrative_context_ar": "حوار ابن عباس وسؤاله لأبي بن كعب رضي الله عنهما"
+      },
+      "outer_chain": {
+        "chain_role": "OUTER_COMPILER_CHAIN",
+        "transmitters": [
+          {
+            "scholar_id": "scholar:rawi:30367",
+            "name": "Qutayba bin Sa'id bin Jamil قتيبة بن سعيد بن جميل",
+            "tabaqah": "3rd Century AH [10th generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "240"
+          },
+          {
+            "scholar_id": "scholar:rawi:20005",
+            "name": "Sufyan bin 'Uyaynah سفيان بن عيينة",
+            "tabaqah": "Succ. (Taba' Tabi') [8th generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "196"
+          },
+          {
+            "scholar_id": "scholar:rawi:11081",
+            "name": "Amr bin Dinar عمرو بن دينار الأثرم الجمحي",
+            "tabaqah": "Follower(Tabi') [4th generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "126"
+          },
+          {
+            "scholar_id": "scholar:rawi:11050",
+            "name": "Sa'id bin Jubayr سعيد بن جبير الأسدي",
+            "tabaqah": "Follower(Tabi') [3rd Generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "95"
+          },
+          {
+            "scholar_id": "scholar:rawi:17",
+            "name": "ibn Abbas ( عبد الله بن العباس بن عبد المطلب  الحبر ( رضي الله عنه",
+            "tabaqah": "Comp.(RA) [1st Generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": "68"
+          }
+        ],
+        "continuity_status": "UNVERIFIED_EXTRACTION",
+        "continuity_note": "Outer compiler chain ends at Ibn Abbas; embeds Ubayy ibn Ka'b dialogue in matn",
+        "derivation_method": "RULE_BASED_PARSER",
+        "review_status": "PROPOSED",
+        "lead": true
+      }
+    },
+    {
+      "occurrence_id": "hadith:occurrence:muslim:canonical:2380",
+      "source_snapshot": {
+        "file": "source:canonical:sahih_muslim:dar_ihya:1955",
+        "csv_row_number": 2380,
+        "raw_id": "muslim_2380",
+        "raw_hadith_id": "2380",
+        "local_hadith_no": "2380",
+        "text_ar_sha256": "1da48611c6073aa07e77bf79a42621cc6fdb135ded9f3c870417417c0e5a86a4"
+      },
+      "canonical_reference": {
+        "collection": "Sahih Muslim",
+        "hadith_no": 2380,
+        "numbering_scheme": "sunnah_com_canonical",
+        "sunnah_com_url": "https://sunnah.com/muslim:2380a"
+      },
+      "reconciliation": {
+        "status": "PARTIAL_TEXT_MATCH",
+        "method": "CANONICAL_COLLECTION_TAKRHRIJ",
+        "notes": "Parallel canonical witness to Bukhari #4725 in Sahih Muslim. Transmitted via Sa'id ibn Jubayr -> Ibn Abbas -> Ubayy ibn Ka'b."
+      },
+      "text_ar": "حَدَّثَنَا زُهَيْرُ بْنُ حَرْبٍ، حَدَّثَنَا جَرِيرٌ، عَنْ يَعْلَى بْنِ مُسْلِمٍ، عَنْ سَعِيدِ بْنِ جُبَيْرٍ، عَنِ ابْنِ عَبَّاسٍ، قَالَ: حَدَّثَنَا أُبَىُّ بْنُ كَعْبٍ، عَنْ رَسُولِ اللَّهِ صلى الله عليه وسلم...",
+      "text_en": "Sa'id ibn Jubayr reported on the authority of Ibn Abbas that Ubayy ibn Ka'b reported Allah's Messenger (may peace be upon him) having said...",
+      "outer_chain": {
+        "chain_role": "OUTER_COMPILER_CHAIN",
+        "transmitters": [
+          {
+            "scholar_id": "scholar:rawi:muslim_ibn_al_hajjaj",
+            "name": "مسلم بن الحجاج النيسابوري",
+            "tabaqah": "Compiler",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": 261
+          },
+          {
+            "scholar_id": "scholar:rawi:zuhayr_ibn_harb",
+            "name": "زهير بن حرب أبو خيثمة",
+            "tabaqah": "10th generation",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": 234
+          },
+          {
+            "scholar_id": "scholar:rawi:jarir_ibn_abd_al_hamid",
+            "name": "جرير بن عبد الحميد الضبي",
+            "tabaqah": "8th generation",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": 188
+          },
+          {
+            "scholar_id": "scholar:rawi:11568",
+            "name": "يعلى بن مسلم المكي",
+            "tabaqah": "Follower(Tabi') [5th generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": 115
+          },
+          {
+            "scholar_id": "scholar:rawi:11050",
+            "name": "سعيد بن جبير الأسدي",
+            "tabaqah": "Follower(Tabi') [3rd Generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": 95
+          },
+          {
+            "scholar_id": "scholar:rawi:17",
+            "name": "عبد الله بن العباس",
+            "tabaqah": "Comp.(RA) [1st Generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": 68
+          }
+        ],
+        "continuity_status": "UNVERIFIED_EXTRACTION",
+        "derivation_method": "RULE_BASED_PARSER",
+        "review_status": "PROPOSED",
+        "lead": true
+      },
+      "embedded_report": {
+        "has_embedded_report": true,
+        "reported_by": "scholar:rawi:39",
+        "attributed_to": "scholar:prophet_muhammad",
+        "is_outer_transmitter": false,
+        "narrative_context_ar": "رواية أبي بن كعب المرفوعة إلى النبي صلى الله عليه وسلم"
+      }
+    },
+    {
+      "occurrence_id": "hadith:occurrence:tirmidhi:canonical:3149",
+      "source_snapshot": {
+        "file": "source:canonical:jami_tirmidhi:dar_gharb:1998",
+        "csv_row_number": 3149,
+        "raw_id": "tirmidhi_3149",
+        "raw_hadith_id": "3149",
+        "local_hadith_no": "3149",
+        "text_ar_sha256": "c8246df2a49e8825681ae2c45bf7fa697ec52c0923c2fa2a3f7e6b779cb12a4f"
+      },
+      "canonical_reference": {
+        "collection": "Jami' al-Tirmidhi",
+        "hadith_no": 3149,
+        "numbering_scheme": "sunnah_com_canonical",
+        "sunnah_com_url": "https://sunnah.com/tirmidhi:3149"
+      },
+      "reconciliation": {
+        "status": "PARTIAL_TEXT_MATCH",
+        "method": "CANONICAL_COLLECTION_TAKRHRIJ",
+        "notes": "Graded Hasan Sahih Gharib by Imam al-Tirmidhi. Core chain: Sufyan -> Amr -> Sa'id -> Ibn Abbas -> Ubayy."
+      },
+      "text_ar": "حَدَّثَنَا مَحْمُودُ بْنُ غَيْلاَنَ، حَدَّثَنَا أَبُو دَاوُدَ الْحَفَرِيُّ، عَنْ سُفْيَانَ، عَنْ عَمْرِو بْنِ دِينَارٍ، عَنْ سَعِيدِ بْنِ جُبَيْرٍ، عَنِ ابْنِ عَبَّاسٍ، عَنْ أُبَىِّ بْنِ كَعْبٍ، عَنِ النَّبِيِّ صلى الله عليه وسلم...",
+      "text_en": "Mahmud bin Ghailan narrated that Abu Dawud Al-Hafari narrated from Sufyan, from Amr bin Dinar, from Sa'eed bin Jubair, from Ibn Abbas, from Ubayy bin Ka'b, that the Prophet said...",
+      "outer_chain": {
+        "chain_role": "OUTER_COMPILER_CHAIN",
+        "transmitters": [
+          {
+            "scholar_id": "scholar:rawi:al_tirmidhi",
+            "name": "محمد بن عيسى الترمذي",
+            "tabaqah": "Compiler",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": 279
+          },
+          {
+            "scholar_id": "scholar:rawi:mahmud_ibn_ghaylan",
+            "name": "محمود بن غيلان المروزي",
+            "tabaqah": "10th generation",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": 239
+          },
+          {
+            "scholar_id": "scholar:rawi:abu_dawud_al_hafari",
+            "name": "أبو داود الحفري عمر بن سعد",
+            "tabaqah": "9th generation",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": 203
+          },
+          {
+            "scholar_id": "scholar:rawi:20005",
+            "name": "سفيان بن عيينة",
+            "tabaqah": "Succ. (Taba' Tabi') [8th generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": 196
+          },
+          {
+            "scholar_id": "scholar:rawi:11081",
+            "name": "عمرو بن دينار الأثرم",
+            "tabaqah": "Follower(Tabi') [4th generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": 126
+          },
+          {
+            "scholar_id": "scholar:rawi:11050",
+            "name": "سعيد بن جبير الأسدي",
+            "tabaqah": "Follower(Tabi') [3rd Generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": 95
+          },
+          {
+            "scholar_id": "scholar:rawi:17",
+            "name": "عبد الله بن العباس",
+            "tabaqah": "Comp.(RA) [1st Generation]",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": 68
+          }
+        ],
+        "continuity_status": "UNVERIFIED_EXTRACTION",
+        "derivation_method": "RULE_BASED_PARSER",
+        "review_status": "PROPOSED",
+        "lead": true
+      },
+      "embedded_report": {
+        "has_embedded_report": true,
+        "reported_by": "scholar:rawi:39",
+        "attributed_to": "scholar:prophet_muhammad",
+        "is_outer_transmitter": false,
+        "narrative_context_ar": "رواية أبي بن كعب المرفوعة إلى النبي صلى الله عليه وسلم"
+      }
+    },
+    {
+      "occurrence_id": "hadith:occurrence:al_kafi:canonical:vol1_p260",
+      "source_snapshot": {
+        "file": "source:canonical:al_kafi:dar_al_hadith:2008",
+        "csv_row_number": 260,
+        "raw_id": "al_kafi_vol1_p260",
+        "raw_hadith_id": "260",
+        "local_hadith_no": "260",
+        "text_ar_sha256": "1bf8714cb20ec9871c631396a056012523cedc8430c4eeb8bb6fd3050d20ff49"
+      },
+      "canonical_reference": {
+        "collection": "Al-Kafi (Al-Kulayni)",
+        "hadith_no": 260,
+        "numbering_scheme": "sunnah_com_canonical",
+        "sunnah_com_url": "https://thaqalayn.net/hadith/1/4/32/1"
+      },
+      "reconciliation": {
+        "status": "FULL_TEXT_MATCH",
+        "method": "CLASSICAL_COMPILATION_CITATION",
+        "notes": "Report from Abu Abdillah (Imam Ja'far al-Sadiq) on the comparative knowledge of Musa, Khidr, and the Ahl al-Bayt."
+      },
+      "text_ar": "عَلِيُّ بْنُ إِبْرَاهِيمَ، عَنْ أَبِيهِ، عَنِ ابْنِ أَبِي عُمَيْرٍ، عَنِ ابْنِ أُذَيْنَةَ، عَنْ زُرَارَةَ، عَنْ أَبِي جَعْفَرٍ عَلَيْهِ السَّلاَمُ، أَوْ عَنْ أَبِي عَبْدِ اللَّهِ عَلَيْهِ السَّلاَمُ قَالَ: لَوْ كُنْتُ بَيْنَ مُوسَى وَالْخَضِرِ لَأَخْبَرْتُهُمَا أَنِّي أَعْلَمُ مِنْهُمَا...",
+      "text_en": "Ali ibn Ibrahim, from his father, from Ibn Abi Umayr, from Ibn Udhaynah, from Zurarah, from Abu Ja'far or Abu Abdillah (AS) who said: Had I been with Moses and al-Khidr I would have told them that I had more knowledge than both of them...",
+      "outer_chain": {
+        "chain_role": "OUTER_COMPILER_CHAIN",
+        "transmitters": [
+          {
+            "scholar_id": "scholar:rawi:al_kulayni",
+            "name": "محمد بن يعقوب الكليني",
+            "tabaqah": "Compiler (d. 329 AH)",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": 329
+          },
+          {
+            "scholar_id": "scholar:rawi:ali_ibn_ibrahim_al_qummi",
+            "name": "علي بن إبراهيم القمي",
+            "tabaqah": "Thiqah Imamiyyah",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": 307
+          },
+          {
+            "scholar_id": "scholar:rawi:ibrahim_ibn_hashim",
+            "name": "إبراهيم بن هاشم القمي",
+            "tabaqah": "Kufan-Qom transmitter",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": 270
+          },
+          {
+            "scholar_id": "scholar:rawi:ibn_abi_umayr",
+            "name": "محمد بن أبي عمير",
+            "tabaqah": "Ashab al-Ijma'",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": 217
+          },
+          {
+            "scholar_id": "scholar:rawi:ibn_udhaynah",
+            "name": "عمر بن أذينة",
+            "tabaqah": "Companion of Imam al-Sadiq",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": 170
+          },
+          {
+            "scholar_id": "scholar:rawi:zurarah_ibn_ayan",
+            "name": "زرارة بن أعين الشيباني",
+            "tabaqah": "Ashab al-Ijma'",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": 150
+          },
+          {
+            "scholar_id": "scholar:rawi:imam_jafar_al_sadiq",
+            "name": "الإمام جعفر بن محمد الصادق عليه السلام",
+            "tabaqah": "Imam (Ahl al-Bayt)",
+            "reliability_grade": "UNASSIGNED",
+            "death_year_ah": 148
+          }
+        ],
+        "continuity_status": "UNVERIFIED_EXTRACTION",
+        "derivation_method": "MANUAL_CURATION",
+        "review_status": "PROPOSED",
+        "lead": true
+      },
+      "embedded_report": {
+        "has_embedded_report": false,
+        "reported_by": "scholar:rawi:imam_jafar_al_sadiq",
+        "attributed_to": "scholar:rawi:imam_jafar_al_sadiq",
+        "is_outer_transmitter": false,
+        "narrative_context_ar": "حديث الإمام الصادق عليه السلام في كشف مراتب العلم"
+      }
+    }
+  ],
+  "assertions_count": 7,
+  "assertions": [
+    {
+      "id": "assertion:bukhari_4725_explains_18_60",
+      "subject_id": "hadith:occurrence:bukhari:canonical:4725",
+      "predicate": "EXPLAINS_BACKGROUND",
+      "object_id": "quran:18:60",
+      "evidence_type": "DIRECT_TEXTUAL",
+      "derivation_method": "RULE_BASED_PARSER",
+      "verification_status": "PROPOSED",
+      "dispute_status": "UNDISPUTED",
+      "lifecycle": "ACTIVE",
+      "lead": true,
+      "attestation_tier": "A",
+      "evidence": [
+        {
+          "manifestation_id": "manifestation:bukhari:dar_tawq_najat:1422",
+          "volume": 6,
+          "page": 214,
+          "hadith_no": 4725,
+          "verse_range": "18:60",
+          "passage_text_ar": "حَدَّثَنَا الْحُمَيْدِيُّ، حَدَّثَنَا سُفْيَانُ... إِنَّ نَوْفًا الْبَكَالِيَّ يَزْعُمُ أَنَّ مُوسَى صَاحِبَ الْخَضِرِ لَيْسَ هُوَ مُوسَى بَنِي إِسْرَائِيلَ...",
+          "precision_level": 3,
+          "locator_exact": true,
+          "external_source_url": "https://sunnah.com/bukhari:4725"
+        }
+      ],
+      "tradition_contexts": [
+        {
+          "tradition": "Sunni"
+        }
+      ]
+    },
+    {
+      "id": "assertion:muslim_2380_variant_of_bukhari_4725",
+      "subject_id": "hadith:occurrence:muslim:canonical:2380",
+      "predicate": "VARIANT_OF",
+      "object_id": "hadith:occurrence:bukhari:canonical:4725",
+      "evidence_type": "CHAIN_TRANSMISSION",
+      "derivation_method": "RULE_BASED_PARSER",
+      "verification_status": "PROPOSED",
+      "dispute_status": "UNDISPUTED",
+      "lifecycle": "ACTIVE",
+      "lead": true,
+      "attestation_tier": "A",
+      "evidence": [
+        {
+          "manifestation_id": "manifestation:muslim:dar_ihya_kutub_arabiyyah:1955",
+          "volume": 4,
+          "page": 1847,
+          "hadith_no": 2380,
+          "precision_level": 3,
+          "locator_exact": true,
+          "external_source_url": "https://sunnah.com/muslim:2380a"
+        }
+      ],
+      "tradition_contexts": [
+        {
+          "tradition": "Sunni"
+        }
+      ]
+    },
+    {
+      "id": "assertion:tirmidhi_3149_variant_of_bukhari_4725",
+      "subject_id": "hadith:occurrence:tirmidhi:canonical:3149",
+      "predicate": "VARIANT_OF",
+      "object_id": "hadith:occurrence:bukhari:canonical:4725",
+      "evidence_type": "CHAIN_TRANSMISSION",
+      "derivation_method": "RULE_BASED_PARSER",
+      "verification_status": "PROPOSED",
+      "dispute_status": "UNDISPUTED",
+      "lifecycle": "ACTIVE",
+      "lead": true,
+      "attestation_tier": "A",
+      "evidence": [
+        {
+          "manifestation_id": "manifestation:tirmidhi:dar_al_gharb_al_islami:1998",
+          "volume": 5,
+          "page": 298,
+          "hadith_no": 3149,
+          "precision_level": 3,
+          "locator_exact": true,
+          "external_source_url": "https://sunnah.com/tirmidhi:3149"
+        }
+      ],
+      "tradition_contexts": [
+        {
+          "tradition": "Sunni"
+        }
+      ]
+    },
+    {
+      "id": "assertion:khidr_status_prophet_qurtubi",
+      "subject_id": "entity:person:al_khidr",
+      "predicate": "INTERPRETS_MEANING",
+      "object_id": "concept:theology:prophethood",
+      "evidence_type": "SCHOLARLY_ATTESTATION",
+      "derivation_method": "MANUAL_CURATION",
+      "verification_status": "PROPOSED",
+      "dispute_status": "CONTESTED_IKHTILAF",
+      "dispute_group_id": "dispute:status_of_al_khidr",
+      "lifecycle": "ACTIVE",
+      "lead": true,
+      "attestation_tier": "B",
+      "evidence": [
+        {
+          "manifestation_id": "manifestation:qurtubi:dar_kutub_ilmiyyah:1993",
+          "volume": 11,
+          "page": 16,
+          "passage_text_ar": "قَالَ الْجُمْهُورُ: إِنَّ الْخَضِرَ كَانَ نَبِيًّا؛ لِأَنَّهُ قَالَ: {وَمَا فَعَلْتُهُ عَنْ أَمْرِي}",
+          "precision_level": 3,
+          "locator_exact": true
+        }
+      ],
+      "tradition_contexts": [
+        {
+          "tradition": "Sunni"
+        }
+      ]
+    },
+    {
+      "id": "assertion:khidr_status_wali_dispute",
+      "subject_id": "entity:person:al_khidr",
+      "predicate": "INTERPRETS_MEANING",
+      "object_id": "concept:theology:sainthood",
+      "evidence_type": "SCHOLARLY_ATTESTATION",
+      "derivation_method": "MANUAL_CURATION",
+      "verification_status": "PROPOSED",
+      "dispute_status": "CONTESTED_IKHTILAF",
+      "dispute_group_id": "dispute:status_of_al_khidr",
+      "lifecycle": "ACTIVE",
+      "lead": true,
+      "attestation_tier": "B",
+      "evidence": [
+        {
+          "manifestation_id": "manifestation:al_kafi:dar_al_hadith:2008",
+          "volume": 1,
+          "page": 260,
+          "passage_text_ar": "ذَهَبَ بَعْضُ أَهْلِ التَّفْسِيرِ وَالْأَخْبَارِ إِلَى أَنَّهُ كَانَ عَبْدًا صَالِحًا وَلِيًّا غَيْرَ مُرْسَلٍ",
+          "precision_level": 3,
+          "locator_exact": true
+        }
+      ],
+      "tradition_contexts": [
+        {
+          "tradition": "Shia"
+        }
+      ]
+    },
+    {
+      "id": "assertion:dispute_khidr_prophet_vs_wali",
+      "subject_id": "assertion:khidr_status_prophet_qurtubi",
+      "predicate": "DISPUTES",
+      "object_id": "assertion:khidr_status_wali_dispute",
+      "evidence_type": "SCHOLARLY_ATTESTATION",
+      "derivation_method": "MANUAL_CURATION",
+      "verification_status": "PROPOSED",
+      "dispute_status": "CONTESTED_IKHTILAF",
+      "dispute_group_id": "dispute:status_of_al_khidr",
+      "lifecycle": "ACTIVE",
+      "lead": true,
+      "attestation_tier": "B",
+      "evidence": [
+        {
+          "manifestation_id": "manifestation:al_mizan:muassasat_al_alami:1997",
+          "volume": 13,
+          "page": 352,
+          "passage_text_ar": "اخْتَلَفَ الْمُفَسِّرُونَ فِي نُبُوَّةِ الْخَضِرِ عَلَيْهِ السَّلَامُ عَلَى قَوْلَيْنِ مَشْهُورَيْنِ",
+          "precision_level": 3,
+          "locator_exact": true
+        }
+      ],
+      "tradition_contexts": [
+        {
+          "tradition": "General"
+        }
+      ]
+    },
+    {
+      "id": "assertion:munasabah_18_59_to_18_60",
+      "subject_id": "quran:18:60",
+      "predicate": "STRUCTURALLY_COHERENT_WITH",
+      "object_id": "quran:18:59",
+      "evidence_type": "STRUCTURAL_MUNASABAH",
+      "derivation_method": "SCHOLARLY_ATTESTATION",
+      "verification_status": "PROPOSED",
+      "dispute_status": "UNDISPUTED",
+      "lifecycle": "ACTIVE",
+      "lead": true,
+      "attestation_tier": "B",
+      "evidence": [
+        {
+          "manifestation_id": "manifestation:nazm_al_durar_biqai:dar_kutub_ilmiyyah:1995",
+          "volume": 4,
+          "page": 492,
+          "passage_text_ar": "لَمَّا ذَكَرَ سُبْحَانَهُ إِهْلَاكَ الْقُرَى الظَّالِمَةِ وَجَعْلَ مَوْعِدٍ لِمَهْلِكِهِمْ، أَعْقَبَهُ بِذِكْرِ قِصَّةِ مُوسَى فِي طَلَبِ الْعِلْمِ تَحْذِيرًا مِنَ الْعُجْبِ",
+          "precision_level": 3,
+          "locator_exact": true
+        }
+      ],
+      "tradition_contexts": [
+        {
+          "tradition": "Sunni"
+        }
+      ]
+    }
+  ]
+}

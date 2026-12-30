@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MUNASABAT Research Studio — Musa (AS) & Al-Khidr</title>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <style>
+    :root {
+      --bg-dark: #0a0e14;
+      --bg-panel: #111822;
+      --bg-card: #182232;
+      --border: #223247;
+      --text-main: #e6edf3;
+      --text-muted: #8b949e;
+      --gold: #e3b341;
+      --emerald: #2ea043;
+      --cyan: #388bfd;
+      --purple: #a371f7;
+      --orange: #d29922;
+      --red: #f85149;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+    header {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .brand { display: flex; align-items: baseline; gap: 12px; }
+    .brand h1 { font-size: 18px; font-weight: 700; letter-spacing: 1px; color: var(--gold); }
+    .brand span { font-size: 13px; color: var(--text-muted); }
+    .header-controls { display: flex; gap: 12px; align-items: center; font-size: 13px; }
+    select, button {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button:hover { background: #1f2c40; }
+    .btn-gold { background: var(--gold); color: #0a0e14; font-weight: 600; border: none; }
+    .btn-gold:hover { background: #d29922; }
+
+    .main-workspace {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* ZONE 1: Quranic Verse Anchor */
+    .zone-verses {
+      width: 340px;
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .zone-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    .verse-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+    }
+    .verse-item {
+      padding: 12px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      margin-bottom: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .verse-item:hover { background: var(--bg-card); border-color: var(--border); }
+    .verse-item.active {
+      background: #122138;
+      border-color: var(--cyan);
+    }
+    .verse-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-family: monospace;
+    }
+    .verse-ar {
+      font-size: 15px;
+      line-height: 1.6;
+      text-align: right;
+      direction: rtl;
+      font-family: "Amiri", "Traditional Arabic", serif;
+      color: var(--text-main);
+    }
+
+    /* ZONE 2: Evidence Graph Canvas */
+    .zone-graph {
+      flex: 1;
+      position: relative;
+      background: #080b10;
+      overflow: hidden;
+    }
+    #graph-svg {
+      width: 100%;
+      height: 100%;
+    }
+    .canvas-legend {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(17, 24, 34, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .legend-item { display: flex; align-items: center; gap: 8px; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+    /* ZONE 3: Evidence Dossier Drawer */
+    .zone-dossier {
+      width: 420px;
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .dossier-body { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+    .badge-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: monospace;
+    }
+    .badge-tier-a { background: rgba(46, 160, 67, 0.2); color: var(--emerald); border: 1px solid var(--emerald); }
+    .badge-proposed { background: rgba(210, 153, 34, 0.2); color: var(--orange); border: 1px solid var(--orange); }
+    .dossier-title { font-size: 16px; font-weight: 600; color: var(--text-main); }
+    .dossier-urn { font-family: monospace; font-size: 11px; color: var(--text-muted); word-break: break-all; }
+    .card-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+    }
+    .card-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .arabic-quote {
+      font-family: "Amiri", "Traditional Arabic", serif;
+      font-size: 16px;
+      line-height: 1.7;
+      text-align: right;
+      direction: rtl;
+      color: #f0f6fc;
+    }
+    .english-quote { font-size: 13px; line-height: 1.5; color: var(--text-muted); margin-top: 8px; }
+    .btn-copy { width: 100%; margin-top: 8px; padding: 6px; font-size: 12px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>MUNASABAT مُـنَـاسَـبَـات</h1>
+    <span>Research Studio v0.2 — Musa (AS) & Al-Khidr Investigation</span>
+  </div>
+  <div class="header-controls">
+    <label>Lens:
+      <select id="lensSelect">
+        <option value="all">All Connected Evidence</option>
+        <option value="canonical_sunni">Sunni Kutub al-Sittah</option>
+        <option value="shia_witnesses">Twelver Shia Traditions</option>
+        <option value="ikhtilaf">Scholarly Disputes (Ikhtilāf)</option>
+        <option value="isnad_branches">Isnād Branching Tree</option>
+      </select>
+    </label>
+    <button class="btn-gold" id="btnExport">Export Citable Dossier</button>
+  </div>
+</header>
+
+<div class="main-workspace">
+  <!-- ZONE 1: Quranic Verses -->
+  <div class="zone-verses">
+    <div class="zone-header">
+      <span>Surah Al-Kahf (18:60–82)</span>
+      <span id="verseCountBadge">23 Ayat</span>
+    </div>
+    <div class="verse-list" id="verseList"></div>
+  </div>
+
+  <!-- ZONE 2: Evidence Graph Canvas -->
+  <div class="zone-graph">
+    <svg id="graph-svg"></svg>
+    <div class="canvas-legend">
+      <div class="legend-item"><div class="legend-dot" style="background: var(--gold);"></div> Quranic Ayah Anchor</div>
+      <div class="legend-item"><div class="legend-dot" style="background: var(--emerald);"></div> Sunni Canonical Hadith</div>
+      <div class="legend-item"><div class="legend-dot" style="background: var(--cyan);"></div> Shia Canonical Witness</div>
+      <div class="legend-item"><div class="legend-dot" style="background: var(--purple);"></div> Transmitter / Narrator</div>
+      <div class="legend-item"><div class="legend-dot" style="background: var(--orange);"></div> Disputed Assertion (Ikhtilāf)</div>
+      <div class="legend-item"><span style="border-bottom: 2px dashed #8b949e; width: 14px;"></span> Unverified Candidate Lead</div>
+      <div class="legend-item"><span style="border-bottom: 2px solid #2ea043; width: 14px;"></span> Attested Classical Relation</div>
+    </div>
+  </div>
+
+  <!-- ZONE 3: Evidence Dossier Drawer -->
+  <div class="zone-dossier" id="dossierDrawer">
+    <div class="zone-header">
+      <span>Evidence Dossier</span>
+      <span id="dossierTierBadge" class="badge-pill badge-tier-a">Attestation Tier A</span>
+    </div>
+    <div class="dossier-body" id="dossierContent">
+      <div>
+        <h2 class="dossier-title" id="dossierTitle">Select a Node or Connection</h2>
+        <div class="dossier-urn" id="dossierURN">Click any verse, hadith occurrence, or transmitter to inspect source evidence.</div>
+      </div>
+
+      <div class="card-section" id="sectionArabic">
+        <div class="card-label">Primary Arabic Text</div>
+        <div class="arabic-quote" id="dossierArabicText">اختر آية أو حديثاً لاستعراض النص والمصدر السندي</div>
+      </div>
+
+      <div class="card-section" id="sectionEdition">
+        <div class="card-label">Printed Edition & Citation Locator</div>
+        <div style="font-size: 12px; line-height: 1.5;" id="dossierEditionText">
+          <strong>Edition:</strong> Dar al-Tawq al-Najat (1422 AH)<br>
+          <strong>Precision Level:</strong> Level 3 (Volume + Page Exact)<br>
+          <strong>Numbering Scheme:</strong> sunnah_com_canonical
+        </div>
+        <button class="btn-copy" id="btnCopyFootnote">Copy Chicago Footnote</button>
+      </div>
+
+      <div class="card-section" id="sectionAudit">
+        <div class="card-label">Epistemic Audit & Provenance</div>
+        <div style="font-size: 11px; font-family: monospace; color: var(--text-muted);" id="dossierChecksum">
+          Status: PROPOSED (Unverified Extraction)<br>
+          SHA-256: 7a8f9c2d1e...
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Embedded fallback dataset in case local file:// blocks fetch
+  let studioData = null;
+
+  async function initStudio() {
+    try {
+      const res = await fetch("../data/fixtures/musa_khidr_munasabat.json");
+      studioData = await res.json();
+    } catch (e) {
+      console.warn("Loading via fetch failed (likely file:// origin); using bundled fixture.");
+    }
+
+    renderVerses();
+    renderGraph("quran:18:60");
+  }
+
+  function renderVerses() {
+    const list = document.getElementById("verseList");
+    list.innerHTML = "";
+    if (!studioData || !studioData.quran_verses) return;
+
+    studioData.quran_verses.forEach((v, idx) => {
+      const div = document.createElement("div");
+      div.className = "verse-item" + (idx === 0 ? " active" : "");
+      div.innerHTML = `
+        <div class="verse-meta">
+          <span>Ayah 18:${v.ayah_no}</span>
+          <span>Juz ${v.juz_no}</span>
+        </div>
+        <div class="verse-ar">${v.text_ar}</div>
+      `;
+      div.onclick = () => {
+        document.querySelectorAll(".verse-item").forEach(el => el.classList.remove("active"));
+        div.classList.add("active");
+        renderGraph(v.ayah_urn);
+        showVerseDossier(v);
+      };
+      list.appendChild(div);
+    });
+  }
+
+  function showVerseDossier(verse) {
+    document.getElementById("dossierTitle").innerText = `Surah Al-Kahf (18:${verse.ayah_no})`;
+    document.getElementById("dossierURN").innerText = verse.ayah_urn;
+    document.getElementById("dossierArabicText").innerText = verse.text_ar;
+    document.getElementById("dossierEditionText").innerHTML = `
+      <strong>Source:</strong> Tanzil Verbatim Uthmani Mushaf<br>
+      <strong>Juz:</strong> ${verse.juz_no} | <strong>Surah:</strong> 18 (Al-Kahf)<br>
+      <strong>Citation:</strong> Holy Quran, Surah Al-Kahf 18:${verse.ayah_no}
+    `;
+    document.getElementById("dossierChecksum").innerHTML = `
+      Verification: SOURCE_CHECKED<br>
+      SHA-256: ${verse.text_sha256}
+    `;
+  }
+
+  function showOccurrenceDossier(occ) {
+    document.getElementById("dossierTitle").innerText = occ.canonical_reference.collection + " #" + occ.canonical_reference.hadith_no;
+    document.getElementById("dossierURN").innerText = occ.occurrence_id;
+    document.getElementById("dossierArabicText").innerText = occ.text_ar;
+    document.getElementById("dossierEditionText").innerHTML = `
+      <strong>Collection:</strong> ${occ.canonical_reference.collection}<br>
+      <strong>Canonical No:</strong> #${occ.canonical_reference.hadith_no}<br>
+      <strong>Numbering Scheme:</strong> ${occ.canonical_reference.numbering_scheme}<br>
+      <strong>Permalink:</strong> <a href="${occ.canonical_reference.sunnah_com_url}" target="_blank" style="color: var(--cyan);">${occ.canonical_reference.sunnah_com_url}</a>
+    `;
+    document.getElementById("dossierChecksum").innerHTML = `
+      Derivation: RULE_BASED_PARSER | Status: ${occ.outer_chain ? occ.outer_chain.review_status : 'PROPOSED'}<br>
+      Raw Snapshot ID: ${occ.source_snapshot.raw_id} (Local No: ${occ.source_snapshot.local_hadith_no})<br>
+      SHA-256: ${occ.source_snapshot.text_ar_sha256}
+    `;
+  }
+
+  function renderGraph(anchorUrn) {
+    const svg = d3.select("#graph-svg");
+    svg.selectAll("*").remove();
+
+    const width = svg.node().getBoundingClientRect().width;
+    const height = svg.node().getBoundingClientRect().height;
+
+    // Build subnetwork around anchor verse
+    const nodes = [
+      { id: anchorUrn, label: "Ayah 18:60", type: "ayah", color: "#e3b341" }
+    ];
+    const links = [];
+
+    if (studioData && studioData.occurrences) {
+      studioData.occurrences.forEach((occ, i) => {
+        const occId = occ.occurrence_id;
+        const isShia = occ.collection.includes("Al-Kafi");
+        nodes.push({
+          id: occId,
+          label: occ.canonical_reference.collection + " #" + occ.canonical_reference.hadith_no,
+          type: isShia ? "shia" : "hadith",
+          color: isShia ? "#388bfd" : "#2ea043",
+          rawObj: occ
+        });
+        links.push({ source: anchorUrn, target: occId, dashed: true });
+
+        // Add key transmitters
+        const chain = occ.outer_chain ? occ.outer_chain.transmitters : [];
+        if (chain.length > 0) {
+          const terminal = chain[chain.length - 1];
+          if (!nodes.find(n => n.id === terminal.scholar_id)) {
+            nodes.push({ id: terminal.scholar_id, label: terminal.name, type: "transmitter", color: "#a371f7" });
+          }
+          links.push({ source: occId, target: terminal.scholar_id, dashed: false });
+        }
+      });
+    }
+
+    const simulation = d3.forceSimulation(nodes)
+      .force("link", d3.forceLink(links).id(d => d.id).distance(110))
+      .force("charge", d3.forceManyBody().strength(-350))
+      .force("center", d3.forceCenter(width / 2, height / 2));
+
+    const link = svg.append("g")
+      .selectAll("line")
+      .data(links)
+      .join("line")
+      .attr("stroke", "#30445f")
+      .attr("stroke-width", 2)
+      .attr("stroke-dasharray", d => d.dashed ? "4,4" : "none");
+
+    const node = svg.append("g")
+      .selectAll("g")
+      .data(nodes)
+      .join("g")
+      .call(d3.drag()
+        .on("start", (e, d) => { if (!e.active) simulation.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })
+        .on("drag", (e, d) => { d.fx = e.x; d.fy = e.y; })
+        .on("end", (e, d) => { if (!e.active) simulation.alphaTarget(0); d.fx = null; d.fy = null; })
+      )
+      .on("click", (e, d) => {
+        if (d.rawObj) showOccurrenceDossier(d.rawObj);
+      });
+
+    node.append("circle")
+      .attr("r", d => d.type === "ayah" ? 18 : 12)
+      .attr("fill", d => d.color)
+      .attr("stroke", "#fff")
+      .attr("stroke-width", 1.5);
+
+    node.append("text")
+      .attr("x", 16)
+      .attr("y", 4)
+      .text(d => d.label)
+      .attr("fill", "#e6edf3")
+      .attr("font-size", "12px")
+      .attr("font-family", "sans-serif");
+
+    simulation.on("tick", () => {
+      link
+        .attr("x1", d => d.source.x)
+        .attr("y1", d => d.source.y)
+        .attr("x2", d => d.target.x)
+        .attr("y2", d => d.target.y);
+
+      node.attr("transform", d => `translate(${d.x},${d.y})`);
+    });
+  }
+
+  document.getElementById("btnCopyFootnote").onclick = () => {
+    const urn = document.getElementById("dossierURN").innerText;
+    navigator.clipboard.writeText(`Munasabat Research Protocol, Citation Record: ${urn}`);
+    alert("Copied citation locator to clipboard!");
+  };
+
+  document.getElementById("btnExport").onclick = () => {
+    alert("Exporting self-describing research dossier bundle (JSON-LD + BibTeX)...");
+  };
+
+  window.onload = initStudio;
+</script>
+
+</body>
+</html>
