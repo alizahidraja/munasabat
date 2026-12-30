@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MUNASABAT Research Studio — Musa (AS) & Al-Khidr (18:60–82)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://d3js.org/d3.v7.min.js"></script>
   <style>
     :root {
@@ -14,11 +17,14 @@
       --text-main: #e6edf3;
       --text-muted: #8b949e;
       --gold: #e3b341;
+      --gold-light: #fbebd2;
       --emerald: #2ea043;
       --cyan: #388bfd;
       --purple: #a371f7;
       --orange: #d29922;
       --teal: #1f6feb;
+      --ar-verse-size: 21px;
+      --ar-dossier-size: 19px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -43,6 +49,18 @@
     .brand h1 { font-size: 18px; font-weight: 700; letter-spacing: 1px; color: var(--gold); }
     .brand span { font-size: 13px; color: var(--text-muted); }
     .header-controls { display: flex; gap: 12px; align-items: center; font-size: 13px; }
+    .font-controls {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 6px;
+    }
+    .font-controls span { font-size: 11px; color: var(--text-muted); font-weight: 600; margin-right: 4px; }
+    .btn-font { padding: 2px 8px !important; font-size: 12px !important; border: none !important; background: transparent !important; }
+    .btn-font:hover { background: #223247 !important; border-radius: 4px; }
     select, input, button {
       background: var(--bg-card);
       color: var(--text-main);
@@ -92,11 +110,11 @@
       padding: 8px 12px;
     }
     .verse-item {
-      padding: 12px;
-      border-radius: 6px;
+      padding: 14px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg-card);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -104,14 +122,14 @@
     .verse-item.active {
       background: #122138;
       border-color: var(--gold);
-      box-shadow: 0 0 12px rgba(227, 179, 65, 0.15);
+      box-shadow: 0 0 14px rgba(227, 179, 65, 0.18);
     }
     .verse-meta {
       display: flex;
       justify-content: space-between;
       font-size: 11px;
       color: var(--gold);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       font-weight: 600;
       font-family: monospace;
     }
@@ -119,15 +137,20 @@
       font-size: 13px;
       line-height: 1.5;
       color: var(--text-main);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .verse-ar {
-      font-size: 14px;
-      line-height: 1.6;
+      font-size: var(--ar-verse-size, 21px);
+      line-height: 2.1;
       text-align: right;
       direction: rtl;
-      font-family: "Amiri", "Traditional Arabic", serif;
-      color: var(--text-muted);
+      font-family: "Amiri Quran", "Amiri", "Noto Naskh Arabic", serif;
+      color: var(--gold-light);
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(227, 179, 65, 0.2);
+      letter-spacing: 0.2px;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
     }
 
     /* ZONE 2: Evidence Graph Canvas */
@@ -187,7 +210,7 @@
 
     /* ZONE 3: Evidence Dossier Drawer */
     .zone-dossier {
-      width: 440px;
+      width: 450px;
       background: var(--bg-panel);
       border-left: 1px solid var(--border);
       display: flex;
@@ -214,28 +237,32 @@
     .card-section {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 12px;
+      border-radius: 8px;
+      padding: 14px;
     }
     .card-label {
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
       color: var(--gold);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       font-weight: 600;
     }
     .english-quote { font-size: 13px; line-height: 1.6; color: var(--text-main); }
     .arabic-quote {
-      font-family: "Amiri", "Traditional Arabic", serif;
-      font-size: 14px;
-      line-height: 1.7;
+      font-family: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+      font-size: var(--ar-dossier-size, 19px);
+      line-height: 2.1;
       text-align: right;
       direction: rtl;
-      color: var(--text-muted);
-      margin-top: 8px;
-      border-top: 1px solid rgba(255,255,255,0.06);
-      padding-top: 8px;
+      color: #f0f6fc;
+      background: rgba(10, 14, 20, 0.75);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--gold);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-top: 10px;
+      letter-spacing: 0.3px;
     }
     .btn-copy { width: 100%; margin-top: 8px; padding: 6px; font-size: 12px; }
     .toast-msg {
@@ -262,6 +289,11 @@
     <span>Research Studio v0.2.2 — Musa (AS) & Al-Khidr Multi-Tradition Network</span>
   </div>
   <div class="header-controls">
+    <div class="font-controls">
+      <span>Arabic:</span>
+      <button class="btn-font" id="btnFontDown" title="Smaller Arabic Font">A-</button>
+      <button class="btn-font" id="btnFontUp" title="Larger Arabic Font">A+</button>
+    </div>
     <label>Lens:
       <select id="lensSelect">
         <option value="all">All Connected Traditions (Complete Constellation)</option>
@@ -1920,6 +1952,7 @@
   let currentZoomTransform = d3.zoomIdentity;
   let zoomBehavior = null;
   let svgSelection = null;
+  let currentArSize = 21;
 
   async function initStudio() {
     try {
@@ -1940,6 +1973,22 @@
 
     document.getElementById("lensSelect").onchange = () => renderGraph(activeAyahUrn);
     document.getElementById("verseSearch").oninput = (e) => filterVerses(e.target.value);
+
+    // Font size controls
+    document.getElementById("btnFontUp").onclick = () => {
+      if (currentArSize < 34) {
+        currentArSize += 2;
+        document.documentElement.style.setProperty("--ar-verse-size", currentArSize + "px");
+        document.documentElement.style.setProperty("--ar-dossier-size", (currentArSize - 2) + "px");
+      }
+    };
+    document.getElementById("btnFontDown").onclick = () => {
+      if (currentArSize > 15) {
+        currentArSize -= 2;
+        document.documentElement.style.setProperty("--ar-verse-size", currentArSize + "px");
+        document.documentElement.style.setProperty("--ar-dossier-size", (currentArSize - 2) + "px");
+      }
+    };
 
     // Zoom buttons
     document.getElementById("btnZoomIn").onclick = () => {
@@ -2122,7 +2171,6 @@
     ];
     const links = [];
 
-    // For Ayah 18:60 (or narrative root), include the complete constellation of all 12 occurrences
     const isAnchorStoryRoot = (ayahNo === "60" || ayahNo === "82");
 
     if (studioData && studioData.occurrences) {
@@ -2142,7 +2190,6 @@
         if (isShia) { nodeColor = "#388bfd"; nodeType = "shia"; }
         if (isIbadi) { nodeColor = "#d29922"; nodeType = "ibadi"; }
 
-        // In Ayah 18:60, show the full constellation
         if (isAnchorStoryRoot || occId.includes("4725")) {
           nodes.push({
             id: occId,
@@ -2155,7 +2202,6 @@
 
           links.push({ source: anchorUrn, target: occId, dashed: true, rel: "EXPLAINS_BACKGROUND" });
 
-          // Add transmitters
           if (lens !== "ikhtilaf") {
             if (occ.outer_chain && occ.outer_chain.transmitters) {
               let prevNode = occId;
@@ -2181,7 +2227,6 @@
               });
             }
 
-            // Add embedded reporter (Ubayy ibn Ka'b)
             if (occ.embedded_report && occ.embedded_report.has_embedded_report) {
               const repId = occ.embedded_report.reported_by;
               if (!nodes.find(n => n.id === repId)) {
@@ -2194,7 +2239,6 @@
       });
     }
 
-    // Render assertions (DISPUTES, STRUCTURAL_MUNASABAH, VARIANT_OF)
     if (studioData && studioData.assertions) {
       studioData.assertions.forEach((a) => {
         if (a.predicate === "DISPUTES" && (lens === "all" || lens === "ikhtilaf")) {
@@ -2224,7 +2268,6 @@
       });
     }
 
-    // Add D3 Zoom container
     const gContainer = svg.append("g");
     zoomBehavior = d3.zoom().scaleExtent([0.25, 3.0]).on("zoom", (e) => {
       currentZoomTransform = e.transform;
@@ -2234,9 +2277,9 @@
 
     const simulation = d3.forceSimulation(nodes)
       .force("link", d3.forceLink(links).id(d => d.id).distance(d => d.dashed ? 140 : 85))
-      .force("charge", d3.forceManyBody().strength(-300))
+      .force("charge", d3.forceManyBody().strength(-320))
       .force("center", d3.forceCenter(width / 2, height / 2))
-      .force("collision", d3.forceCollide().radius(30));
+      .force("collision", d3.forceCollide().radius(32));
 
     const link = gContainer.append("g")
       .selectAll("line")
@@ -2266,10 +2309,10 @@
       });
 
     node.append("circle")
-      .attr("r", d => d.type === "ayah" ? 20 : (d.type === "dispute" ? 15 : 11))
+      .attr("r", d => d.type === "ayah" ? 22 : (d.type === "dispute" ? 15 : 11))
       .attr("fill", d => d.color)
       .attr("stroke", "#ffffff")
-      .attr("stroke-width", 1.8)
+      .attr("stroke-width", 2)
       .style("cursor", "pointer");
 
     node.append("text")
