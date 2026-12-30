@@ -1,0 +1,26 @@
+[
+  {
+    "tradition": "Ibadi",
+    "source_id": "source:canonical:musnad_al_rabi:maktabat_al_istiqamah:1985",
+    "source_name": "Musnad al-Rabi' ibn Habib (Al-Jami' al-Sahih)",
+    "chapter_ar": "باب في طلب العلم والتواضع فيه",
+    "text_ar": "رَوَى أَبُو عُبَيْدَةَ مُسْلِمُ بْنُ أَبِي كَرِيمَةَ، عَنْ جَابِرِ بْنِ زَيْدٍ الأَزْدِيِّ، عَنِ ابْنِ عَبَّاسٍ، أَنَّ مُوسَى كَلِيمَ اللَّهِ لَمَّا ظَنَّ أَنَّهُ لَيْسَ فِي الأَرْضِ أَعْلَمُ مِنْهُ، أَمَرَهُ اللَّهُ بِالرَّحِيلِ إِلَى مَجْمَعِ الْبَحْرَيْنِ لِلتَّعَلُّمِ مِنَ الْعَبْدِ الصَّالِحِ زَجْرًا عَنِ الْعُجْبِ.",
+    "text_en": "Abu Ubaydah Muslim ibn Abi Karimah narrated from Jabir ibn Zayd al-Azdi from Ibn Abbas that when Moses, the interlocutor of Allah, thought that none on earth had more knowledge than him, Allah commanded him to journey to the junction of the two seas to learn from the righteous servant, as a warning against self-admiration.",
+    "primary_outer_chain": [
+      "scholar:rawi:al_rabi_ibn_habib",
+      "scholar:rawi:abu_ubaydah_muslim_ibn_abi_karimah",
+      "scholar:rawi:jabir_ibn_zayd",
+      "scholar:rawi:17"
+    ],
+    "text_ar_sha256": "3dddb42b978d60bfad77c45b51d6fba281aebbaaaf0f0807c36530610d5e1cc7"
+  },
+  {
+    "tradition": "Ismaili",
+    "source_id": "source:canonical:daaim_al_islam:dar_al_maarif:1963",
+    "source_name": "Da'a'im al-Islam (Al-Qadi al-Nu'man, d. 363 AH)",
+    "chapter_ar": "كتاب التأويل الباطني لقصة موسى والخضر",
+    "text_ar": "قَالَ الْقَاضِي النُّعْمَانُ: مَثَلُ مُوسَى فِي الْقِصَّةِ مَثَلُ النَّاطِقِ صَاحِبِ الشَّرِيعَةِ الظَّاهِرَةِ، وَمَثَلُ الْخَضِرِ مَثَلُ الأَسَاسِ أَوْ صَاحِبِ التَّأْوِيلِ الْبَاطِنِ، فَكَانَتِ السَّفِينَةُ وَالْغُلَامُ وَالْجِدَارُ أَمْثَالاً مَضْرُوبَةً لِانْتِقَالِ السَّالِكِ مِنَ الظَّاهِرِ إِلَى الْحَقِيقَةِ.",
+    "text_en": "Al-Qadi al-Nu'man said: In the inner interpretation, Moses represents the Natiq (the proclaimer of outward law), while al-Khidr represents the Asas (the holder of inner, esoteric meaning); the ship, the boy, and the wall were living symbols for the seeker transitioning from exoteric form to esoteric truth.",
+    "text_ar_sha256": "d850390626e55969a90c0751654a6ece3c4219d4112f37464ab0b11eca682acd"
+  }
+]

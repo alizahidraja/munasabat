@@ -150,6 +150,50 @@
       "commercial_use": "ALLOWED_CITATION",
       "attribution_required": true,
       "attribution_statement": "Beirut: Mu'assasat al-A'lami lil-Matbu'at, 1991."
+    },
+    {
+      "source_id": "manifestation:sunan_abi_dawud:dar_risalah:2009",
+      "source_name": "Sunan Abi Dawud (Dar al-Risalah al-Alamiyyah Edition)",
+      "version": "2009",
+      "format": "print_edition_citation",
+      "license": "PUBLIC_DOMAIN_ARABIC_HERITAGE",
+      "redistribution": "ALLOWED_CITATION",
+      "commercial_use": "ALLOWED_CITATION",
+      "attribution_required": true,
+      "attribution_statement": "Ed. Shu'ayb al-Arna'ut et al., 7 volumes. Damascus: Dar al-Risalah al-Alamiyyah, 2009."
+    },
+    {
+      "source_id": "manifestation:musnad_al_rabi:maktabat_al_istiqamah:1985",
+      "source_name": "Musnad al-Rabi' ibn Habib (Al-Jami' al-Sahih - Ibadi)",
+      "version": "1985",
+      "format": "print_edition_citation",
+      "license": "PUBLIC_DOMAIN_ARABIC_HERITAGE",
+      "redistribution": "ALLOWED_CITATION",
+      "commercial_use": "ALLOWED_CITATION",
+      "attribution_required": true,
+      "attribution_statement": "Muscat: Maktabat al-Istiqamah, 1985."
+    },
+    {
+      "source_id": "manifestation:daaim_al_islam:dar_al_maarif:1963",
+      "source_name": "Da'a'im al-Islam (Al-Qadi al-Nu'man - Ismaili)",
+      "version": "1963",
+      "format": "print_edition_citation",
+      "license": "PUBLIC_DOMAIN_ARABIC_HERITAGE",
+      "redistribution": "ALLOWED_CITATION",
+      "commercial_use": "ALLOWED_CITATION",
+      "attribution_required": true,
+      "attribution_statement": "Ed. Asaf A. A. Fyzee, 2 volumes. Cairo: Dar al-Ma'arif, 1963."
+    },
+    {
+      "source_id": "manifestation:lataif_al_isharat_qushayri:al_hayah_al_misriyyah:1981",
+      "source_name": "Lata'if al-Isharat (Abu al-Qasim al-Qushayri - Sufi Exegesis)",
+      "version": "1981",
+      "format": "print_edition_citation",
+      "license": "PUBLIC_DOMAIN_ARABIC_HERITAGE",
+      "redistribution": "ALLOWED_CITATION",
+      "commercial_use": "ALLOWED_CITATION",
+      "attribution_required": true,
+      "attribution_statement": "Ed. Dr. Ibrahim Basyuni, 3 volumes. Cairo: Al-Hay'ah al-Misriyyah al-Ammah lil-Kitab, 1981."
     }
   ]
 }

@@ -1,0 +1,37 @@
+[
+  {
+    "source_id": "source:canonical:al_kafi:dar_al_hadith:2008",
+    "volume": 2,
+    "book": 1,
+    "chapter": 30,
+    "hadith_no": 6,
+    "collection": "Al-Kafi (Al-Kulayni)",
+    "chapter_ar": "كتاب الإيمان والكفر / باب حق المسلم على أخيه",
+    "text_ar": "عِدَّةٌ مِنْ أَصْحَابِنَا عَنْ أَحْمَدَ بْنِ مُحَمَّدِ بْنِ خَالِدٍ عَنْ أَحْمَدَ بْنِ مُحَمَّدِ بْنِ أَبِي نَصْرٍ عَنْ صَفْوَانَ الْجَمَّالِ قَالَ: سَأَلْتُ أَبَا عَبْدِ اللَّهِ (عَلَيْهِ السَّلام) عَنْ قَوْلِ اللَّهِ عَزَّ وَجَلَّ: {وَكَانَ تَحْتَهُ كَنْزٌ لَهُمَا وَكَانَ أَبُوهُمَا صَالِحًا} قَالَ: أَمَا إِنَّهُ مَا كَانَ ذَهَبًا وَلا فِضَّةً وَإِنَّمَا كَانَ أَرْبَعَ كَلِمَاتٍ: لا إِلَهَ إِلا أَنَا، مَنْ أَيْقَنَ بِالْمَوْتِ لَمْ يَضْحَكْ سِنُّهُ، وَمَنْ أَيْقَنَ بِالْحِسَابِ لَمْ يَفْرَحْ قَلْبُهُ، وَمَنْ أَيْقَنَ بِالْقَدَرِ لَمْ يَخْشَ إِلا اللَّهَ.",
+    "text_en": "A group of our companions from Ahmad ibn Muhammad ibn Khalid from Ahmad ibn Muhammad ibn Abi Nasr from Safwan al-Jammal who said: I asked Abu Abdillah (AS) about the words of Allah: 'And beneath it was a treasure for them, and their father had been righteous' (18:82): He said: 'It was neither gold nor silver, but four sentences: None has the right to be worshipped except Me; whoever is certain of death, his tooth does not laugh; whoever is certain of the Reckoning, his heart does not rejoice; and whoever is certain of Destiny, he fears none except Allah.'",
+    "primary_outer_chain": [
+      "scholar:rawi:iddah_min_ashabina",
+      "scholar:rawi:ahmad_ibn_muhammad_al_barqi",
+      "scholar:rawi:al_bazanti",
+      "scholar:rawi:safwan_al_jammal",
+      "scholar:rawi:imam_jafar_al_sadiq"
+    ],
+    "thaqalayn_url": "https://thaqalayn.net/hadith/2/1/30/6",
+    "text_ar_sha256": "cf4e421ae86ee2eca9fcaa95a5e5d568a78bd55965198bc9e0a3701aed0acff2"
+  },
+  {
+    "source_id": "source:canonical:tafsir_al_ayyashi:muassasat_al_almi:1991",
+    "volume": 2,
+    "chapter": 28,
+    "hadith_no": 43,
+    "collection": "Tafsir al-Ayyashi",
+    "chapter_ar": "تفسير سورة الكهف / قصة موسى والخضر عليهما السلام",
+    "text_ar": "عَنْ هِشَامِ بْنِ سَالِمٍ عَنْ أَبِي عَبْدِ اللَّهِ عَلَيْهِ السَّلَامُ فِي قَوْلِ مُوسَى لِلْخَضِرِ: {هَلْ أَتَّبِعُكَ عَلَىٰ أَن تُعَلِّمَنِ مِمَّا عُلِّمْتَ رُشْدًا} قَالَ: كَانَ مُوسَى أَعْلَمَ مِنَ الْخَضِرِ، وَلَكِنَّ الْخَضِرَ خُصَّ بِعِلْمٍ لَمْ يُعْلَمْهُ مُوسَى.",
+    "text_en": "From Hisham ibn Salim from Abu Abdillah (AS) regarding Moses's question to al-Khidr: 'May I follow you so that you teach me from that which you have been taught of sound guidance?' (18:66): He said: 'Moses had more knowledge than al-Khidr in legislative revelation, but al-Khidr was endowed with a specific knowledge that Moses had not been taught.'",
+    "primary_outer_chain": [
+      "scholar:rawi:hisham_ibn_salim",
+      "scholar:rawi:imam_jafar_al_sadiq"
+    ],
+    "text_ar_sha256": "1e7621237359cbcf6c50d608a390721bcd2dacfc18360a98f5d0ab6681d0f306"
+  }
+]

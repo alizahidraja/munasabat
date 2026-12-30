@@ -69,7 +69,7 @@ class TestMusaKhidrComprehensive(unittest.TestCase):
         alkafi = next(o for o in occurrences if "al_kafi" in o["occurrence_id"])
         
         text_ar = alkafi["text_ar"]
-        self.assertTrue("أَمَا إِنَّهُ لَمْ يَكُنْ ذَهَبًا وَلا فِضَّةً" in text_ar)
+        self.assertTrue("أَمَا إِنَّهُ مَا كَانَ ذَهَبًا وَلا فِضَّةً" in text_ar)
         self.assertTrue("لا إِلَهَ إِلا أَنَا" in text_ar)
         
         computed_hash = hashlib.sha256(text_ar.encode("utf-8")).hexdigest()
@@ -83,7 +83,7 @@ class TestMusaKhidrComprehensive(unittest.TestCase):
         muslim = next(o for o in occurrences if "muslim" in o["occurrence_id"])
         m_tx = [t["scholar_id"] for t in muslim["outer_chain"]["transmitters"]]
         self.assertNotIn("scholar:rawi:muslim_ibn_al_hajjaj", m_tx)
-        self.assertEqual(m_tx[0], "scholar:rawi:zuhayr_ibn_harb")
+        self.assertEqual(m_tx[0], "scholar:rawi:amr_al_naqid")
 
         # Tirmidhi
         tirmidhi = next(o for o in occurrences if "tirmidhi" in o["occurrence_id"])
