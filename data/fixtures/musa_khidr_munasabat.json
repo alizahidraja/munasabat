@@ -1,7 +1,7 @@
 {
   "$schema": "../../schema/assertion.schema.json",
   "dataset_id": "dataset:curated:musa_khidr_reference:v0.2",
-  "generated_at": "2026-12-30T04:45:00Z",
+  "generated_at": "2026-12-30T05:00:00Z",
   "review_status": "PROPOSED",
   "lead": true,
   "quran_verses_count": 23,
@@ -539,7 +539,8 @@
         "reported_by": "scholar:rawi:39",
         "attributed_to": "scholar:prophet_muhammad",
         "is_outer_transmitter": false,
-        "narrative_context_ar": "حوار ابن عباس وسؤاله لأبي بن كعب رضي الله عنهما"
+        "narrative_context_ar": "رواية يعلى بن مسلم عن سعيد بن جبير عن ابن عباس متصلة بحديث أبي بن كعب رضي الله عنه",
+        "branch_association": "branch:yala_ibn_muslim"
       },
       "transmission_branches": [
         {
@@ -745,7 +746,7 @@
         "sunnah_com_url": "https://sunnah.com/muslim:2380a"
       },
       "reconciliation": {
-        "status": "PARTIAL_TEXT_MATCH",
+        "status": "INCIPIT_MATCH",
         "method": "CANONICAL_COLLECTION_TAKRHRIJ",
         "notes": "Parallel canonical witness to Bukhari #4725 in Sahih Muslim. Transmitted via Sa'id ibn Jubayr -> Ibn Abbas -> Ubayy ibn Ka'b."
       },
@@ -818,7 +819,7 @@
         "raw_id": "tirmidhi_3149",
         "raw_hadith_id": "3149",
         "local_hadith_no": "3149",
-        "text_ar_sha256": "c8246df2a49e8825681ae2c45bf7fa697ec52c0923c2fa2a3f7e6b779cb12a4f"
+        "text_ar_sha256": "b27f74261c457d872cbae650f43bd31bf0b9c6c8d0224e852f9ca531fd3cc459"
       },
       "canonical_reference": {
         "collection": "Jami' al-Tirmidhi",
@@ -827,12 +828,12 @@
         "sunnah_com_url": "https://sunnah.com/tirmidhi:3149"
       },
       "reconciliation": {
-        "status": "PARTIAL_TEXT_MATCH",
+        "status": "INCIPIT_MATCH",
         "method": "CANONICAL_COLLECTION_TAKRHRIJ",
-        "notes": "Graded Hasan Sahih Gharib by Imam al-Tirmidhi. Core chain: Sufyan -> Amr -> Sa'id -> Ibn Abbas -> Ubayy."
+        "notes": "Graded Hasan Sahih by Imam al-Tirmidhi. Canonical chain: Ibn Abi Umar -> Sufyan -> Amr -> Sa'id -> Ibn Abbas -> Ubayy."
       },
-      "text_ar": "حَدَّثَنَا مَحْمُودُ بْنُ غَيْلاَنَ، حَدَّثَنَا أَبُو دَاوُدَ الْحَفَرِيُّ، عَنْ سُفْيَانَ، عَنْ عَمْرِو بْنِ دِينَارٍ، عَنْ سَعِيدِ بْنِ جُبَيْرٍ، عَنِ ابْنِ عَبَّاسٍ، عَنْ أُبَىِّ بْنِ كَعْبٍ، عَنِ النَّبِيِّ صلى الله عليه وسلم...",
-      "text_en": "Mahmud bin Ghailan narrated that Abu Dawud Al-Hafari narrated from Sufyan, from Amr bin Dinar, from Sa'eed bin Jubair, from Ibn Abbas, from Ubayy bin Ka'b, that the Prophet said...",
+      "text_ar": "حَدَّثَنَا ابْنُ أَبِي عُمَرَ، حَدَّثَنَا سُفْيَانُ، عَنْ عَمْرِو بْنِ دِينَارٍ، عَنْ سَعِيدِ بْنِ جُبَيْرٍ، عَنِ ابْنِ عَبَّاسٍ، عَنْ أُبَىِّ بْنِ كَعْبٍ، عَنِ النَّبِيِّ صلى الله عليه وسلم...",
+      "text_en": "Ibn Abi Umar narrated that Sufyan narrated from Amr bin Dinar, from Sa'id bin Jubair, from Ibn Abbas, from Ubayy bin Ka'b, that the Prophet said...",
       "outer_chain": {
         "chain_role": "OUTER_COMPILER_CHAIN",
         "transmitters": [
@@ -844,18 +845,11 @@
             "death_year_ah": 279
           },
           {
-            "scholar_id": "scholar:rawi:mahmud_ibn_ghaylan",
-            "name": "محمود بن غيلان المروزي",
+            "scholar_id": "scholar:rawi:ibn_abi_umar",
+            "name": "ابن أبي عمر العدني محمد بن يحيى",
             "tabaqah": "10th generation",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": 239
-          },
-          {
-            "scholar_id": "scholar:rawi:abu_dawud_al_hafari",
-            "name": "أبو داود الحفري عمر بن سعد",
-            "tabaqah": "9th generation",
-            "reliability_grade": "UNASSIGNED",
-            "death_year_ah": 203
+            "death_year_ah": 243
           },
           {
             "scholar_id": "scholar:rawi:20005",
@@ -900,28 +894,28 @@
       }
     },
     {
-      "occurrence_id": "hadith:occurrence:al_kafi:canonical:vol1_p260",
+      "occurrence_id": "hadith:occurrence:al_kafi:canonical:vol2_p44_h6",
       "source_snapshot": {
         "file": "source:canonical:al_kafi:dar_al_hadith:2008",
-        "csv_row_number": 260,
-        "raw_id": "al_kafi_vol1_p260",
-        "raw_hadith_id": "260",
-        "local_hadith_no": "260",
-        "text_ar_sha256": "1bf8714cb20ec9871c631396a056012523cedc8430c4eeb8bb6fd3050d20ff49"
+        "csv_row_number": 446,
+        "raw_id": "al_kafi_vol2_p44_h6",
+        "raw_hadith_id": "al_kafi_2_1_30_6",
+        "local_hadith_no": "6",
+        "text_ar_sha256": "c01250f42bb682760b018b3e3d1f10cde822870529001799111c7a8ab3aba869"
       },
       "canonical_reference": {
         "collection": "Al-Kafi (Al-Kulayni)",
-        "hadith_no": 260,
+        "hadith_no": 6,
         "numbering_scheme": "sunnah_com_canonical",
-        "sunnah_com_url": "https://thaqalayn.net/hadith/1/4/32/1"
+        "sunnah_com_url": "https://thaqalayn.net/hadith/2/1/30/6"
       },
       "reconciliation": {
         "status": "FULL_TEXT_MATCH",
         "method": "CLASSICAL_COMPILATION_CITATION",
-        "notes": "Report from Abu Abdillah (Imam Ja'far al-Sadiq) on the comparative knowledge of Musa, Khidr, and the Ahl al-Bayt."
+        "notes": "Al-Kafi Vol. 2, Book 1, Ch. 30, Hadith 6. Safwan al-Jammal asking Imam al-Sadiq about Quran 18:82 regarding the treasure beneath the wall."
       },
-      "text_ar": "عَلِيُّ بْنُ إِبْرَاهِيمَ، عَنْ أَبِيهِ، عَنِ ابْنِ أَبِي عُمَيْرٍ، عَنِ ابْنِ أُذَيْنَةَ، عَنْ زُرَارَةَ، عَنْ أَبِي جَعْفَرٍ عَلَيْهِ السَّلاَمُ، أَوْ عَنْ أَبِي عَبْدِ اللَّهِ عَلَيْهِ السَّلاَمُ قَالَ: لَوْ كُنْتُ بَيْنَ مُوسَى وَالْخَضِرِ لَأَخْبَرْتُهُمَا أَنِّي أَعْلَمُ مِنْهُمَا...",
-      "text_en": "Ali ibn Ibrahim, from his father, from Ibn Abi Umayr, from Ibn Udhaynah, from Zurarah, from Abu Ja'far or Abu Abdillah (AS) who said: Had I been with Moses and al-Khidr I would have told them that I had more knowledge than both of them...",
+      "text_ar": "عِدَّةٌ مِنْ أَصْحَابِنَا، عَنْ أَحْمَدَ بْنِ مُحَمَّدِ بْنِ خَالِدٍ، عَنْ أَحْمَدَ بْنِ مُحَمَّدِ بْنِ أَبِي نَصْرٍ، عَنْ صَفْوَانَ الْجَمَّالِ، عَنْ أَبِي عَبْدِ اللَّهِ عَلَيْهِ السَّلاَمُ فِي قَوْلِ اللَّهِ عَزَّ وَجَلَّ: {وَكَانَ تَحْتَهُ كَنْزٌ لَهُمَا وَكَانَ أَبُوهُمَا صَالِحًا} قَالَ: أَمَا إِنَّهُ لَمْ يَكُنْ ذَهَبًا وَلاَ فِضَّةً، وَإِنَّمَا كَانَ لَوْحًا فِيهِ أَرْبَعَةُ أَسْطُرٍ...",
+      "text_en": "A group of our companions from Ahmad ibn Muhammad ibn Khalid from Ahmad ibn Muhammad ibn Abi Nasr from Safwan al-Jammal from Abu Abdillah (AS) regarding the words of Allah: 'And beneath it was a treasure for them, and their father had been righteous' (18:82): He said, 'It was neither gold nor silver, but a tablet inscribed with four lines...'",
       "outer_chain": {
         "chain_role": "OUTER_COMPILER_CHAIN",
         "transmitters": [
@@ -933,39 +927,25 @@
             "death_year_ah": 329
           },
           {
-            "scholar_id": "scholar:rawi:ali_ibn_ibrahim_al_qummi",
-            "name": "علي بن إبراهيم القمي",
+            "scholar_id": "scholar:rawi:ahmad_ibn_muhammad_al_barqi",
+            "name": "أحمد بن محمد بن خالد البرقي",
             "tabaqah": "Thiqah Imamiyyah",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": 307
+            "death_year_ah": 274
           },
           {
-            "scholar_id": "scholar:rawi:ibrahim_ibn_hashim",
-            "name": "إبراهيم بن هاشم القمي",
-            "tabaqah": "Kufan-Qom transmitter",
-            "reliability_grade": "UNASSIGNED",
-            "death_year_ah": 270
-          },
-          {
-            "scholar_id": "scholar:rawi:ibn_abi_umayr",
-            "name": "محمد بن أبي عمير",
+            "scholar_id": "scholar:rawi:al_bazanti",
+            "name": "أحمد بن محمد بن أبي نصر البزنطي",
             "tabaqah": "Ashab al-Ijma'",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": 217
+            "death_year_ah": 221
           },
           {
-            "scholar_id": "scholar:rawi:ibn_udhaynah",
-            "name": "عمر بن أذينة",
-            "tabaqah": "Companion of Imam al-Sadiq",
+            "scholar_id": "scholar:rawi:safwan_al_jammal",
+            "name": "صفوان بن مهران الجمال",
+            "tabaqah": "Thiqah",
             "reliability_grade": "UNASSIGNED",
-            "death_year_ah": 170
-          },
-          {
-            "scholar_id": "scholar:rawi:zurarah_ibn_ayan",
-            "name": "زرارة بن أعين الشيباني",
-            "tabaqah": "Ashab al-Ijma'",
-            "reliability_grade": "UNASSIGNED",
-            "death_year_ah": 150
+            "death_year_ah": 180
           },
           {
             "scholar_id": "scholar:rawi:imam_jafar_al_sadiq",
@@ -985,11 +965,11 @@
         "reported_by": "scholar:rawi:imam_jafar_al_sadiq",
         "attributed_to": "scholar:rawi:imam_jafar_al_sadiq",
         "is_outer_transmitter": false,
-        "narrative_context_ar": "حديث الإمام الصادق عليه السلام في كشف مراتب العلم"
+        "narrative_context_ar": "سؤال صفوان الجمال للإمام الصادق عليه السلام في تفسير كنز اليتيمين"
       }
     }
   ],
-  "assertions_count": 7,
+  "assertions_count": 8,
   "assertions": [
     {
       "id": "assertion:bukhari_4725_explains_18_60",
@@ -1081,6 +1061,38 @@
       ]
     },
     {
+      "id": "assertion:al_kafi_explains_18_82",
+      "subject_id": "hadith:occurrence:al_kafi:canonical:vol2_p44_h6",
+      "predicate": "EXPLAINS_BACKGROUND",
+      "object_id": "quran:18:82",
+      "evidence_type": "DIRECT_TEXTUAL",
+      "derivation_method": "MANUAL_CURATION",
+      "verification_status": "PROPOSED",
+      "dispute_status": "UNDISPUTED",
+      "lifecycle": "ACTIVE",
+      "lead": true,
+      "attestation_tier": "A",
+      "evidence": [
+        {
+          "manifestation_id": "manifestation:al_kafi:dar_al_hadith:2008",
+          "volume": 2,
+          "page": 44,
+          "hadith_no": 6,
+          "verse_range": "18:82",
+          "passage_text_ar": "فِي قَوْلِ اللَّهِ عَزَّ وَجَلَّ: {وَكَانَ تَحْتَهُ كَنْزٌ لَهُمَا وَكَانَ أَبُوهُمَا صَالِحًا} قَالَ: أَمَا إِنَّهُ لَمْ يَكُنْ ذَهَبًا وَلاَ فِضَّةً...",
+          "precision_level": 3,
+          "locator_exact": true,
+          "external_source_url": "https://thaqalayn.net/hadith/2/1/30/6"
+        }
+      ],
+      "tradition_contexts": [
+        {
+          "tradition": "Shia",
+          "school_of_jurisprudence": "Ja'fari"
+        }
+      ]
+    },
+    {
       "id": "assertion:khidr_status_prophet_qurtubi",
       "subject_id": "entity:person:al_khidr",
       "predicate": "INTERPRETS_MEANING",
@@ -1124,10 +1136,10 @@
       "attestation_tier": "B",
       "evidence": [
         {
-          "manifestation_id": "manifestation:al_kafi:dar_al_hadith:2008",
-          "volume": 1,
-          "page": 260,
-          "passage_text_ar": "ذَهَبَ بَعْضُ أَهْلِ التَّفْسِيرِ وَالْأَخْبَارِ إِلَى أَنَّهُ كَانَ عَبْدًا صَالِحًا وَلِيًّا غَيْرَ مُرْسَلٍ",
+          "manifestation_id": "manifestation:al_ayyashi:muassasat_al_almi:1991",
+          "volume": 2,
+          "page": 332,
+          "passage_text_ar": "عَنْ بُرَيْدٍ عَنْ أَحَدِهِمَا عَلَيْهِمَا السَّلَامُ فِي قَوْلِهِ: وَكَانَ الْخَضِرُ عَالِمًا وَلَمْ يَكُنْ نَبِيًّا",
           "precision_level": 3,
           "locator_exact": true
         }

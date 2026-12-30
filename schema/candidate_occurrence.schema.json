@@ -34,7 +34,7 @@
             "type": "object",
             "properties": {
               "collection": { "type": "string" },
-              "hadith_no": { "type": "integer" },
+              "hadith_no": { "type": "integer", "minimum": 1 },
               "numbering_scheme": { "type": "string", "enum": ["sunnah_com_canonical", "dar_tawq_najat"] },
               "sunnah_com_url": { "type": "string", "format": "uri" }
             },
@@ -116,7 +116,7 @@
                 "lead": { "type": "boolean", "enum": [true] },
                 "notes": { "type": "string" }
               },
-              "required": ["branch_id", "chain_role", "branch_transmitter", "transmitters", "continuity_status", "review_status", "lead", "notes"],
+              "required": ["branch_id", "chain_role", "branch_transmitter", "transmitters", "continuity_status", "derivation_method", "review_status", "lead", "notes"],
               "additionalProperties": false
             }
           },
@@ -141,9 +141,9 @@
           "text_ar",
           "embedded_report"
         ],
-        "anyOf": [
-          { "required": ["outer_chain"] },
-          { "required": ["transmission_branches"] }
+        "oneOf": [
+          { "required": ["outer_chain"], "not": { "required": ["transmission_branches"] } },
+          { "required": ["transmission_branches"], "not": { "required": ["outer_chain"] } }
         ],
         "additionalProperties": false
       }
