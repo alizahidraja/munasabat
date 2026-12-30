@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://munasabat.org/schema/candidate_occurrence.schema.json",
+  "title": "Munasabat Candidate Occurrence Schema",
+  "description": "Strict Draft 2020-12 JSON Schema enforcing candidate-layer invariants (zero premature MUTTASIL verdicts, lead: true, UNASSIGNED grades).",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "dataset_id": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "review_status": { "type": "string", "enum": ["PROPOSED"] },
+    "lead": { "type": "boolean", "enum": [true] },
+    "occurrences": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "occurrence_id": { "type": "string", "pattern": "^hadith:occurrence:[A-Za-z0-9_:]+$" },
+          "source_snapshot": {
+            "type": "object",
+            "properties": {
+              "file": { "type": "string" },
+              "csv_row_number": { "type": "integer" },
+              "raw_id": { "type": "string" },
+              "raw_hadith_id": { "type": "string" },
+              "local_hadith_no": { "type": "string" },
+              "text_ar_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+            },
+            "required": ["file", "csv_row_number", "raw_id", "raw_hadith_id", "local_hadith_no", "text_ar_sha256"],
+            "additionalProperties": false
+          },
+          "canonical_reference": {
+            "type": "object",
+            "properties": {
+              "collection": { "type": "string" },
+              "hadith_no": { "type": "integer" },
+              "numbering_scheme": { "type": "string", "enum": ["sunnah_com_canonical", "dar_tawq_najat"] },
+              "sunnah_com_url": { "type": "string", "format": "uri" }
+            },
+            "required": ["collection", "hadith_no", "numbering_scheme", "sunnah_com_url"],
+            "additionalProperties": false
+          },
+          "reconciliation": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": ["INCIPIT_MATCH", "FULL_TEXT_MATCH", "PARTIAL_TEXT_MATCH", "SOURCE_NUMBERING_DISCREPANCY"]
+              },
+              "method": { "type": "string" },
+              "notes": { "type": "string" }
+            },
+            "required": ["status", "method", "notes"],
+            "additionalProperties": false
+          },
+          "text_ar": { "type": "string", "minLength": 1 },
+          "text_en": { "type": "string" },
+          "outer_chain": {
+            "type": "object",
+            "properties": {
+              "chain_role": { "type": "string", "enum": ["OUTER_COMPILER_CHAIN"] },
+              "transmitters": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "scholar_id": { "type": "string", "pattern": "^scholar:rawi:[A-Za-z0-9_]+$" },
+                    "name": { "type": "string", "minLength": 1 },
+                    "tabaqah": { "type": "string", "minLength": 1 },
+                    "reliability_grade": { "type": "string", "enum": ["UNASSIGNED"] },
+                    "death_year_ah": { "type": ["string", "integer"] }
+                  },
+                  "required": ["scholar_id", "name", "tabaqah", "reliability_grade", "death_year_ah"],
+                  "additionalProperties": false
+                }
+              },
+              "continuity_status": { "type": "string", "enum": ["UNVERIFIED_EXTRACTION"] },
+              "continuity_note": { "type": "string" },
+              "derivation_method": { "type": "string", "enum": ["RULE_BASED_PARSER", "MANUAL_CURATION"] },
+              "review_status": { "type": "string", "enum": ["PROPOSED"] },
+              "lead": { "type": "boolean", "enum": [true] }
+            },
+            "required": ["chain_role", "transmitters", "continuity_status", "derivation_method", "review_status", "lead"],
+            "additionalProperties": false
+          },
+          "transmission_branches": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "branch_id": { "type": "string" },
+                "chain_role": { "type": "string", "enum": ["OUTER_COMPILER_CHAIN"] },
+                "branch_transmitter": { "type": "string" },
+                "transmitters": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "scholar_id": { "type": "string", "pattern": "^scholar:rawi:[A-Za-z0-9_]+$" },
+                      "name": { "type": "string", "minLength": 1 },
+                      "tabaqah": { "type": "string", "minLength": 1 },
+                      "reliability_grade": { "type": "string", "enum": ["UNASSIGNED"] },
+                      "death_year_ah": { "type": ["string", "integer"] }
+                    },
+                    "required": ["scholar_id", "name", "tabaqah", "reliability_grade", "death_year_ah"],
+                    "additionalProperties": false
+                  }
+                },
+                "continuity_status": { "type": "string", "enum": ["UNVERIFIED_EXTRACTION"] },
+                "derivation_method": { "type": "string", "enum": ["RULE_BASED_PARSER", "MANUAL_CURATION"] },
+                "review_status": { "type": "string", "enum": ["PROPOSED"] },
+                "lead": { "type": "boolean", "enum": [true] },
+                "notes": { "type": "string" }
+              },
+              "required": ["branch_id", "chain_role", "branch_transmitter", "transmitters", "continuity_status", "review_status", "lead", "notes"],
+              "additionalProperties": false
+            }
+          },
+          "embedded_report": {
+            "type": "object",
+            "properties": {
+              "has_embedded_report": { "type": "boolean" },
+              "reported_by": { "type": "string" },
+              "attributed_to": { "type": "string" },
+              "is_outer_transmitter": { "type": "boolean", "enum": [false] },
+              "narrative_context_ar": { "type": "string" }
+            },
+            "required": ["has_embedded_report", "reported_by", "attributed_to", "is_outer_transmitter", "narrative_context_ar"],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "occurrence_id",
+          "source_snapshot",
+          "canonical_reference",
+          "reconciliation",
+          "text_ar",
+          "embedded_report"
+        ],
+        "anyOf": [
+          { "required": ["outer_chain"] },
+          { "required": ["transmission_branches"] }
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["$schema", "dataset_id", "generated_at", "review_status", "lead", "occurrences"],
+  "additionalProperties": false
+}

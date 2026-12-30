@@ -1,5 +1,5 @@
 {
-  "$schema": "../../schema/assertion.schema.json",
+  "$schema": "../../schema/candidate_occurrence.schema.json",
   "dataset_id": "dataset:candidate:musa_khidr_crosswalk:v0.2",
   "generated_at": "2026-12-30T03:45:00Z",
   "review_status": "PROPOSED",

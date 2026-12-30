@@ -86,7 +86,7 @@
 
 - [ ] Structured evaluation with 5–10 researchers (academics and talabat 'ilm).
 - [ ] Benchmark verification tasks:
-  - *Takhreej Task:* Locate all 4 Bukhari variants of the Musa & Khidr expedition and identify the branching transmitter.
+  - *Takhreej Task:* Locate all 6 Bukhari candidate occurrences of the Musa & Khidr expedition and identify the branching transmitter.
   - *Isnad Verification:* Check continuity between Sa'id ibn Jubayr and Ibn Abbas.
   - *Ikhtilaf Inspection:* Compare Tabari's commentary with Ibn Kathir's assessment.
 - [ ] Independent citation audit: 100% of sampled assertions checked against physical printed editions.
@@ -109,9 +109,8 @@
 
 ---
 
-## Phase 5: Open Ecosystem & AI Benchmarks
-**Focus:** Public APIs, local SLM integration, and factuality evaluation benchmarks.
-
+## Phase 5: Open Ecosystem & External Consumer Profiles
+**Focus:** Keyless OpenAPI 3.1 endpoints, third-party GraphRAG adapters, and citation benchmarks.
 - [ ] High-performance GraphRAG retrieval adapters (FastAPI + DuckDB / LadybugDB / PostgreSQL).
 - [ ] W3C PROV-O JSON-LD export endpoint.
 - [ ] **Munasabat-Eval Benchmark:** 1,000 multi-hop Islamic research questions measuring citation accuracy, isnad verification, and hallucination rates in LLMs.

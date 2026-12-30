@@ -1,5 +1,5 @@
 """
-Strict Test Suite for Experiment 001.2: Data Integrity, Schema Invariants & Negative Tests
+Strict Test Suite for Experiment 001.3: Official Draft 2020-12 jsonschema.validate & Invariants
 Verifies that:
 1. All six candidate occurrences are accounted for with explicit mappings.
 2. Raw snapshot and crosswalk identifiers match with zero silent renaming.
@@ -8,7 +8,7 @@ Verifies that:
 5. Full transmitter sequences match verified classical isnad paths exactly.
 6. Bukhari #4726 accurately models parallel transmission branches with non-exhaustive notes.
 7. Generational tier (tabaqah) is strictly separated from reliability_grade (UNASSIGNED).
-8. Data files validate against schemas, and negative tests confirm that invalid data FAILS.
+8. Official jsonschema.validate enforces Draft 2020-12 schemas, and negative tests confirm that invalid data FAILS with ValidationError.
 """
 
 import copy
@@ -16,62 +16,16 @@ import json
 import unittest
 from pathlib import Path
 
+try:
+    import jsonschema
+    HAS_JSONSCHEMA = True
+except ImportError:
+    HAS_JSONSCHEMA = False
+
 TESTS_DIR = Path(__file__).resolve().parent
 REPO_ROOT = TESTS_DIR.parent
 DATA_DIR = REPO_ROOT / "data"
 SCHEMA_DIR = REPO_ROOT / "schema"
-
-def validate_candidate_structure(data, schema):
-    """Rigorous structural schema validator enforcing types, required fields, and enums."""
-    # Top level
-    for req in schema["required"]:
-        if req not in data:
-            raise ValueError(f"Schema violation: missing required top-level property '{req}'")
-
-    occurrences = data.get("occurrences", [])
-    if not isinstance(occurrences, list) or len(occurrences) < 1:
-        raise ValueError("Schema violation: 'occurrences' must be a non-empty array")
-
-    occ_schema = schema["definitions"]["Occurrence"]
-    for idx, occ in enumerate(occurrences):
-        for req in occ_schema["required"]:
-            if req not in occ:
-                raise ValueError(f"Occurrence #{idx}: missing required property '{req}'")
-
-        # Must have either outer_chain or transmission_branches
-        has_outer = "outer_chain" in occ
-        has_branches = "transmission_branches" in occ
-        if not (has_outer or has_branches):
-            raise ValueError(f"Occurrence #{idx}: must specify either 'outer_chain' or 'transmission_branches'")
-
-        # Validate transmitters
-        chains_to_check = []
-        if has_outer:
-            chains_to_check.append(occ["outer_chain"])
-        if has_branches:
-            chains_to_check.extend(occ["transmission_branches"])
-
-        allowed_grades = set(schema["definitions"]["Transmitter"]["properties"]["reliability_grade"]["enum"])
-        allowed_continuity = set(schema["definitions"]["OuterChain"]["properties"]["continuity_status"]["enum"])
-
-        for chain in chains_to_check:
-            cont = chain.get("continuity_status")
-            if cont not in allowed_continuity:
-                raise ValueError(f"Invalid continuity_status '{cont}'")
-            if cont == "MUTTASIL" and occ.get("reconciliation", {}).get("status") != "VERIFIED_SCHOLARLY":
-                raise ValueError("Candidate chain cannot claim MUTTASIL without verified scholarly status")
-
-            transmitters = chain.get("transmitters", [])
-            if not transmitters:
-                raise ValueError("Chain must have at least one transmitter")
-            for t in transmitters:
-                grade = t.get("reliability_grade")
-                if grade not in allowed_grades:
-                    raise ValueError(f"Invalid reliability_grade '{grade}'")
-                if "tabaqah" not in t or not t["tabaqah"]:
-                    raise ValueError(f"Transmitter {t.get('scholar_id')} missing tabaqah")
-
-    return True
 
 class TestBukhariCrosswalkStrict(unittest.TestCase):
 
@@ -82,6 +36,7 @@ class TestBukhariCrosswalkStrict(unittest.TestCase):
         self.raw_hadiths_file = DATA_DIR / "raw" / "bukhari_musa_khidr_raw.json"
         self.assertion_schema_file = SCHEMA_DIR / "assertion.schema.json"
         self.manifest_schema_file = SCHEMA_DIR / "source_manifest.schema.json"
+        self.candidate_schema_file = SCHEMA_DIR / "candidate_occurrence.schema.json"
 
         self.assertTrue(self.crosswalk_json_file.exists(), "musa_khidr_candidates.json missing!")
         self.assertTrue(self.crosswalk_csv_file.exists(), "bukhari_occurrence_crosswalk.csv missing!")
@@ -89,6 +44,7 @@ class TestBukhariCrosswalkStrict(unittest.TestCase):
         self.assertTrue(self.raw_hadiths_file.exists(), "bukhari_musa_khidr_raw.json missing!")
         self.assertTrue(self.assertion_schema_file.exists(), "assertion.schema.json missing!")
         self.assertTrue(self.manifest_schema_file.exists(), "source_manifest.schema.json missing!")
+        self.assertTrue(self.candidate_schema_file.exists(), "candidate_occurrence.schema.json missing!")
 
         with open(self.crosswalk_json_file, "r", encoding="utf-8") as f:
             self.candidates = json.load(f)
@@ -101,6 +57,12 @@ class TestBukhariCrosswalkStrict(unittest.TestCase):
 
         with open(self.assertion_schema_file, "r", encoding="utf-8") as f:
             self.assertion_schema = json.load(f)
+
+        with open(self.manifest_schema_file, "r", encoding="utf-8") as f:
+            self.manifest_schema = json.load(f)
+
+        with open(self.candidate_schema_file, "r", encoding="utf-8") as f:
+            self.candidate_schema = json.load(f)
 
     def test_all_six_occurrences_accounted_for(self):
         """CQ01: All six Bukhari candidate occurrences must be present."""
@@ -212,38 +174,44 @@ class TestBukhariCrosswalkStrict(unittest.TestCase):
                 self.assertTrue(len(t["tabaqah"]) > 0)
                 self.assertEqual(t["reliability_grade"], "UNASSIGNED")
 
-    def test_schema_validation_positive(self):
-        """Candidate fixture must pass structural schema validation."""
-        self.assertTrue(validate_candidate_structure(self.candidates, self.assertion_schema))
+    def test_official_draft202012_jsonschema_validation_positive(self):
+        """Candidate fixture and source manifest must strictly pass official jsonschema.validate."""
+        if not HAS_JSONSCHEMA:
+            self.skipTest("jsonschema library not installed")
+        jsonschema.validate(instance=self.candidates, schema=self.candidate_schema)
+        jsonschema.validate(instance=self.manifest, schema=self.manifest_schema)
 
-    def test_schema_validation_negative_rejects_bad_data(self):
-        """Negative tests proving schema validator REJECTS structurally invalid fixtures."""
-        # Negative 1: Empty occurrences must fail
+    def test_official_draft202012_jsonschema_negative_rejects_bad_data(self):
+        """Official jsonschema.validate must REJECT invalid candidate fixtures with ValidationError."""
+        if not HAS_JSONSCHEMA:
+            self.skipTest("jsonschema library not installed")
+
+        # Negative 1: Empty occurrences must raise ValidationError
         bad_empty = copy.deepcopy(self.candidates)
         bad_empty["occurrences"] = []
-        with self.assertRaises(ValueError):
-            validate_candidate_structure(bad_empty, self.assertion_schema)
+        with self.assertRaises(jsonschema.ValidationError):
+            jsonschema.validate(instance=bad_empty, schema=self.candidate_schema)
 
-        # Negative 2: Missing both outer_chain and branches must fail
+        # Negative 2: Missing chain representation must raise ValidationError
         bad_no_chain = copy.deepcopy(self.candidates)
         del bad_no_chain["occurrences"][0]["outer_chain"]
-        with self.assertRaises(ValueError):
-            validate_candidate_structure(bad_no_chain, self.assertion_schema)
+        with self.assertRaises(jsonschema.ValidationError):
+            jsonschema.validate(instance=bad_no_chain, schema=self.candidate_schema)
 
-        # Negative 3: Arbitrary reliability grade ("GARBAGE") must fail
+        # Negative 3: Bogus reliability grade ("GARBAGE") must raise ValidationError
         bad_grade = copy.deepcopy(self.candidates)
         bad_grade["occurrences"][0]["outer_chain"]["transmitters"][0]["reliability_grade"] = "GARBAGE"
-        with self.assertRaises(ValueError):
-            validate_candidate_structure(bad_grade, self.assertion_schema)
+        with self.assertRaises(jsonschema.ValidationError):
+            jsonschema.validate(instance=bad_grade, schema=self.candidate_schema)
 
-        # Negative 4: Premature MUTTASIL in candidate layer must fail
+        # Negative 4: Premature MUTTASIL verdict must raise ValidationError
         bad_muttasil = copy.deepcopy(self.candidates)
         bad_muttasil["occurrences"][0]["outer_chain"]["continuity_status"] = "MUTTASIL"
-        with self.assertRaises(ValueError):
-            validate_candidate_structure(bad_muttasil, self.assertion_schema)
+        with self.assertRaises(jsonschema.ValidationError):
+            jsonschema.validate(instance=bad_muttasil, schema=self.candidate_schema)
 
     def test_source_manifest_integrity(self):
-        """Source manifest must be present and correctly cite Sanadset DOI."""
+        """Source manifest must correctly cite Sanadset DOI and CC-BY-4.0 license."""
         sources = self.manifest.get("sources", [])
         sanadset = next(s for s in sources if s["source_id"] == "source:mendeley:sanadset_v5")
         self.assertEqual(sanadset["doi"], "10.17632/5xth87zwb5.5")

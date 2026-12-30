@@ -1,40 +1,43 @@
 {
   "$schema": "../schema/source_manifest.schema.json",
-  "manifest_version": "0.2",
-  "generated_at": "2026-12-30T04:15:00Z",
+  "manifest_version": "0.3",
+  "generated_at": "2026-12-30T04:30:00Z",
   "sources": [
     {
       "source_id": "source:local:quran_text",
       "source_name": "Tanzil Quranic Text (Verbatim Uthmani Reference)",
       "version": "1.0",
       "format": "csv",
+      "source_url": "https://tanzil.net/pub/download/index.php",
       "license": "CC-BY-3.0",
-      "redistribution": "ALLOWED",
+      "redistribution": "ALLOWED_VERBATIM",
       "commercial_use": "ALLOWED",
       "attribution_required": true,
-      "attribution_statement": "Text from Tanzil Project (tanzil.net), CC BY 3.0. Preserved verbatim."
+      "attribution_statement": "Text from Tanzil Project (tanzil.net), CC BY 3.0. Preserved verbatim with attribution."
     },
     {
-      "source_id": "source:local:kaggle_hadiths",
-      "source_name": "Classical Hadith Text & Metadata (QURAN-NLP / Local Snapshot)",
+      "source_id": "source:upstream:fahd09_hadith",
+      "source_name": "Fahd09 Hadith Dataset (Upstream Source of Local Hadith Extract)",
       "version": "1.0",
       "format": "csv",
-      "license": "PUBLIC_DOMAIN_ARABIC_TEXT",
+      "source_url": "https://www.kaggle.com/datasets/fahd09/hadith-dataset",
+      "license": "CC0-1.0",
       "redistribution": "ALLOWED",
       "commercial_use": "ALLOWED",
       "attribution_required": true,
-      "attribution_statement": "Classical 9th-century Arabic text is Public Domain. English translations are research reference excerpts cross-referenced to canonical permalinks."
+      "attribution_statement": "Classical 9th-century Arabic text is Public Domain. English translations are research reference excerpts cross-referenced to canonical Sunnah.com permalinks."
     },
     {
-      "source_id": "source:local:kaggle_rawis",
-      "source_name": "Classical Biographical Registry (Jarh wa Ta'deel Prosopography)",
+      "source_id": "source:upstream:fahd09_narrators",
+      "source_name": "Fahd09 Hadith Narrators Dataset (Upstream Source of Rawis Extract)",
       "version": "1.0",
       "format": "csv",
-      "license": "PUBLIC_DOMAIN_FACTUAL_DATA",
+      "source_url": "https://www.kaggle.com/datasets/fahd09/hadith-narrators-dataset",
+      "license": "CC0-1.0",
       "redistribution": "ALLOWED",
       "commercial_use": "ALLOWED",
       "attribution_required": true,
-      "attribution_statement": "Historical biographical facts (names, death years, locations) derived from classical Rijal works (Ibn Hajar, Al-Dhahabi, Al-Mizzi)."
+      "attribution_statement": "Biographical facts (names, lifespans, geographic stays) derived from classical Rijal literature (Ibn Hajar, Al-Dhahabi, Al-Mizzi)."
     },
     {
       "source_id": "source:mendeley:sanadset_v5",

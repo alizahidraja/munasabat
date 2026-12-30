@@ -20,6 +20,9 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install Dependencies
+        run: |
+          pip install jsonschema
       - name: Run CI Test Suite
         run: |
           python -m unittest discover -s tests -p "test_*.py"
